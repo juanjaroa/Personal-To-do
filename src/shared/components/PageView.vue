@@ -18,6 +18,8 @@ defineProps<{ title: string }>()
   display: grid;
   gap: var(--space-5);
   padding: var(--space-5) var(--space-4);
+  /* Espacio para que el botón flotante no tape el final del contenido */
+  padding-block-end: calc(var(--space-6) + 3.5rem);
   max-inline-size: 72rem;
   margin-inline: auto;
 }
