@@ -1,0 +1,83 @@
+<script setup lang="ts">
+import AppIcon from '@/shared/components/AppIcon.vue'
+import { navItems } from '../navigation'
+</script>
+
+<template>
+  <aside class="sidebar">
+    <p class="brand">Personal To-do</p>
+    <nav aria-label="Navegación principal">
+      <ul role="list" class="nav-list">
+        <li v-for="item in navItems" :key="item.name">
+          <RouterLink :to="{ name: item.name }" class="nav-link">
+            <AppIcon :name="item.icon" />
+            <span>{{ item.label }}</span>
+          </RouterLink>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+</template>
+
+<style scoped>
+.sidebar {
+  display: none;
+  position: sticky;
+  inset-block-start: 0;
+  flex-direction: column;
+  gap: var(--space-5);
+  block-size: 100dvb;
+  padding: var(--space-5) var(--space-3);
+  background-color: var(--color-surface);
+  border-inline-end: 1px solid var(--color-border);
+}
+
+.brand {
+  padding-inline: var(--space-3);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-lg);
+}
+
+.nav-list {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: var(--control-height);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out);
+
+  &:hover {
+    background-color: var(--color-surface-hover);
+    color: var(--color-text);
+  }
+
+  /* Página actual: fondo + peso + barra lateral, no solo color */
+  &[aria-current='page'] {
+    background-color: var(--color-surface-hover);
+    color: var(--color-text);
+    font-weight: var(--font-weight-medium);
+    box-shadow: inset 3px 0 0 var(--color-accent);
+  }
+}
+
+/* Visible solo en escritorio y tablet */
+@media (width >= 48rem) {
+  .sidebar {
+    display: flex;
+  }
+}
+
+@media (forced-colors: active) {
+  .nav-link[aria-current='page'] {
+    outline: 2px solid CanvasText;
+  }
+}
+</style>
