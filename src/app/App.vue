@@ -6,6 +6,7 @@ import TaskDetail from '@/features/task-detail/TaskDetail.vue'
 import ToastHost from '@/shared/components/ToastHost.vue'
 import AppBottomNav from './layout/AppBottomNav.vue'
 import AppSidebar from './layout/AppSidebar.vue'
+import UpdatePrompt from './UpdatePrompt.vue'
 
 const route = useRoute()
 const main = useTemplateRef<HTMLElement>('main')
@@ -33,6 +34,7 @@ watch(
   <QuickAdd />
   <TaskDetail />
   <ToastHost />
+  <UpdatePrompt />
 </template>
 
 <style scoped>
