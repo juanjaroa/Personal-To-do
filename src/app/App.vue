@@ -3,6 +3,7 @@ import { nextTick, useTemplateRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import QuickAdd from '@/features/quick-add/QuickAdd.vue'
 import TaskDetail from '@/features/task-detail/TaskDetail.vue'
+import ToastHost from '@/shared/components/ToastHost.vue'
 import AppBottomNav from './layout/AppBottomNav.vue'
 import AppSidebar from './layout/AppSidebar.vue'
 
@@ -31,6 +32,7 @@ watch(
   </div>
   <QuickAdd />
   <TaskDetail />
+  <ToastHost />
 </template>
 
 <style scoped>
