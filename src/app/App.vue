@@ -2,6 +2,7 @@
 import { nextTick, useTemplateRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import QuickAdd from '@/features/quick-add/QuickAdd.vue'
+import TaskDetail from '@/features/task-detail/TaskDetail.vue'
 import AppBottomNav from './layout/AppBottomNav.vue'
 import AppSidebar from './layout/AppSidebar.vue'
 
@@ -29,6 +30,7 @@ watch(
     <AppBottomNav />
   </div>
   <QuickAdd />
+  <TaskDetail />
 </template>
 
 <style scoped>
