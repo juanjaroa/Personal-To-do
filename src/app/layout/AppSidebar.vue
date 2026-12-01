@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import { useRoute } from 'vue-router'
 import AppIcon from '@/shared/components/AppIcon.vue'
-import { navItems } from '../navigation'
+import { isSectionActive, navItems } from '../navigation'
+
+const route = useRoute()
 </script>
 
 <template>
@@ -9,7 +12,11 @@ import { navItems } from '../navigation'
     <nav aria-label="Navegación principal">
       <ul role="list" class="nav-list">
         <li v-for="item in navItems" :key="item.name">
-          <RouterLink :to="{ name: item.name }" class="nav-link">
+          <RouterLink
+            :to="{ name: item.name }"
+            class="nav-link"
+            :data-active="isSectionActive(item, route.path) || undefined"
+          >
             <AppIcon :name="item.icon" />
             <span>{{ item.label }}</span>
           </RouterLink>
@@ -60,7 +67,7 @@ import { navItems } from '../navigation'
   }
 
   /* Página actual: fondo + peso + barra lateral, no solo color */
-  &[aria-current='page'] {
+  &:is([aria-current='page'], [data-active]) {
     background-color: var(--color-surface-hover);
     color: var(--color-text);
     font-weight: var(--font-weight-medium);
@@ -76,7 +83,7 @@ import { navItems } from '../navigation'
 }
 
 @media (forced-colors: active) {
-  .nav-link[aria-current='page'] {
+  .nav-link:is([aria-current='page'], [data-active]) {
     outline: 2px solid CanvasText;
   }
 }
