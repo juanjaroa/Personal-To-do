@@ -1,0 +1,284 @@
+<script setup lang="ts">
+import { computed, ref, useTemplateRef, watch } from 'vue'
+import { TASK_PRIORITIES, type TaskPriority, ValidationError } from '@/domain'
+import { projectRepository, taskRepository, useLiveQuery } from '@/data'
+import AppDrawer from '@/shared/components/AppDrawer.vue'
+import AppIcon from '@/shared/components/AppIcon.vue'
+import InlineConfirm from '@/shared/components/InlineConfirm.vue'
+import { useInactivityTimer } from '@/shared/composables/useInactivityTimer'
+import { PRIORITY_LABELS } from '@/shared/labels'
+
+/** Spec 5.8: cierre automático tras 15 s de inactividad. */
+const IDLE_TIMEOUT_MS = 15_000
+
+const open = ref(false)
+const showOptions = ref(false)
+const confirmingDiscard = ref(false)
+const errorMessage = ref('')
+const statusMessage = ref('')
+
+const title = ref('')
+const priority = ref<TaskPriority>('none')
+const dueDate = ref('')
+const projectId = ref('')
+
+const titleInput = useTemplateRef<HTMLInputElement>('titleInput')
+
+const { data: projects } = useLiveQuery(() => projectRepository.all(), [])
+
+/** Hay datos sin guardar que no se pueden descartar en silencio. */
+const hasDraft = computed(
+  () =>
+    title.value.trim() !== '' ||
+    priority.value !== 'none' ||
+    dueDate.value !== '' ||
+    projectId.value !== '',
+)
+
+const timer = useInactivityTimer(IDLE_TIMEOUT_MS, onIdle)
+
+// El error de validación desaparece en cuanto el usuario escribe un título.
+watch(title, (value) => {
+  if (value.trim()) errorMessage.value = ''
+})
+
+function openDrawer() {
+  open.value = true
+  confirmingDiscard.value = false
+  statusMessage.value = ''
+  errorMessage.value = ''
+  timer.reset()
+}
+
+function close() {
+  open.value = false
+  confirmingDiscard.value = false
+  statusMessage.value = ''
+  timer.stop()
+}
+
+function resetForm() {
+  title.value = ''
+  priority.value = 'none'
+  dueDate.value = ''
+  projectId.value = ''
+  errorMessage.value = ''
+}
+
+function askDiscard() {
+  confirmingDiscard.value = true
+  timer.stop()
+}
+
+function requestClose() {
+  if (hasDraft.value) askDiscard()
+  else close()
+}
+
+function discard() {
+  resetForm()
+  close()
+}
+
+function keepEditing() {
+  confirmingDiscard.value = false
+  titleInput.value?.focus()
+  timer.reset()
+}
+
+/** No se cierra mientras se usa un selector o calendario nativo. */
+function isInteractingWithControl() {
+  const active = document.activeElement
+  return active instanceof HTMLSelectElement || (active as HTMLInputElement)?.type === 'date'
+}
+
+function onIdle() {
+  if (isInteractingWithControl()) timer.reset()
+  else requestClose()
+}
+
+function onActivity() {
+  if (!confirmingDiscard.value) timer.reset()
+}
+
+/** El navegador forzó el cierre (p. ej. Esc repetido): el borrador se conserva. */
+function onForcedClose() {
+  open.value = false
+  confirmingDiscard.value = false
+  timer.stop()
+}
+
+async function save() {
+  errorMessage.value = ''
+  try {
+    const task = await taskRepository.add({
+      title: title.value,
+      priority: priority.value,
+      dueDate: dueDate.value || null,
+      projectId: projectId.value || null,
+    })
+    resetForm()
+    statusMessage.value = `«${task.title}» añadida a Inbox`
+  } catch (error) {
+    errorMessage.value =
+      error instanceof ValidationError ? error.message : 'No se pudo guardar la tarea'
+  }
+  titleInput.value?.focus()
+  timer.reset()
+}
+</script>
+
+<template>
+  <button type="button" class="fab" @click="openDrawer">
+    <AppIcon name="plus" />
+    <span class="fab-label">Nueva tarea</span>
+  </button>
+
+  <AppDrawer :open="open" title="Quick Add" @request-close="requestClose" @closed="onForcedClose">
+    <form
+      class="quick-add"
+      novalidate
+      @submit.prevent="save"
+      @keydown="onActivity"
+      @pointerdown="onActivity"
+      @input="onActivity"
+      @focusin="onActivity"
+    >
+      <div class="field">
+        <label for="quick-add-title">Tarea</label>
+        <input
+          id="quick-add-title"
+          ref="titleInput"
+          v-model="title"
+          type="text"
+          autocomplete="off"
+          enterkeyhint="done"
+          placeholder="¿Qué tienes que hacer?"
+          class="input"
+          autofocus
+          :aria-invalid="errorMessage ? 'true' : undefined"
+          :aria-describedby="errorMessage ? 'quick-add-error' : undefined"
+        />
+        <p v-if="errorMessage" id="quick-add-error" class="field-error">{{ errorMessage }}</p>
+      </div>
+
+      <button
+        type="button"
+        class="btn-link options-toggle"
+        :aria-expanded="showOptions"
+        aria-controls="quick-add-options"
+        @click="showOptions = !showOptions"
+      >
+        {{ showOptions ? 'Ocultar opciones' : 'Más opciones' }}
+      </button>
+
+      <div v-show="showOptions" id="quick-add-options" class="options">
+        <div class="field">
+          <label for="quick-add-priority">Prioridad</label>
+          <select id="quick-add-priority" v-model="priority" class="input">
+            <option v-for="p in TASK_PRIORITIES" :key="p" :value="p">
+              {{ PRIORITY_LABELS[p] }}
+            </option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="quick-add-due">Fecha límite</label>
+          <input id="quick-add-due" v-model="dueDate" type="date" class="input" />
+        </div>
+        <div class="field">
+          <label for="quick-add-project">Proyecto</label>
+          <select id="quick-add-project" v-model="projectId" class="input">
+            <option value="">Sin proyecto</option>
+            <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button type="submit" class="btn btn-primary">Añadir</button>
+      </div>
+
+      <p role="status" class="status">{{ statusMessage }}</p>
+
+      <InlineConfirm
+        v-if="confirmingDiscard"
+        confirm-label="Descartar"
+        cancel-label="Seguir editando"
+        @confirm="discard"
+        @cancel="keepEditing"
+      >
+        Tienes una tarea sin guardar. ¿Quieres descartarla?
+      </InlineConfirm>
+    </form>
+  </AppDrawer>
+</template>
+
+<style scoped>
+.fab {
+  position: fixed;
+  inset-inline-end: var(--space-4);
+  inset-block-end: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + var(--space-4));
+  z-index: var(--z-fab);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 3.5rem;
+  min-inline-size: 3.5rem;
+  justify-content: center;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: var(--font-weight-medium);
+  box-shadow: var(--shadow-md);
+
+  &:hover {
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+.fab-label {
+  /* En móvil solo icono; el texto sigue disponible para lectores de pantalla */
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (width >= 48rem) {
+  .fab {
+    inset-block-end: var(--space-5);
+    inset-inline-end: var(--space-5);
+  }
+
+  .fab-label {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    clip-path: none;
+  }
+}
+
+.quick-add {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.options-toggle {
+  justify-self: start;
+}
+
+.options {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.status {
+  min-block-size: 1lh;
+  font-size: var(--font-size-sm);
+  color: var(--color-success);
+}
+</style>

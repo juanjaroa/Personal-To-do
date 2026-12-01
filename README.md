@@ -1,18 +1,54 @@
 # Personal To-do
 
-Aplicación PWA de productividad personal para gestionar tareas y proyectos, con funcionamiento offline.
+Aplicación PWA de productividad personal para gestionar tareas y proyectos,
+con funcionamiento offline.
 
 ## Estado
 
-En desarrollo hacia el MVP **v0.1.0** (local-first, sin backend).
+**v0.1.0**: MVP local-first. Los datos se guardan en el dispositivo
+(IndexedDB) y la aplicación funciona sin conexión. La autenticación y la
+sincronización entre dispositivos llegarán en versiones posteriores.
+Consulta el [CHANGELOG](CHANGELOG.md) para el detalle de cada versión.
 
 ## Stack
 
-- Vue 3 + Vite + TypeScript
-- CSS moderno nativo
-- Dexie.js (IndexedDB)
-- vite-plugin-pwa
+- Vue 3 (Composition API) + Vite + TypeScript
+- CSS moderno nativo (custom properties, nesting, cascade layers)
+- Dexie.js sobre IndexedDB
+- vite-plugin-pwa (Workbox)
+- Vitest
 - Cloudflare Pages (hosting)
+
+## Desarrollo
+
+Requisitos: Node.js 24 y pnpm 10.
+
+```sh
+pnpm install
+pnpm dev          # servidor de desarrollo
+pnpm test         # tests unitarios
+pnpm type-check   # comprobación de tipos
+pnpm build        # build de producción en dist/
+pnpm preview      # sirve el build (útil para probar la PWA y el modo offline)
+```
+
+## Estructura
+
+```
+src/
+  app/        # punto de entrada, router, layout y navegación
+  domain/     # modelo y reglas de negocio (funciones puras)
+  data/       # base de datos local (Dexie) y repositorios
+  features/   # vistas y componentes por funcionalidad
+  shared/     # componentes, composables y utilidades comunes
+  styles/     # design tokens y estilos globales
+```
+
+## Navegadores soportados
+
+Versiones actuales de Chrome, Edge, Firefox y Safari. Prioridad en Android y
+Windows. Se usan APIs modernas como `<dialog>`, Popover API y `light-dark()`
+sin polyfills.
 
 ## Flujo de trabajo
 
@@ -23,3 +59,10 @@ Se usa GitFlow:
 - `feature/*`, `release/*`, `hotfix/*`: ramas de trabajo.
 
 Los commits siguen [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/) en español.
+
+## Despliegue
+
+Cloudflare Pages despliega automáticamente la rama `main`:
+
+- Comando de build: `pnpm build`
+- Directorio de salida: `dist`
