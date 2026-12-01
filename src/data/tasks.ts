@@ -2,6 +2,7 @@ import {
   completionEventFor,
   confirmTask,
   createTask,
+  isActive,
   markDeleted,
   type NewTaskInput,
   type Task,
@@ -70,11 +71,12 @@ export const taskRepository = {
 
   /** Tareas activas pendientes de organizar en Inbox. */
   inbox(): Promise<Task[]> {
-    return db.tasks
-      .where('location')
-      .equals('inbox')
-      .filter((t) => notDeleted(t) && (t.status === 'pending' || t.status === 'in_progress'))
-      .toArray()
+    return db.tasks.where('location').equals('inbox').filter(isActive).toArray()
+  },
+
+  /** Tareas activas ya confirmadas: contenido de la vista principal. */
+  overview(): Promise<Task[]> {
+    return db.tasks.where('location').equals('overview').filter(isActive).toArray()
   },
 
   byProject(projectId: string): Promise<Task[]> {
