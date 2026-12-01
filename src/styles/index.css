@@ -1,0 +1,9 @@
+/*
+ * Punto de entrada de estilos globales.
+ * Orden de capas: lo declarado después tiene prioridad.
+ * Los estilos de componentes (<style scoped>) no usan capa y prevalecen.
+ */
+@layer reset, tokens, base, utilities;
+
+@import './tokens.css';
+@import './base.css';

@@ -4,6 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Gestor personal de tareas y proyectos" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Aplica tema y densidad guardados antes del primer render (evita parpadeo).
+      try {
+        document.querySelector('meta[name="color-scheme"]').content =
+          localStorage.getItem('color-scheme') ?? 'light dark'
+        const density = localStorage.getItem('density')
+        if (density) document.documentElement.dataset.density = density
+      } catch {}
+    </script>
     <title>Personal To-do</title>
   </head>
   <body>
