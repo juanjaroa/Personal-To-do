@@ -3,7 +3,8 @@
  * Orden de capas: lo declarado después tiene prioridad.
  * Los estilos de componentes (<style scoped>) no usan capa y prevalecen.
  */
-@layer reset, tokens, base, utilities;
+@layer reset, tokens, base, components, utilities;
 
 @import './tokens.css';
 @import './base.css';
+@import './components.css';
