@@ -8,6 +8,11 @@ export interface NavItem {
   primary: boolean
 }
 
+/** Una sección está activa en su ruta y en sus subrutas (p. ej. /projects/:id). */
+export function isSectionActive(item: NavItem, path: string): boolean {
+  return path === `/${item.name}` || path.startsWith(`/${item.name}/`)
+}
+
 /** Secciones principales, en el orden de la especificación (6.8). */
 export const navItems: NavItem[] = [
   { name: 'overview', label: 'Overview', icon: 'overview', primary: true },
