@@ -1,7 +1,10 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { navItems } from './navigation'
 
-const titles = Object.fromEntries(navItems.map((item) => [item.name, item.label]))
+const titles: Record<string, string> = {
+  ...Object.fromEntries(navItems.map((item) => [item.name, item.label])),
+  project: 'Proyecto',
+}
 
 export const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -17,6 +20,12 @@ export const router = createRouter({
       path: '/projects',
       name: 'projects',
       component: () => import('@/features/projects/ProjectsView.vue'),
+    },
+    {
+      path: '/projects/:id',
+      name: 'project',
+      component: () => import('@/features/projects/ProjectView.vue'),
+      props: true,
     },
     {
       path: '/completed',
