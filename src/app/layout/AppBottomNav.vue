@@ -2,7 +2,7 @@
 import { computed, useTemplateRef } from 'vue'
 import { useRoute } from 'vue-router'
 import AppIcon from '@/shared/components/AppIcon.vue'
-import { navItems } from '../navigation'
+import { isSectionActive, navItems } from '../navigation'
 
 const primaryItems = navItems.filter((item) => item.primary)
 const secondaryItems = navItems.filter((item) => !item.primary)
@@ -12,7 +12,7 @@ const moreMenu = useTemplateRef<HTMLElement>('moreMenu')
 
 /** El botón "Más" se marca activo si la sección actual está dentro del menú. */
 const isSecondaryActive = computed(() =>
-  secondaryItems.some((item) => item.name === route.name),
+  secondaryItems.some((item) => isSectionActive(item, route.path)),
 )
 
 function closeMoreMenu() {
@@ -24,7 +24,11 @@ function closeMoreMenu() {
   <nav class="bottom-nav" aria-label="Navegación principal">
     <ul role="list" class="bar">
       <li v-for="item in primaryItems" :key="item.name">
-        <RouterLink :to="{ name: item.name }" class="bar-item">
+        <RouterLink
+          :to="{ name: item.name }"
+          class="bar-item"
+          :data-active="isSectionActive(item, route.path) || undefined"
+        >
           <AppIcon :name="item.icon" />
           <span>{{ item.label }}</span>
         </RouterLink>
