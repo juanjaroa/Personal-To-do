@@ -13,6 +13,8 @@ export type IconName =
   | 'more'
   | 'plus'
   | 'close'
+  | 'chevron'
+  | 'check'
 
 defineProps<{ name: IconName }>()
 
@@ -27,6 +29,8 @@ const paths: Record<IconName, string> = {
   more: 'M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM19 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM5 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z',
   plus: 'M12 5v14M5 12h14',
   close: 'M18 6 6 18M6 6l12 12',
+  chevron: 'm6 9 6 6 6-6',
+  check: 'M20 6 9 17l-5-5',
 }
 </script>
 
