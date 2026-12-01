@@ -11,5 +11,7 @@ export default defineConfig({
   },
   test: {
     include: ['src/**/*.test.ts'],
+    // IndexedDB simulado en Node para probar la capa de datos
+    setupFiles: ['fake-indexeddb/auto'],
   },
 })
