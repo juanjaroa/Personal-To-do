@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
+import { computed, ref, useTemplateRef, watch } from 'vue'
 import { TASK_PRIORITIES, type TaskPriority, ValidationError } from '@/domain'
 import { projectRepository, taskRepository, useLiveQuery } from '@/data'
 import AppDrawer from '@/shared/components/AppDrawer.vue'
 import AppIcon from '@/shared/components/AppIcon.vue'
+import InlineConfirm from '@/shared/components/InlineConfirm.vue'
 import { useInactivityTimer } from '@/shared/composables/useInactivityTimer'
 import { PRIORITY_LABELS } from '@/shared/labels'
 
@@ -22,7 +23,6 @@ const dueDate = ref('')
 const projectId = ref('')
 
 const titleInput = useTemplateRef<HTMLInputElement>('titleInput')
-const keepEditingButton = useTemplateRef<HTMLButtonElement>('keepEditingButton')
 
 const { data: projects } = useLiveQuery(() => projectRepository.all(), [])
 
@@ -65,11 +65,9 @@ function resetForm() {
   errorMessage.value = ''
 }
 
-async function askDiscard() {
+function askDiscard() {
   confirmingDiscard.value = true
   timer.stop()
-  await nextTick()
-  keepEditingButton.value?.focus()
 }
 
 function requestClose() {
@@ -156,16 +154,17 @@ async function save() {
           autocomplete="off"
           enterkeyhint="done"
           placeholder="¿Qué tienes que hacer?"
+          class="input"
           autofocus
           :aria-invalid="errorMessage ? 'true' : undefined"
           :aria-describedby="errorMessage ? 'quick-add-error' : undefined"
         />
-        <p v-if="errorMessage" id="quick-add-error" class="error">{{ errorMessage }}</p>
+        <p v-if="errorMessage" id="quick-add-error" class="field-error">{{ errorMessage }}</p>
       </div>
 
       <button
         type="button"
-        class="options-toggle"
+        class="btn-link options-toggle"
         :aria-expanded="showOptions"
         aria-controls="quick-add-options"
         @click="showOptions = !showOptions"
@@ -176,7 +175,7 @@ async function save() {
       <div v-show="showOptions" id="quick-add-options" class="options">
         <div class="field">
           <label for="quick-add-priority">Prioridad</label>
-          <select id="quick-add-priority" v-model="priority">
+          <select id="quick-add-priority" v-model="priority" class="input">
             <option v-for="p in TASK_PRIORITIES" :key="p" :value="p">
               {{ PRIORITY_LABELS[p] }}
             </option>
@@ -184,44 +183,32 @@ async function save() {
         </div>
         <div class="field">
           <label for="quick-add-due">Fecha límite</label>
-          <input id="quick-add-due" v-model="dueDate" type="date" />
+          <input id="quick-add-due" v-model="dueDate" type="date" class="input" />
         </div>
         <div class="field">
           <label for="quick-add-project">Proyecto</label>
-          <select id="quick-add-project" v-model="projectId">
+          <select id="quick-add-project" v-model="projectId" class="input">
             <option value="">Sin proyecto</option>
             <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
           </select>
         </div>
       </div>
 
-      <div class="actions">
-        <button type="submit" class="primary">Añadir</button>
+      <div class="button-row">
+        <button type="submit" class="btn btn-primary">Añadir</button>
       </div>
 
       <p role="status" class="status">{{ statusMessage }}</p>
 
-      <div v-if="confirmingDiscard" class="confirm">
-        <p id="quick-add-discard-msg">Tienes una tarea sin guardar. ¿Quieres descartarla?</p>
-        <div class="confirm-actions">
-          <button
-            type="button"
-            class="danger"
-            aria-describedby="quick-add-discard-msg"
-            @click="discard"
-          >
-            Descartar
-          </button>
-          <button
-            ref="keepEditingButton"
-            type="button"
-            aria-describedby="quick-add-discard-msg"
-            @click="keepEditing"
-          >
-            Seguir editando
-          </button>
-        </div>
-      </div>
+      <InlineConfirm
+        v-if="confirmingDiscard"
+        confirm-label="Descartar"
+        cancel-label="Seguir editando"
+        @confirm="discard"
+        @cancel="keepEditing"
+      >
+        Tienes una tarea sin guardar. ¿Quieres descartarla?
+      </InlineConfirm>
     </form>
   </AppDrawer>
 </template>
@@ -280,42 +267,8 @@ async function save() {
   gap: var(--space-4);
 }
 
-.field {
-  display: grid;
-  gap: var(--space-1);
-
-  & label {
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-medium);
-    color: var(--color-text-muted);
-  }
-
-  & :is(input, select) {
-    min-block-size: var(--control-height);
-    padding-inline: var(--space-3);
-    border: 1px solid var(--color-border-strong);
-    border-radius: var(--radius-md);
-    background-color: var(--color-surface);
-  }
-
-  & input[aria-invalid='true'] {
-    border-color: var(--color-danger);
-  }
-}
-
-.error {
-  font-size: var(--font-size-sm);
-  color: var(--color-danger);
-}
-
 .options-toggle {
   justify-self: start;
-  padding: var(--space-1) 0;
-  border: 0;
-  background: transparent;
-  color: var(--color-accent);
-  font-size: var(--font-size-sm);
-  text-decoration: underline;
 }
 
 .options {
@@ -323,45 +276,9 @@ async function save() {
   gap: var(--space-3);
 }
 
-.actions,
-.confirm-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--space-2);
-}
-
-:is(.actions, .confirm-actions) button {
-  min-block-size: var(--control-height);
-  padding-inline: var(--space-4);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface);
-  font-weight: var(--font-weight-medium);
-
-  &.primary {
-    border-color: var(--color-accent);
-    background-color: var(--color-accent);
-    color: var(--color-on-accent);
-  }
-
-  &.danger {
-    border-color: var(--color-danger);
-    color: var(--color-danger);
-  }
-}
-
 .status {
   min-block-size: 1lh;
   font-size: var(--font-size-sm);
   color: var(--color-success);
-}
-
-.confirm {
-  display: grid;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  border: 1px solid var(--color-warning);
-  border-radius: var(--radius-md);
-  background-color: color-mix(in oklch, var(--color-warning) 10%, transparent);
 }
 </style>
