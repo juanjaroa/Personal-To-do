@@ -1,15 +1,13 @@
 <script setup lang="ts">
-import PageView from '@/shared/components/PageView.vue'
+import StatusTaskList from '@/features/tasks/StatusTaskList.vue'
 </script>
 
 <template>
-  <PageView title="Completed">
-    <p class="placeholder">Las tareas completadas aparecerán aquí.</p>
-  </PageView>
+  <StatusTaskList
+    status="completed"
+    title="Completed"
+    intro="Tareas finalizadas. Conservan toda su información y puedes reactivarlas en cualquier momento."
+    empty="Todavía no has completado ninguna tarea."
+    :actions="['reopen', 'archive']"
+  />
 </template>
-
-<style scoped>
-.placeholder {
-  color: var(--color-text-muted);
-}
-</style>
