@@ -10,6 +10,7 @@ import {
   type Project,
   type Task,
   type TaskChanges,
+  TASK_PRIORITIES,
   TASK_STATUSES,
   toDateKey,
 } from '@/domain'
@@ -17,10 +18,10 @@ import { taskRepository } from '@/data'
 import AppIcon from '@/shared/components/AppIcon.vue'
 import { useToast } from '@/shared/composables/useToast'
 import { formatDateTime } from '@/shared/format'
-import { STATUS_LABELS } from '@/shared/labels'
+import { PRIORITY_LABELS, STATUS_LABELS } from '@/shared/labels'
 import { useTaskDetail } from '@/features/task-detail/useTaskDetail'
 
-export type TaskAction = 'complete' | 'archive'
+export type TaskAction = 'confirm' | 'complete' | 'archive'
 
 const props = withDefaults(
   defineProps<{
@@ -29,8 +30,25 @@ const props = withDefaults(
     /** Nombre accesible de la tabla. */
     label: string
     actions?: TaskAction[]
+    /** Muestra la prioridad como columna editable (fuera de Overview). */
+    showPriority?: boolean
+    showUpdated?: boolean
   }>(),
-  { actions: () => ['complete', 'archive'] },
+  { actions: () => ['complete', 'archive'], showPriority: false, showUpdated: true },
+)
+
+/** Anchos fijos (rem) para alinear columnas entre tablas; el título ocupa el resto. */
+const TITLE_MIN_REM = 14
+const columnWidths = computed(() => {
+  const widths: number[] = [8.5] // Status
+  if (props.showPriority) widths.push(7)
+  widths.push(11, 9) // Due date, Project
+  if (props.showUpdated) widths.push(9)
+  if (props.actions.length) widths.push(props.actions.includes('confirm') ? 11 : 6)
+  return widths
+})
+const tableMinWidth = computed(
+  () => `${TITLE_MIN_REM + columnWidths.value.reduce((sum, w) => sum + w, 0)}rem`,
 )
 
 const { openTask } = useTaskDetail()
@@ -57,6 +75,19 @@ function onStatus(task: Task, event: Event) {
   update(task, { status }, message)
 }
 
+function onPriority(task: Task, event: Event) {
+  update(task, { priority: (event.target as HTMLSelectElement).value as Task['priority'] })
+}
+
+async function confirm(task: Task) {
+  try {
+    await taskRepository.confirm(task.id)
+    toast.show(`«${task.title}» movida a Overview`)
+  } catch {
+    toast.show('No se pudo confirmar la tarea', 'error')
+  }
+}
+
 function onDueDate(task: Task, event: Event) {
   update(task, { dueDate: (event.target as HTMLInputElement).value || null })
 }
@@ -68,23 +99,20 @@ function onProject(task: Task, event: Event) {
 
 <template>
   <div class="table-wrapper" role="region" :aria-label="label" tabindex="0">
-    <table class="task-table">
+    <table class="task-table" :style="{ '--table-min-width': tableMinWidth }">
       <!-- Anchos comunes para que las columnas se alineen entre tablas -->
       <colgroup>
         <col />
-        <col class="col-status" />
-        <col class="col-due" />
-        <col class="col-project" />
-        <col class="col-updated" />
-        <col v-if="actions.length" class="col-actions" />
+        <col v-for="(width, i) in columnWidths" :key="i" :style="{ inlineSize: `${width}rem` }" />
       </colgroup>
       <thead>
         <tr>
           <th scope="col">Task</th>
           <th scope="col">Status</th>
+          <th v-if="showPriority" scope="col">Priority</th>
           <th scope="col">Due date</th>
           <th scope="col">Project</th>
-          <th scope="col">Updated</th>
+          <th v-if="showUpdated" scope="col">Updated</th>
           <th v-if="actions.length" scope="col"><span class="visually-hidden">Acciones</span></th>
         </tr>
       </thead>
@@ -103,6 +131,18 @@ function onProject(task: Task, event: Event) {
               @change="onStatus(task, $event)"
             >
               <option v-for="s in TASK_STATUSES" :key="s" :value="s">{{ STATUS_LABELS[s] }}</option>
+            </select>
+          </td>
+          <td v-if="showPriority" data-label="Priority">
+            <select
+              class="cell-input"
+              :value="task.priority"
+              :aria-label="`Prioridad de ${task.title}`"
+              @change="onPriority(task, $event)"
+            >
+              <option v-for="p in TASK_PRIORITIES" :key="p" :value="p">
+                {{ PRIORITY_LABELS[p] }}
+              </option>
             </select>
           </td>
           <td data-label="Due date">
@@ -135,10 +175,19 @@ function onProject(task: Task, event: Event) {
               </option>
             </select>
           </td>
-          <td data-label="Updated" class="cell-updated">
+          <td v-if="showUpdated" data-label="Updated" class="cell-updated">
             <time :datetime="task.updatedAt">{{ formatDateTime(task.updatedAt) }}</time>
           </td>
           <td v-if="actions.length" class="cell-actions">
+            <button
+              v-if="actions.includes('confirm')"
+              type="button"
+              class="btn confirm-button"
+              :aria-label="`Confirmar «${task.title}» y moverla a Overview`"
+              @click="confirm(task)"
+            >
+              Confirmar
+            </button>
             <button
               v-if="actions.includes('complete')"
               type="button"
@@ -177,7 +226,8 @@ function onProject(task: Task, event: Event) {
 
 .task-table {
   inline-size: 100%;
-  min-inline-size: 44rem;
+  /* Columnas fijas + mínimo para el título; si no cabe, la región hace scroll */
+  min-inline-size: var(--table-min-width);
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
@@ -205,11 +255,11 @@ function onProject(task: Task, event: Event) {
   }
 }
 
-.col-status { inline-size: 9rem; }
-.col-due { inline-size: 13rem; }
-.col-project { inline-size: 10rem; }
-.col-updated { inline-size: 10rem; }
-.col-actions { inline-size: 6rem; }
+.confirm-button {
+  min-block-size: 2.25rem;
+  padding-inline: var(--space-3);
+  font-size: var(--font-size-sm);
+}
 
 .cell-title {
   font-weight: var(--font-weight-normal);
