@@ -21,7 +21,7 @@ import { formatDateTime } from '@/shared/format'
 import { PRIORITY_LABELS, STATUS_LABELS } from '@/shared/labels'
 import { useTaskDetail } from '@/features/task-detail/useTaskDetail'
 
-export type TaskAction = 'confirm' | 'complete' | 'archive'
+export type TaskAction = 'confirm' | 'reopen' | 'complete' | 'archive'
 
 const props = withDefaults(
   defineProps<{
@@ -44,7 +44,10 @@ const columnWidths = computed(() => {
   if (props.showPriority) widths.push(7)
   widths.push(11, 9) // Due date, Project
   if (props.showUpdated) widths.push(9)
-  if (props.actions.length) widths.push(props.actions.includes('confirm') ? 11 : 6)
+  if (props.actions.length) {
+    const hasTextButton = props.actions.includes('confirm') || props.actions.includes('reopen')
+    widths.push(hasTextButton ? 11 : 6)
+  }
   return widths
 })
 const tableMinWidth = computed(
@@ -187,6 +190,15 @@ function onProject(task: Task, event: Event) {
               @click="confirm(task)"
             >
               Confirmar
+            </button>
+            <button
+              v-if="actions.includes('reopen')"
+              type="button"
+              class="btn confirm-button"
+              :aria-label="`Reactivar «${task.title}»`"
+              @click="update(task, { status: 'pending' }, `«${task.title}» reactivada`)"
+            >
+              Reactivar
             </button>
             <button
               v-if="actions.includes('complete')"

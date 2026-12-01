@@ -1,15 +1,13 @@
 <script setup lang="ts">
-import PageView from '@/shared/components/PageView.vue'
+import StatusTaskList from '@/features/tasks/StatusTaskList.vue'
 </script>
 
 <template>
-  <PageView title="Archived">
-    <p class="placeholder">Las tareas archivadas aparecerán aquí.</p>
-  </PageView>
+  <StatusTaskList
+    status="archived"
+    title="Archived"
+    intro="Tareas archivadas, fuera de las vistas de trabajo. Puedes reactivarlas cuando las necesites."
+    empty="No hay tareas archivadas."
+    :actions="['reopen']"
+  />
 </template>
-
-<style scoped>
-.placeholder {
-  color: var(--color-text-muted);
-}
-</style>
