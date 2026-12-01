@@ -1,0 +1,77 @@
+<script setup lang="ts">
+import { nextTick, useTemplateRef, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import QuickAdd from '@/features/quick-add/QuickAdd.vue'
+import TaskDetail from '@/features/task-detail/TaskDetail.vue'
+import ToastHost from '@/shared/components/ToastHost.vue'
+import AppBottomNav from './layout/AppBottomNav.vue'
+import AppSidebar from './layout/AppSidebar.vue'
+import UpdatePrompt from './UpdatePrompt.vue'
+
+const route = useRoute()
+const main = useTemplateRef<HTMLElement>('main')
+
+// Al cambiar de sección, mueve el foco al contenido para lectores de pantalla y teclado.
+watch(
+  () => route.name,
+  async (_to, from) => {
+    if (from === undefined) return
+    await nextTick()
+    main.value?.focus({ preventScroll: true })
+  },
+)
+</script>
+
+<template>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="app-layout">
+    <AppSidebar />
+    <main id="main" ref="main" tabindex="-1" class="app-main">
+      <RouterView />
+    </main>
+    <AppBottomNav />
+  </div>
+  <QuickAdd />
+  <TaskDetail />
+  <ToastHost />
+  <UpdatePrompt />
+</template>
+
+<style scoped>
+.app-layout {
+  min-block-size: 100dvb;
+}
+
+.app-main {
+  outline: none;
+  padding-block-end: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+}
+
+/* Escritorio y tablet: menú lateral */
+@media (width >= 48rem) {
+  .app-layout {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) 1fr;
+  }
+
+  .app-main {
+    padding-block-end: 0;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: var(--z-toast);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  translate: 0 -200%;
+
+  &:focus-visible {
+    translate: 0;
+  }
+}
+</style>

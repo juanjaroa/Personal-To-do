@@ -1,0 +1,49 @@
+# Changelog
+
+Todos los cambios relevantes del proyecto se documentan en este archivo.
+
+El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
+y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
+
+## [0.1.0] - 2026-12-01
+
+Primer MVP funcional: aplicación local-first, sin backend. Los datos se guardan
+en el dispositivo (IndexedDB) y la aplicación funciona sin conexión.
+
+### Añadido
+
+- **Tareas**: título, notas, estado (Pending, In Progress, Completed, Archived),
+  prioridad (Critical a None), fecha límite y proyecto. Borrado lógico y
+  registro de eventos de finalización, incluidas las reaperturas.
+- **Quick Add**: botón flotante en todas las secciones que abre un drawer
+  (lateral en escritorio, inferior en móvil). Guarda con Enter, permanece
+  abierto para seguir capturando y se cierra tras 15 s de inactividad sin
+  descartar nunca texto en silencio.
+- **Inbox**: tareas capturadas pendientes de organizar, con prioridad, fecha y
+  proyecto editables y acción de confirmar para moverlas a Overview.
+- **Overview**: cinco secciones contraíbles por prioridad, cada una con su
+  tabla (Task, Status, Due date, Project, Updated), edición directa, acciones
+  rápidas de completar y archivar y marcado de tareas vencidas.
+- **Detalle de tarea**: drawer con edición de todos los campos, aviso de
+  cambios sin guardar y eliminación con confirmación.
+- **Proyectos**: lista, creación y edición con color, detalle con sus tareas y
+  eliminación con dos opciones (conservar o eliminar sus tareas).
+- **Completed y Archived**: vistas por estado con opción de reactivar.
+- **Navegación adaptable**: menú lateral en escritorio y tablet; barra
+  inferior con menú adicional en móvil.
+- **Tema claro y oscuro** según el sistema y dos densidades (comfortable y
+  compact) preparadas para su configuración.
+- **PWA**: instalable, con service worker que permite abrir y usar la
+  aplicación sin conexión, y aviso de nuevas versiones.
+- **Accesibilidad**: navegación por teclado, foco visible, enlace para saltar
+  al contenido, etiquetas accesibles, indicadores que no dependen solo del
+  color y áreas táctiles adecuadas.
+
+### Pendiente para próximas versiones
+
+- Búsqueda, filtros, ordenamiento y drag and drop (v0.2).
+- Papelera y pantalla de Settings (v0.2).
+- Autenticación con Supabase y sincronización entre dispositivos (v0.3–v0.4).
+- Notificaciones y recordatorios (v0.5).
+
+[0.1.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.1.0
