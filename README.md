@@ -5,7 +5,7 @@ con funcionamiento offline.
 
 ## Estado
 
-**v0.1.0**: MVP local-first. Los datos se guardan en el dispositivo
+**v0.1.1**: MVP local-first. Los datos se guardan en el dispositivo
 (IndexedDB) y la aplicación funciona sin conexión. La autenticación y la
 sincronización entre dispositivos llegarán en versiones posteriores.
 Consulta el [CHANGELOG](CHANGELOG.md) para el detalle de cada versión.
