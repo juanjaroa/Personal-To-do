@@ -99,121 +99,127 @@ function onProject(task: Task, event: Event) {
 </script>
 
 <template>
-  <div class="table-wrapper" role="region" :aria-label="label" tabindex="0">
-    <table class="task-table" :style="{ '--table-min-width': tableMinWidth }">
-      <!-- Anchos comunes para que las columnas se alineen entre tablas -->
-      <colgroup>
-        <col />
-        <col v-for="(width, i) in columnWidths" :key="i" :style="{ inlineSize: `${width}rem` }" />
-      </colgroup>
-      <thead>
-        <tr>
-          <th scope="col">Task</th>
-          <th scope="col">Status</th>
-          <th v-if="showPriority" scope="col">Priority</th>
-          <th scope="col">Due date</th>
-          <th scope="col">Project</th>
-          <th v-if="actions.length" scope="col"><span class="visually-hidden">Acciones</span></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="task in tasks" :key="task.id" :data-overdue="isOverdue(task, today) || undefined">
-          <th scope="row" class="cell-title">
-            <button type="button" class="title-button" @click="openTask(task.id)">
-              {{ task.title }}
-            </button>
-          </th>
-          <td data-label="Status">
-            <select
-              class="cell-input"
-              :value="task.status"
-              :aria-label="`Estado de ${task.title}`"
-              @change="onStatus(task, $event)"
-            >
-              <option v-for="s in TASK_STATUSES" :key="s" :value="s">{{ STATUS_LABELS[s] }}</option>
-            </select>
-          </td>
-          <td v-if="showPriority" data-label="Priority">
-            <select
-              class="cell-input"
-              :value="task.priority"
-              :aria-label="`Prioridad de ${task.title}`"
-              @change="onPriority(task, $event)"
-            >
-              <option v-for="p in TASK_PRIORITIES" :key="p" :value="p">
-                {{ PRIORITY_LABELS[p] }}
-              </option>
-            </select>
-          </td>
-          <td data-label="Due date">
-            <div class="due">
-              <input
-                type="date"
+  <!-- El contenedor externo permite que la consulta de contenedor cambie también el envoltorio -->
+  <div class="task-list">
+    <div class="table-wrapper" role="region" :aria-label="label" tabindex="0">
+      <table class="task-table" :style="{ '--table-min-width': tableMinWidth }">
+        <!-- Anchos comunes para que las columnas se alineen entre tablas -->
+        <colgroup>
+          <col />
+          <col v-for="(width, i) in columnWidths" :key="i" :style="{ inlineSize: `${width}rem` }" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Task</th>
+            <th scope="col">Status</th>
+            <th v-if="showPriority" scope="col">Priority</th>
+            <th scope="col">Due date</th>
+            <th scope="col">Project</th>
+            <th v-if="actions.length" scope="col"><span class="visually-hidden">Acciones</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="task in tasks" :key="task.id" :data-overdue="isOverdue(task, today) || undefined">
+            <th scope="row" class="cell-title">
+              <button type="button" class="title-button" @click="openTask(task.id)">
+                {{ task.title }}
+              </button>
+            </th>
+            <td data-label="Status">
+              <select
                 class="cell-input"
-                :value="task.dueDate ?? ''"
-                :aria-label="`Fecha límite de ${task.title}`"
-                @change="onDueDate(task, $event)"
-              />
-              <span v-if="isOverdue(task, today)" class="overdue-badge">Vencida</span>
-            </div>
-          </td>
-          <td data-label="Project">
-            <select
-              class="cell-input"
-              :value="task.projectId ?? ''"
-              :aria-label="`Proyecto de ${task.title}`"
-              @change="onProject(task, $event)"
-            >
-              <option value="">Sin proyecto</option>
-              <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
-              <!-- Conserva el valor si el proyecto ya no está en la lista -->
-              <option
-                v-if="task.projectId && !projectNames.has(task.projectId)"
-                :value="task.projectId"
+                :value="task.status"
+                :aria-label="`Estado de ${task.title}`"
+                @change="onStatus(task, $event)"
               >
-                (Proyecto no disponible)
-              </option>
-            </select>
-          </td>
-          <td v-if="actions.length" class="cell-actions">
-            <button
-              v-if="actions.includes('confirm')"
-              type="button"
-              class="btn confirm-button"
-              :aria-label="`Confirmar «${task.title}» y moverla a Overview`"
-              @click="confirm(task)"
-            >
-              Confirmar
-            </button>
-            <button
-              v-if="actions.includes('reopen')"
-              type="button"
-              class="btn confirm-button"
-              :aria-label="`Reactivar «${task.title}»`"
-              @click="update(task, { status: 'pending' }, `«${task.title}» reactivada`)"
-            >
-              Reactivar
-            </button>
-            <button
-              v-if="actions.includes('complete')"
-              type="button"
-              class="icon-button"
-              :title="`Completar «${task.title}»`"
-              @click="update(task, { status: 'completed' }, `«${task.title}» completada`)"
-            >
-              <AppIcon name="check" />
-              <span class="visually-hidden">Completar «{{ task.title }}»</span>
-            </button>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+                <option v-for="s in TASK_STATUSES" :key="s" :value="s">{{ STATUS_LABELS[s] }}</option>
+              </select>
+            </td>
+            <td v-if="showPriority" data-label="Priority">
+              <select
+                class="cell-input"
+                :value="task.priority"
+                :aria-label="`Prioridad de ${task.title}`"
+                @change="onPriority(task, $event)"
+              >
+                <option v-for="p in TASK_PRIORITIES" :key="p" :value="p">
+                  {{ PRIORITY_LABELS[p] }}
+                </option>
+              </select>
+            </td>
+            <td data-label="Due date">
+              <div class="due">
+                <input
+                  type="date"
+                  class="cell-input"
+                  :value="task.dueDate ?? ''"
+                  :aria-label="`Fecha límite de ${task.title}`"
+                  @change="onDueDate(task, $event)"
+                />
+                <span v-if="isOverdue(task, today)" class="overdue-badge">Vencida</span>
+              </div>
+            </td>
+            <td data-label="Project">
+              <select
+                class="cell-input"
+                :value="task.projectId ?? ''"
+                :aria-label="`Proyecto de ${task.title}`"
+                @change="onProject(task, $event)"
+              >
+                <option value="">Sin proyecto</option>
+                <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
+                <!-- Conserva el valor si el proyecto ya no está en la lista -->
+                <option
+                  v-if="task.projectId && !projectNames.has(task.projectId)"
+                  :value="task.projectId"
+                >
+                  (Proyecto no disponible)
+                </option>
+              </select>
+            </td>
+            <td v-if="actions.length" class="cell-actions">
+              <button
+                v-if="actions.includes('confirm')"
+                type="button"
+                class="btn confirm-button"
+                :aria-label="`Confirmar «${task.title}» y moverla a Overview`"
+                @click="confirm(task)"
+              >
+                Confirmar
+              </button>
+              <button
+                v-if="actions.includes('reopen')"
+                type="button"
+                class="btn confirm-button"
+                :aria-label="`Reactivar «${task.title}»`"
+                @click="update(task, { status: 'pending' }, `«${task.title}» reactivada`)"
+              >
+                Reactivar
+              </button>
+              <button
+                v-if="actions.includes('complete')"
+                type="button"
+                class="icon-button"
+                :title="`Completar «${task.title}»`"
+                @click="update(task, { status: 'completed' }, `«${task.title}» completada`)"
+              >
+                <AppIcon name="check" />
+                <span class="visually-hidden">Completar «{{ task.title }}»</span>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.table-wrapper {
+.task-list {
   container-type: inline-size;
+}
+
+.table-wrapper {
   overflow-x: auto;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -334,10 +340,20 @@ function onProject(task: Task, event: Event) {
   }
 }
 
-/* Espacio reducido: cada fila se muestra como una tarjeta con etiquetas */
+/*
+ * Espacio reducido: cada fila es una tarjeta independiente. Estado, prioridad,
+ * proyecto y fecha fluyen en la misma línea mientras quepan y saltan si no.
+ */
 @container (width < 44rem) {
+  .table-wrapper {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+  }
+
   .task-table,
-  .task-table :is(tbody, tr, th, td) {
+  .task-table :is(tbody, th, td) {
     display: block;
   }
 
@@ -349,40 +365,70 @@ function onProject(task: Task, event: Event) {
     display: none;
   }
 
-  .task-table tbody tr {
+  .task-table tbody {
     display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    padding: var(--space-2) var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .task-table tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-sm);
 
     & > * {
-      padding: var(--space-1) 0;
+      min-inline-size: 0;
+      padding: 0;
       border: 0 !important;
+    }
+
+    &:hover > * {
+      background-color: transparent;
     }
   }
 
   .cell-title {
-    grid-column: 1 / -1;
-    min-inline-size: 0;
+    flex: 1 1 100%;
   }
 
   .task-table td[data-label] {
     display: grid;
-    grid-template-columns: subgrid;
-    grid-column: 1 / -1;
-    align-items: center;
+    gap: 0.125rem;
+    flex: 1 1 7.5rem;
 
     &::before {
       content: attr(data-label);
       color: var(--color-text-muted);
       font-size: var(--font-size-xs);
-      padding-inline-end: var(--space-3);
     }
   }
 
+  .task-table td[data-label] .cell-input {
+    inline-size: 100%;
+    min-inline-size: 0;
+    padding-inline: var(--space-2);
+    border-color: var(--color-border);
+    text-overflow: ellipsis;
+  }
+
+  /* La fecha va después de estado, prioridad y proyecto */
+  .task-table td[data-label='Due date'] {
+    order: 1;
+  }
+
+  .due .cell-input {
+    flex: 1 1 8rem;
+  }
+
   .cell-actions {
-    grid-column: 1 / -1;
-    text-align: start;
+    order: 2;
+    flex: 0 0 auto;
+    margin-inline-start: auto;
   }
 }
 </style>
