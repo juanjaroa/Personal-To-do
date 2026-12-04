@@ -1,15 +1,18 @@
 <script setup lang="ts">
 import { computed, ref, useTemplateRef, watch } from 'vue'
-import { TASK_PRIORITIES, type TaskPriority, ValidationError } from '@/domain'
+import { DEFAULT_STATUS, TASK_PRIORITIES, type TaskPriority, type TaskStatus, ValidationError } from '@/domain'
 import { projectRepository, taskRepository, useLiveQuery } from '@/data'
 import AppDrawer from '@/shared/components/AppDrawer.vue'
 import AppIcon from '@/shared/components/AppIcon.vue'
 import InlineConfirm from '@/shared/components/InlineConfirm.vue'
 import { useInactivityTimer } from '@/shared/composables/useInactivityTimer'
-import { PRIORITY_LABELS } from '@/shared/labels'
+import { PRIORITY_LABELS, STATUS_LABELS } from '@/shared/labels'
 
 /** Spec 5.8: cierre automático tras 15 s de inactividad. */
 const IDLE_TIMEOUT_MS = 15_000
+
+/** Al crear solo tiene sentido empezar pendiente o ya en curso. */
+const CREATE_STATUSES: readonly TaskStatus[] = ['pending', 'in_progress']
 
 const open = ref(false)
 const showOptions = ref(false)
@@ -18,6 +21,7 @@ const errorMessage = ref('')
 const statusMessage = ref('')
 
 const title = ref('')
+const status = ref<TaskStatus>(DEFAULT_STATUS)
 const priority = ref<TaskPriority>('none')
 const dueDate = ref('')
 const projectId = ref('')
@@ -30,6 +34,7 @@ const { data: projects } = useLiveQuery(() => projectRepository.all(), [])
 const hasDraft = computed(
   () =>
     title.value.trim() !== '' ||
+    status.value !== DEFAULT_STATUS ||
     priority.value !== 'none' ||
     dueDate.value !== '' ||
     projectId.value !== '',
@@ -59,6 +64,7 @@ function close() {
 
 function resetForm() {
   title.value = ''
+  status.value = DEFAULT_STATUS
   priority.value = 'none'
   dueDate.value = ''
   projectId.value = ''
@@ -113,12 +119,13 @@ async function save() {
   try {
     const task = await taskRepository.add({
       title: title.value,
+      status: status.value,
       priority: priority.value,
       dueDate: dueDate.value || null,
       projectId: projectId.value || null,
     })
     resetForm()
-    statusMessage.value = `«${task.title}» añadida a Inbox`
+    statusMessage.value = `«${task.title}» añadida a ${task.location === 'inbox' ? 'Inbox' : 'Overview'}`
   } catch (error) {
     errorMessage.value =
       error instanceof ValidationError ? error.message : 'No se pudo guardar la tarea'
@@ -173,6 +180,12 @@ async function save() {
       </button>
 
       <div v-show="showOptions" id="quick-add-options" class="options">
+        <div class="field">
+          <label for="quick-add-status">Estado</label>
+          <select id="quick-add-status" v-model="status" class="input">
+            <option v-for="s in CREATE_STATUSES" :key="s" :value="s">{{ STATUS_LABELS[s] }}</option>
+          </select>
+        </div>
         <div class="field">
           <label for="quick-add-priority">Prioridad</label>
           <select id="quick-add-priority" v-model="priority" class="input">
