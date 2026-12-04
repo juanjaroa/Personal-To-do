@@ -279,11 +279,22 @@ async function remove() {
   font-size: var(--font-size-sm);
 }
 
+/* Una fecha por línea, con su etiqueta delante */
 .meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
+  display: grid;
+  gap: var(--space-1);
   margin: 0;
+
+  & > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-2);
+  }
+
+  & dt::after {
+    content: ':';
+  }
+
   font-size: var(--font-size-sm);
   color: var(--color-text-muted);
 
