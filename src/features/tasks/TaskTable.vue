@@ -17,7 +17,6 @@ import {
 import { taskRepository } from '@/data'
 import AppIcon from '@/shared/components/AppIcon.vue'
 import { useToast } from '@/shared/composables/useToast'
-import { formatDateTime } from '@/shared/format'
 import { PRIORITY_LABELS, STATUS_LABELS } from '@/shared/labels'
 import { useTaskDetail } from '@/features/task-detail/useTaskDetail'
 
@@ -32,9 +31,8 @@ const props = withDefaults(
     actions?: TaskAction[]
     /** Muestra la prioridad como columna editable (fuera de Overview). */
     showPriority?: boolean
-    showUpdated?: boolean
   }>(),
-  { actions: () => ['complete', 'archive'], showPriority: false, showUpdated: true },
+  { actions: () => ['complete', 'archive'], showPriority: false },
 )
 
 /** Anchos fijos (rem) para alinear columnas entre tablas; el título ocupa el resto. */
@@ -43,7 +41,6 @@ const columnWidths = computed(() => {
   const widths: number[] = [8.5] // Status
   if (props.showPriority) widths.push(7)
   widths.push(11, 9) // Due date, Project
-  if (props.showUpdated) widths.push(9)
   if (props.actions.length) {
     const hasTextButton = props.actions.includes('confirm') || props.actions.includes('reopen')
     widths.push(hasTextButton ? 11 : 6)
@@ -115,7 +112,6 @@ function onProject(task: Task, event: Event) {
           <th v-if="showPriority" scope="col">Priority</th>
           <th scope="col">Due date</th>
           <th scope="col">Project</th>
-          <th v-if="showUpdated" scope="col">Updated</th>
           <th v-if="actions.length" scope="col"><span class="visually-hidden">Acciones</span></th>
         </tr>
       </thead>
@@ -177,9 +173,6 @@ function onProject(task: Task, event: Event) {
                 (Proyecto no disponible)
               </option>
             </select>
-          </td>
-          <td v-if="showUpdated" data-label="Updated" class="cell-updated">
-            <time :datetime="task.updatedAt">{{ formatDateTime(task.updatedAt) }}</time>
           </td>
           <td v-if="actions.length" class="cell-actions">
             <button
@@ -328,11 +321,6 @@ function onProject(task: Task, event: Event) {
   font-weight: var(--font-weight-medium);
 }
 
-.cell-updated {
-  color: var(--color-text-muted);
-  white-space: nowrap;
-}
-
 .cell-actions {
   white-space: nowrap;
   text-align: end;
@@ -399,10 +387,6 @@ function onProject(task: Task, event: Event) {
       font-size: var(--font-size-xs);
       padding-inline-end: var(--space-3);
     }
-  }
-
-  .cell-updated time {
-    padding: var(--space-2);
   }
 
   .cell-actions {
