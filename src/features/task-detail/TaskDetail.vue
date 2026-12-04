@@ -185,11 +185,12 @@ async function remove() {
         ></textarea>
       </div>
 
-      <div class="grid">
+      <div class="field-group">
         <div class="field">
-          <label for="task-status">Estado</label>
-          <select id="task-status" v-model="form.status" class="input">
-            <option v-for="s in TASK_STATUSES" :key="s" :value="s">{{ STATUS_LABELS[s] }}</option>
+          <label for="task-project">Proyecto</label>
+          <select id="task-project" v-model="form.projectId" class="input">
+            <option value="">Sin proyecto</option>
+            <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
           </select>
         </div>
         <div class="field">
@@ -200,15 +201,16 @@ async function remove() {
             </option>
           </select>
         </div>
+      </div>
+      <div class="field-group">
         <div class="field">
           <label for="task-due">Fecha límite</label>
           <input id="task-due" v-model="form.dueDate" type="date" class="input" />
         </div>
         <div class="field">
-          <label for="task-project">Proyecto</label>
-          <select id="task-project" v-model="form.projectId" class="input">
-            <option value="">Sin proyecto</option>
-            <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
+          <label for="task-status">Estado</label>
+          <select id="task-status" v-model="form.status" class="input">
+            <option v-for="s in TASK_STATUSES" :key="s" :value="s">{{ STATUS_LABELS[s] }}</option>
           </select>
         </div>
       </div>
@@ -275,12 +277,6 @@ async function remove() {
   border-radius: var(--radius-md);
   background-color: color-mix(in oklch, var(--color-accent) 10%, transparent);
   font-size: var(--font-size-sm);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-  gap: var(--space-3);
 }
 
 .meta {

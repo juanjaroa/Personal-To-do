@@ -200,9 +200,10 @@ async function save() {
         </div>
         <div class="field-group">
           <div class="field">
-            <label for="quick-add-status">Estado</label>
-            <select id="quick-add-status" v-model="status" class="input">
-              <option v-for="s in CREATE_STATUSES" :key="s" :value="s">{{ STATUS_LABELS[s] }}</option>
+            <label for="quick-add-project">Proyecto</label>
+            <select id="quick-add-project" v-model="projectId" class="input">
+              <option value="">Sin proyecto</option>
+              <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
             </select>
           </div>
           <div class="field">
@@ -220,10 +221,9 @@ async function save() {
             <input id="quick-add-due" v-model="dueDate" type="date" class="input" />
           </div>
           <div class="field">
-            <label for="quick-add-project">Proyecto</label>
-            <select id="quick-add-project" v-model="projectId" class="input">
-              <option value="">Sin proyecto</option>
-              <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
+            <label for="quick-add-status">Estado</label>
+            <select id="quick-add-status" v-model="status" class="input">
+              <option v-for="s in CREATE_STATUSES" :key="s" :value="s">{{ STATUS_LABELS[s] }}</option>
             </select>
           </div>
         </div>
@@ -309,17 +309,6 @@ async function save() {
 .options {
   display: grid;
   gap: var(--space-3);
-}
-
-/* Dos campos por fila mientras quepan; en pantallas estrechas se apilan */
-.field-group {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: var(--space-3);
-
-  & .input {
-    min-inline-size: 0;
-  }
 }
 
 .status {
