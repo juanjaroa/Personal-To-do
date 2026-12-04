@@ -6,6 +6,7 @@ import {
   completionEventFor,
   confirmTask,
   createTask,
+  initialLocation,
   isActive,
   isOverdue,
   updateTask,
@@ -42,6 +43,10 @@ describe('createTask', () => {
     expect(task).toMatchObject({ priority: 'high', dueDate: '2026-12-24', projectId: 'p1' })
   })
 
+  it('permite crear la tarea ya en curso', () => {
+    expect(createTask({ title: 'x', status: 'in_progress' }, T0).status).toBe('in_progress')
+  })
+
   it('recorta el título y rechaza títulos vacíos', () => {
     expect(createTask({ title: '  Hola  ' }, T0).title).toBe('Hola')
     expect(() => createTask({ title: '   ' }, T0)).toThrow(ValidationError)
@@ -54,6 +59,30 @@ describe('createTask', () => {
 
   it('genera ids únicos', () => {
     expect(createTask({ title: 'a' }, T0).id).not.toBe(createTask({ title: 'b' }, T0).id)
+  })
+})
+
+describe('initialLocation', () => {
+  it('envía a Inbox las tareas con únicamente título', () => {
+    expect(initialLocation({ title: 'x' })).toBe('inbox')
+    expect(
+      initialLocation({ title: 'x', status: 'pending', priority: 'none', dueDate: null, projectId: null }),
+    ).toBe('inbox')
+  })
+
+  it.each([
+    ['estado', { status: 'in_progress' as const }],
+    ['prioridad', { priority: 'low' as const }],
+    ['fecha', { dueDate: '2026-12-24' }],
+    ['proyecto', { projectId: 'p1' }],
+    ['notas', { notes: 'detalle' }],
+  ])('envía a la vista general si se indica %s', (_, extra) => {
+    expect(initialLocation({ title: 'x', ...extra })).toBe('overview')
+    expect(createTask({ title: 'x', ...extra }, T0).location).toBe('overview')
+  })
+
+  it('respeta una ubicación explícita', () => {
+    expect(initialLocation({ title: 'x', priority: 'high', location: 'inbox' })).toBe('inbox')
   })
 })
 
