@@ -1,5 +1,7 @@
-# Documentación privada
+# Documentación privada y capturas sueltas en la raíz (public/ no se ve afectado)
 *.pdf
+/*.png
+/*.jpg
 
 # Dependencias
 node_modules/

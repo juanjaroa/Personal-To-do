@@ -42,6 +42,7 @@ export interface CompletionEvent {
 export interface NewTaskInput {
   title: string
   notes?: string
+  status?: TaskStatus
   priority?: TaskPriority
   dueDate?: DateKey | null
   projectId?: string | null
@@ -59,17 +60,32 @@ function validateDueDate(dueDate: DateKey | null): DateKey | null {
   return dueDate
 }
 
+/**
+ * Ubicación al crear: solo las capturas rápidas (únicamente título) van a Inbox.
+ * Si la tarea trae cualquier otro dato, ya está organizada y pasa a la vista general.
+ */
+export function initialLocation(input: NewTaskInput): TaskLocation {
+  if (input.location) return input.location
+  const hasDetails =
+    (input.status ?? DEFAULT_STATUS) !== DEFAULT_STATUS ||
+    (input.priority ?? DEFAULT_PRIORITY) !== DEFAULT_PRIORITY ||
+    Boolean(input.dueDate) ||
+    Boolean(input.projectId) ||
+    Boolean(input.notes?.trim())
+  return hasDetails ? 'overview' : 'inbox'
+}
+
 /** Crea una tarea con los valores predeterminados de Quick Add. */
 export function createTask(input: NewTaskInput, now: Date = new Date()): Task {
   return {
     ...createBaseEntity(now),
     title: requireText(input.title, 'title', 'El título'),
     notes: input.notes ?? '',
-    status: DEFAULT_STATUS,
+    status: input.status ?? DEFAULT_STATUS,
     priority: input.priority ?? DEFAULT_PRIORITY,
     dueDate: validateDueDate(input.dueDate ?? null),
     projectId: input.projectId ?? null,
-    location: input.location ?? 'inbox',
+    location: initialLocation(input),
   }
 }
 
