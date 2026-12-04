@@ -80,7 +80,6 @@ async function remove(mode: ProjectDeletionMode) {
         :projects="projects"
         :label="`Tareas pendientes de ${project.name}`"
         show-priority
-        :show-updated="false"
       />
       <p v-else class="muted">No hay tareas pendientes en este proyecto.</p>
       <p v-if="completedCount" class="muted">
