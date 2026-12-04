@@ -5,7 +5,7 @@ con funcionamiento offline.
 
 ## Estado
 
-**v0.1.0**: MVP local-first. Los datos se guardan en el dispositivo
+**v0.1.1**: MVP local-first. Los datos se guardan en el dispositivo
 (IndexedDB) y la aplicación funciona sin conexión. La autenticación y la
 sincronización entre dispositivos llegarán en versiones posteriores.
 Consulta el [CHANGELOG](CHANGELOG.md) para el detalle de cada versión.
@@ -62,7 +62,15 @@ Los commits siguen [Conventional Commits](https://www.conventionalcommits.org/es
 
 ## Despliegue
 
-Cloudflare Pages despliega automáticamente la rama `main`:
+Producción: **https://vinnie.jroa.win** (también en https://personal-to-do.pages.dev).
 
-- Comando de build: `pnpm build`
-- Directorio de salida: `dist`
+Cloudflare Pages (plan Free), proyecto `personal-to-do`, conectado a este
+repositorio:
+
+- Rama de producción: `main`. Cada release publicada en `main` se despliega sola.
+- Preview deployments: desactivadas, para no consumir builds de la cuenta.
+- Comando de build: `pnpm build` · Directorio de salida: `dist` · Node 24 (`.node-version`).
+- Dominio personalizado `vinnie.jroa.win`: CNAME gestionado por Cloudflare.
+
+No se necesitan redirecciones: sin `404.html`, Pages sirve `index.html` en
+cualquier ruta (SPA).

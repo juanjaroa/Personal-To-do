@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, reactive, ref, useTemplateRef, watch } from 'vue'
 import {
   TASK_PRIORITIES,
   TASK_STATUSES,
@@ -12,11 +12,15 @@ import {
 import { projectRepository, taskRepository, useLiveQuery } from '@/data'
 import AppDrawer from '@/shared/components/AppDrawer.vue'
 import InlineConfirm from '@/shared/components/InlineConfirm.vue'
+import { useAutoGrow } from '@/shared/composables/useAutoGrow'
+import { useToast } from '@/shared/composables/useToast'
 import { formatDateTime } from '@/shared/format'
 import { PRIORITY_LABELS, STATUS_LABELS } from '@/shared/labels'
 import { useTaskDetail } from './useTaskDetail'
 
 const { openTaskId, closeTask } = useTaskDetail()
+const toast = useToast()
+
 const { data: projects } = useLiveQuery(() => projectRepository.all(), [])
 
 /** Copia de la tarea al abrir; el formulario se compara con ella. */
@@ -60,6 +64,10 @@ const changes = computed<TaskChanges>(() => {
 })
 const isDirty = computed(() => Object.keys(changes.value).length > 0)
 
+/** Notas: 2 líneas de inicio, crecen hasta 6 y después hacen scroll. */
+const notesInput = useTemplateRef<HTMLTextAreaElement>('notesInput')
+const notesAutoGrow = useAutoGrow(notesInput, () => form.notes, { minRows: 2, maxRows: 6 })
+
 watch(openTaskId, async (id) => {
   if (!id) return
   // Si se cerró a la fuerza con cambios pendientes, se conserva el borrador.
@@ -71,6 +79,7 @@ watch(openTaskId, async (id) => {
   }
   task.value = found
   loadForm(found)
+  notesAutoGrow.reset()
 })
 
 watch(
@@ -116,6 +125,20 @@ async function confirmFromInbox() {
   task.value = await taskRepository.confirm(task.value.id)
 }
 
+/** Archiva guardando también los cambios pendientes del formulario. */
+async function archive() {
+  const t = task.value
+  if (!t) return
+  try {
+    task.value = await taskRepository.update(t.id, { ...changes.value, status: 'archived' })
+    toast.show(`«${task.value.title}» archivada`)
+    close()
+  } catch (error) {
+    errorMessage.value =
+      error instanceof ValidationError ? error.message : 'No se pudo archivar la tarea'
+  }
+}
+
 async function remove() {
   if (!task.value) return
   await taskRepository.remove(task.value.id)
@@ -153,14 +176,21 @@ async function remove() {
 
       <div class="field">
         <label for="task-notes">Notas</label>
-        <textarea id="task-notes" v-model="form.notes" class="input" rows="5"></textarea>
+        <textarea
+          id="task-notes"
+          ref="notesInput"
+          v-model="form.notes"
+          class="input"
+          rows="2"
+        ></textarea>
       </div>
 
-      <div class="grid">
+      <div class="field-group">
         <div class="field">
-          <label for="task-status">Estado</label>
-          <select id="task-status" v-model="form.status" class="input">
-            <option v-for="s in TASK_STATUSES" :key="s" :value="s">{{ STATUS_LABELS[s] }}</option>
+          <label for="task-project">Proyecto</label>
+          <select id="task-project" v-model="form.projectId" class="input">
+            <option value="">Sin proyecto</option>
+            <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
           </select>
         </div>
         <div class="field">
@@ -171,15 +201,16 @@ async function remove() {
             </option>
           </select>
         </div>
+      </div>
+      <div class="field-group">
         <div class="field">
           <label for="task-due">Fecha límite</label>
           <input id="task-due" v-model="form.dueDate" type="date" class="input" />
         </div>
         <div class="field">
-          <label for="task-project">Proyecto</label>
-          <select id="task-project" v-model="form.projectId" class="input">
-            <option value="">Sin proyecto</option>
-            <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
+          <label for="task-status">Estado</label>
+          <select id="task-status" v-model="form.status" class="input">
+            <option v-for="s in TASK_STATUSES" :key="s" :value="s">{{ STATUS_LABELS[s] }}</option>
           </select>
         </div>
       </div>
@@ -215,7 +246,12 @@ async function remove() {
       </InlineConfirm>
 
       <div v-else class="footer">
-        <button type="button" class="btn btn-danger" @click="confirming = 'delete'">Eliminar</button>
+        <div class="button-row">
+          <button type="button" class="btn btn-danger" @click="confirming = 'delete'">Eliminar</button>
+          <button v-if="task.status !== 'archived'" type="button" class="btn" @click="archive">
+            Archivar
+          </button>
+        </div>
         <div class="button-row">
           <button type="button" class="btn" @click="requestClose">Cancelar</button>
           <button type="submit" class="btn btn-primary">Guardar</button>
@@ -243,17 +279,22 @@ async function remove() {
   font-size: var(--font-size-sm);
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-  gap: var(--space-3);
-}
-
+/* Una fecha por línea, con su etiqueta delante */
 .meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
+  display: grid;
+  gap: var(--space-1);
   margin: 0;
+
+  & > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-2);
+  }
+
+  & dt::after {
+    content: ':';
+  }
+
   font-size: var(--font-size-sm);
   color: var(--color-text-muted);
 

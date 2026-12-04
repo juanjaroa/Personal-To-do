@@ -8,6 +8,6 @@ import StatusTaskList from '@/features/tasks/StatusTaskList.vue'
     title="Completed"
     intro="Tareas finalizadas. Conservan toda su información y puedes reactivarlas en cualquier momento."
     empty="Todavía no has completado ninguna tarea."
-    :actions="['reopen', 'archive']"
+    :actions="['reopen']"
   />
 </template>
