@@ -64,9 +64,9 @@ const changes = computed<TaskChanges>(() => {
 })
 const isDirty = computed(() => Object.keys(changes.value).length > 0)
 
-/** Notas: 3 líneas de inicio, crecen hasta 6 y después hacen scroll. */
+/** Notas: 2 líneas de inicio, crecen hasta 6 y después hacen scroll. */
 const notesInput = useTemplateRef<HTMLTextAreaElement>('notesInput')
-const notesAutoGrow = useAutoGrow(notesInput, () => form.notes, { minRows: 3, maxRows: 6 })
+const notesAutoGrow = useAutoGrow(notesInput, () => form.notes, { minRows: 2, maxRows: 6 })
 
 watch(openTaskId, async (id) => {
   if (!id) return
@@ -181,7 +181,7 @@ async function remove() {
           ref="notesInput"
           v-model="form.notes"
           class="input"
-          rows="3"
+          rows="2"
         ></textarea>
       </div>
 
