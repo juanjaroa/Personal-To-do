@@ -23,7 +23,7 @@ const sorted = computed(() => [...tasks.value].sort((a, b) => b.createdAt.locale
       :tasks="sorted"
       :projects="projects"
       label="Tareas en Inbox"
-      :actions="['confirm', 'complete', 'archive']"
+      :actions="['confirm', 'complete']"
       show-priority
     />
     <p v-else-if="!loading" class="empty">
