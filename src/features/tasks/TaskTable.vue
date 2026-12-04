@@ -20,7 +20,8 @@ import { useToast } from '@/shared/composables/useToast'
 import { PRIORITY_LABELS, STATUS_LABELS } from '@/shared/labels'
 import { useTaskDetail } from '@/features/task-detail/useTaskDetail'
 
-export type TaskAction = 'confirm' | 'reopen' | 'complete' | 'archive'
+/** Acciones rápidas por fila; archivar solo está en el detalle de la tarea. */
+export type TaskAction = 'confirm' | 'reopen' | 'complete'
 
 const props = withDefaults(
   defineProps<{
@@ -32,7 +33,7 @@ const props = withDefaults(
     /** Muestra la prioridad como columna editable (fuera de Overview). */
     showPriority?: boolean
   }>(),
-  { actions: () => ['complete', 'archive'], showPriority: false },
+  { actions: () => ['complete'], showPriority: false },
 )
 
 /** Anchos fijos (rem) para alinear columnas entre tablas; el título ocupa el resto. */
@@ -43,7 +44,7 @@ const columnWidths = computed(() => {
   widths.push(11, 9) // Due date, Project
   if (props.actions.length) {
     const hasTextButton = props.actions.includes('confirm') || props.actions.includes('reopen')
-    widths.push(hasTextButton ? 11 : 6)
+    widths.push(hasTextButton ? 11 : 3.5)
   }
   return widths
 })
@@ -202,16 +203,6 @@ function onProject(task: Task, event: Event) {
             >
               <AppIcon name="check" />
               <span class="visually-hidden">Completar «{{ task.title }}»</span>
-            </button>
-            <button
-              v-if="actions.includes('archive')"
-              type="button"
-              class="icon-button"
-              :title="`Archivar «${task.title}»`"
-              @click="update(task, { status: 'archived' }, `«${task.title}» archivada`)"
-            >
-              <AppIcon name="archived" />
-              <span class="visually-hidden">Archivar «{{ task.title }}»</span>
             </button>
           </td>
         </tr>

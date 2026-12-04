@@ -12,11 +12,13 @@ import {
 import { projectRepository, taskRepository, useLiveQuery } from '@/data'
 import AppDrawer from '@/shared/components/AppDrawer.vue'
 import InlineConfirm from '@/shared/components/InlineConfirm.vue'
+import { useToast } from '@/shared/composables/useToast'
 import { formatDateTime } from '@/shared/format'
 import { PRIORITY_LABELS, STATUS_LABELS } from '@/shared/labels'
 import { useTaskDetail } from './useTaskDetail'
 
 const { openTaskId, closeTask } = useTaskDetail()
+const toast = useToast()
 const { data: projects } = useLiveQuery(() => projectRepository.all(), [])
 
 /** Copia de la tarea al abrir; el formulario se compara con ella. */
@@ -114,6 +116,20 @@ async function save() {
 async function confirmFromInbox() {
   if (!task.value) return
   task.value = await taskRepository.confirm(task.value.id)
+}
+
+/** Archiva guardando también los cambios pendientes del formulario. */
+async function archive() {
+  const t = task.value
+  if (!t) return
+  try {
+    task.value = await taskRepository.update(t.id, { ...changes.value, status: 'archived' })
+    toast.show(`«${task.value.title}» archivada`)
+    close()
+  } catch (error) {
+    errorMessage.value =
+      error instanceof ValidationError ? error.message : 'No se pudo archivar la tarea'
+  }
 }
 
 async function remove() {
@@ -215,7 +231,12 @@ async function remove() {
       </InlineConfirm>
 
       <div v-else class="footer">
-        <button type="button" class="btn btn-danger" @click="confirming = 'delete'">Eliminar</button>
+        <div class="button-row">
+          <button type="button" class="btn btn-danger" @click="confirming = 'delete'">Eliminar</button>
+          <button v-if="task.status !== 'archived'" type="button" class="btn" @click="archive">
+            Archivar
+          </button>
+        </div>
         <div class="button-row">
           <button type="button" class="btn" @click="requestClose">Cancelar</button>
           <button type="submit" class="btn btn-primary">Guardar</button>
