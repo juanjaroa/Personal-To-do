@@ -5,6 +5,34 @@ Todos los cambios relevantes del proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.1.1] - 2026-12-04
+
+Ajustes de uso sobre el MVP, sin módulos nuevos. Los datos existentes se
+conservan: no cambia el esquema de la base de datos.
+
+### Añadido
+
+- **Quick Add › Más opciones**: campos de notas y de estado (Pending o
+  In Progress), para crear tareas ya en curso.
+- **Detalle de tarea**: botón «Archivar», que guarda también los cambios
+  pendientes del formulario.
+
+### Cambiado
+
+- **Inbox solo recibe capturas rápidas**: una tarea creada únicamente con
+  título va a Inbox; si se indica estado, prioridad, fecha, proyecto o notas,
+  va directamente a Overview. Las tareas que ya estaban en Inbox no se mueven.
+- **Orden común de los campos** en Quick Add, el detalle y las tablas:
+  proyecto y prioridad, y después fecha límite y estado.
+- **Tablas**: sin la columna Updated (la fecha queda en el detalle) y sin el
+  botón rápido de archivar; archivar solo está en el detalle.
+- **Móvil**: cada tarea es una tarjeta independiente, con los campos en
+  parejas de dos columnas.
+- **Notas**: empiezan con 2 líneas, crecen hasta 6 y después muestran scroll;
+  se pueden redimensionar a mano.
+- **Detalle**: las fechas de creación y de última modificación van cada una
+  en su línea, junto a su etiqueta.
+
 ## [0.1.0] - 2026-12-01
 
 Primer MVP funcional: aplicación local-first, sin backend. Los datos se guardan
