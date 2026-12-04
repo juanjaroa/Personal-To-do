@@ -23,9 +23,8 @@ const sorted = computed(() => [...tasks.value].sort((a, b) => b.createdAt.locale
       :tasks="sorted"
       :projects="projects"
       label="Tareas en Inbox"
-      :actions="['confirm', 'complete', 'archive']"
+      :actions="['confirm', 'complete']"
       show-priority
-      :show-updated="false"
     />
     <p v-else-if="!loading" class="empty">
       Inbox está vacío. Las tareas que crees con «Nueva tarea» aparecerán aquí.
