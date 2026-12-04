@@ -30,6 +30,17 @@
     line-height: var(--line-height);
   }
 
+  /* Campos en parejas (dos por fila mientras quepan) */
+  .field-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--space-3);
+
+    & .input {
+      min-inline-size: 0;
+    }
+  }
+
   .field-error {
     font-size: var(--font-size-sm);
     color: var(--color-danger);
