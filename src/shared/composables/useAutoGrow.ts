@@ -13,7 +13,7 @@ interface AutoGrowOptions {
 export function useAutoGrow(
   textarea: Readonly<Ref<HTMLTextAreaElement | null>>,
   value: WatchSource<string>,
-  { minRows = 3, maxRows = 6 }: AutoGrowOptions = {},
+  { minRows = 2, maxRows = 6 }: AutoGrowOptions = {},
 ) {
   let autoHeight = 0
   let userResized = false
