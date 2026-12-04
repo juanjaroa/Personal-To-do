@@ -39,9 +39,9 @@ const props = withDefaults(
 /** Anchos fijos (rem) para alinear columnas entre tablas; el título ocupa el resto. */
 const TITLE_MIN_REM = 14
 const columnWidths = computed(() => {
-  const widths: number[] = [8.5] // Status
+  const widths: number[] = [9] // Project
   if (props.showPriority) widths.push(7)
-  widths.push(11, 9) // Due date, Project
+  widths.push(11, 8.5) // Due date, Status
   if (props.actions.length) {
     const hasTextButton = props.actions.includes('confirm') || props.actions.includes('reopen')
     widths.push(hasTextButton ? 11 : 3.5)
@@ -111,10 +111,10 @@ function onProject(task: Task, event: Event) {
         <thead>
           <tr>
             <th scope="col">Task</th>
-            <th scope="col">Status</th>
+            <th scope="col">Project</th>
             <th v-if="showPriority" scope="col">Priority</th>
             <th scope="col">Due date</th>
-            <th scope="col">Project</th>
+            <th scope="col">Status</th>
             <th v-if="actions.length" scope="col"><span class="visually-hidden">Acciones</span></th>
           </tr>
         </thead>
@@ -125,14 +125,22 @@ function onProject(task: Task, event: Event) {
                 {{ task.title }}
               </button>
             </th>
-            <td data-label="Status">
+            <td data-label="Project">
               <select
                 class="cell-input"
-                :value="task.status"
-                :aria-label="`Estado de ${task.title}`"
-                @change="onStatus(task, $event)"
+                :value="task.projectId ?? ''"
+                :aria-label="`Proyecto de ${task.title}`"
+                @change="onProject(task, $event)"
               >
-                <option v-for="s in TASK_STATUSES" :key="s" :value="s">{{ STATUS_LABELS[s] }}</option>
+                <option value="">Sin proyecto</option>
+                <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
+                <!-- Conserva el valor si el proyecto ya no está en la lista -->
+                <option
+                  v-if="task.projectId && !projectNames.has(task.projectId)"
+                  :value="task.projectId"
+                >
+                  (Proyecto no disponible)
+                </option>
               </select>
             </td>
             <td v-if="showPriority" data-label="Priority">
@@ -159,22 +167,14 @@ function onProject(task: Task, event: Event) {
                 <span v-if="isOverdue(task, today)" class="overdue-badge">Vencida</span>
               </div>
             </td>
-            <td data-label="Project">
+            <td data-label="Status">
               <select
                 class="cell-input"
-                :value="task.projectId ?? ''"
-                :aria-label="`Proyecto de ${task.title}`"
-                @change="onProject(task, $event)"
+                :value="task.status"
+                :aria-label="`Estado de ${task.title}`"
+                @change="onStatus(task, $event)"
               >
-                <option value="">Sin proyecto</option>
-                <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
-                <!-- Conserva el valor si el proyecto ya no está en la lista -->
-                <option
-                  v-if="task.projectId && !projectNames.has(task.projectId)"
-                  :value="task.projectId"
-                >
-                  (Proyecto no disponible)
-                </option>
+                <option v-for="s in TASK_STATUSES" :key="s" :value="s">{{ STATUS_LABELS[s] }}</option>
               </select>
             </td>
             <td v-if="actions.length" class="cell-actions">
@@ -341,8 +341,9 @@ function onProject(task: Task, event: Event) {
 }
 
 /*
- * Espacio reducido: cada fila es una tarjeta independiente. Estado, prioridad,
- * proyecto y fecha fluyen en la misma línea mientras quepan y saltan si no.
+ * Espacio reducido: cada fila es una tarjeta independiente con los campos en
+ * parejas, en el mismo orden que Quick Add y el detalle: proyecto y prioridad,
+ * fecha y estado.
  */
 @container (width < 44rem) {
   .table-wrapper {
@@ -371,9 +372,9 @@ function onProject(task: Task, event: Event) {
   }
 
   .task-table tbody tr {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
     gap: var(--space-2) var(--space-3);
     padding: var(--space-3);
     border: 1px solid var(--color-border);
@@ -393,13 +394,12 @@ function onProject(task: Task, event: Event) {
   }
 
   .cell-title {
-    flex: 1 1 100%;
+    grid-column: 1 / -1;
   }
 
   .task-table td[data-label] {
     display: grid;
     gap: 0.125rem;
-    flex: 1 1 7.5rem;
 
     &::before {
       content: attr(data-label);
@@ -416,19 +416,15 @@ function onProject(task: Task, event: Event) {
     text-overflow: ellipsis;
   }
 
-  /* La fecha va después de estado, prioridad y proyecto */
-  .task-table td[data-label='Due date'] {
-    order: 1;
-  }
-
   .due .cell-input {
     flex: 1 1 8rem;
   }
 
-  .cell-actions {
-    order: 2;
-    flex: 0 0 auto;
-    margin-inline-start: auto;
+  /* Ocupa la celda libre junto al último campo, o la segunda columna de una fila nueva */
+  .task-table .cell-actions {
+    grid-column: auto / -1;
+    align-self: end;
+    text-align: end;
   }
 }
 </style>

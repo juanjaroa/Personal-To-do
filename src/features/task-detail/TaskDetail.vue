@@ -185,11 +185,12 @@ async function remove() {
         ></textarea>
       </div>
 
-      <div class="grid">
+      <div class="field-group">
         <div class="field">
-          <label for="task-status">Estado</label>
-          <select id="task-status" v-model="form.status" class="input">
-            <option v-for="s in TASK_STATUSES" :key="s" :value="s">{{ STATUS_LABELS[s] }}</option>
+          <label for="task-project">Proyecto</label>
+          <select id="task-project" v-model="form.projectId" class="input">
+            <option value="">Sin proyecto</option>
+            <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
           </select>
         </div>
         <div class="field">
@@ -200,15 +201,16 @@ async function remove() {
             </option>
           </select>
         </div>
+      </div>
+      <div class="field-group">
         <div class="field">
           <label for="task-due">Fecha límite</label>
           <input id="task-due" v-model="form.dueDate" type="date" class="input" />
         </div>
         <div class="field">
-          <label for="task-project">Proyecto</label>
-          <select id="task-project" v-model="form.projectId" class="input">
-            <option value="">Sin proyecto</option>
-            <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
+          <label for="task-status">Estado</label>
+          <select id="task-status" v-model="form.status" class="input">
+            <option v-for="s in TASK_STATUSES" :key="s" :value="s">{{ STATUS_LABELS[s] }}</option>
           </select>
         </div>
       </div>
@@ -277,17 +279,22 @@ async function remove() {
   font-size: var(--font-size-sm);
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-  gap: var(--space-3);
-}
-
+/* Una fecha por línea, con su etiqueta delante */
 .meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
+  display: grid;
+  gap: var(--space-1);
   margin: 0;
+
+  & > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-2);
+  }
+
+  & dt::after {
+    content: ':';
+  }
+
   font-size: var(--font-size-sm);
   color: var(--color-text-muted);
 
