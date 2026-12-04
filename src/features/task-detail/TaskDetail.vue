@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, reactive, ref, watch } from 'vue'
+import { computed, reactive, ref, useTemplateRef, watch } from 'vue'
 import {
   TASK_PRIORITIES,
   TASK_STATUSES,
@@ -12,6 +12,7 @@ import {
 import { projectRepository, taskRepository, useLiveQuery } from '@/data'
 import AppDrawer from '@/shared/components/AppDrawer.vue'
 import InlineConfirm from '@/shared/components/InlineConfirm.vue'
+import { useAutoGrow } from '@/shared/composables/useAutoGrow'
 import { useToast } from '@/shared/composables/useToast'
 import { formatDateTime } from '@/shared/format'
 import { PRIORITY_LABELS, STATUS_LABELS } from '@/shared/labels'
@@ -19,6 +20,7 @@ import { useTaskDetail } from './useTaskDetail'
 
 const { openTaskId, closeTask } = useTaskDetail()
 const toast = useToast()
+
 const { data: projects } = useLiveQuery(() => projectRepository.all(), [])
 
 /** Copia de la tarea al abrir; el formulario se compara con ella. */
@@ -62,6 +64,10 @@ const changes = computed<TaskChanges>(() => {
 })
 const isDirty = computed(() => Object.keys(changes.value).length > 0)
 
+/** Notas: 3 líneas de inicio, crecen hasta 6 y después hacen scroll. */
+const notesInput = useTemplateRef<HTMLTextAreaElement>('notesInput')
+const notesAutoGrow = useAutoGrow(notesInput, () => form.notes, { minRows: 3, maxRows: 6 })
+
 watch(openTaskId, async (id) => {
   if (!id) return
   // Si se cerró a la fuerza con cambios pendientes, se conserva el borrador.
@@ -73,6 +79,7 @@ watch(openTaskId, async (id) => {
   }
   task.value = found
   loadForm(found)
+  notesAutoGrow.reset()
 })
 
 watch(
@@ -169,7 +176,13 @@ async function remove() {
 
       <div class="field">
         <label for="task-notes">Notas</label>
-        <textarea id="task-notes" v-model="form.notes" class="input" rows="5"></textarea>
+        <textarea
+          id="task-notes"
+          ref="notesInput"
+          v-model="form.notes"
+          class="input"
+          rows="3"
+        ></textarea>
       </div>
 
       <div class="grid">
