@@ -67,7 +67,7 @@
   }
 
   :where(a) {
-    color: var(--color-accent);
+    color: var(--color-accent-text);
   }
 
   :where(button, [role='button'], summary, label[for], select) {

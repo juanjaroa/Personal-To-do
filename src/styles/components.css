@@ -82,7 +82,7 @@
   .btn-toggle[aria-pressed='true'] {
     border-color: var(--color-accent);
     background-color: color-mix(in oklch, var(--color-accent) 12%, transparent);
-    color: var(--color-accent);
+    color: var(--color-accent-text);
     box-shadow: inset 0 0 0 1px var(--color-accent);
   }
 

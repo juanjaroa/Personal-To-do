@@ -209,7 +209,7 @@ button.check {
 }
 
 .in-progress {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   font-weight: var(--font-weight-medium);
 }
 
@@ -270,7 +270,7 @@ button.check {
   border: 0;
   border-radius: var(--radius-md);
   background: transparent;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
 

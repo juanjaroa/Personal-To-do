@@ -210,7 +210,7 @@ function onDateChange() {
 
   &[aria-pressed='true'] {
     font-weight: var(--font-weight-bold);
-    color: var(--color-accent);
+    color: var(--color-accent-text);
   }
 }
 
