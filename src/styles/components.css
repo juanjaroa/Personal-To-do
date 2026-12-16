@@ -52,7 +52,7 @@
       background-color: var(--color-surface-hover);
     }
 
-    &:disabled {
+    &:is(:disabled, [aria-disabled='true']) {
       opacity: 0.6;
     }
   }

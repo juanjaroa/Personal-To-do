@@ -5,6 +5,30 @@ Todos los cambios relevantes del proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.2.1] - 2026-12-16
+
+Correcciones para Android. No cambia el esquema de la base de datos.
+
+### Corregido
+
+- **Almacenamiento bloqueado**: si la base de datos del dispositivo no responde,
+  la aplicación lo avisa y explica qué hacer. Antes las listas se veían vacías y
+  los botones de guardar no hacían nada.
+- **Guardado lento**: muestra «Guardando…», conserva lo escrito y no crea
+  duplicados si se insiste.
+- **Pestañas en segundo plano**: sueltan la base de datos cuando el sistema las
+  congela.
+- **Teclado en Android**: los campos de texto ya no usan el tipo de campo en el
+  que Chrome muestra la barra de contraseñas, tarjetas y direcciones.
+
+### Cambiado
+
+- El borrador de una tarea nueva se conserva también al recargar o cerrar la
+  aplicación.
+- Los títulos largos se ven completos mientras se escriben.
+- La aplicación instalada pide al sistema que no borre sus datos si falta
+  espacio.
+
 ## [0.2.0] - 2026-12-16
 
 Nueva experiencia de uso, que pasa a ser la dirección del producto
@@ -115,5 +139,6 @@ en el dispositivo (IndexedDB) y la aplicación funciona sin conexión.
 - Autenticación con Supabase y sincronización entre dispositivos (v0.3–v0.4).
 - Notificaciones y recordatorios (v0.5).
 
+[0.2.1]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.2.1
 [0.2.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.2.0
 [0.1.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.1.0

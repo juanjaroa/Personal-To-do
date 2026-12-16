@@ -9,6 +9,7 @@ import { projectRepository, taskRepository, useLiveQuery } from '@/data'
 import AppDrawer from '@/shared/components/AppDrawer.vue'
 import AppIcon from '@/shared/components/AppIcon.vue'
 import DateMenu from '@/shared/components/DateMenu.vue'
+import LineField from '@/shared/components/LineField.vue'
 import { useAutoGrow } from '@/shared/composables/useAutoGrow'
 import { formatDateTime } from '@/shared/format'
 import { PRIORITY_LABELS } from '@/shared/labels'
@@ -65,6 +66,9 @@ watch(
 
 async function update(changes: TaskChanges) {
   if (!task.value) return false
+  const slow = setTimeout(() => {
+    errorMessage.value = 'El almacenamiento no responde. Cierra otras pestañas de Vinnie.'
+  }, 3000)
   try {
     await taskRepository.update(task.value.id, changes)
     errorMessage.value = ''
@@ -72,6 +76,8 @@ async function update(changes: TaskChanges) {
   } catch {
     errorMessage.value = 'No se pudo guardar el cambio. Inténtalo de nuevo.'
     return false
+  } finally {
+    clearTimeout(slow)
   }
 }
 
@@ -124,12 +130,10 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', onHidden)
     <form v-if="task" class="task-form" novalidate @submit.prevent="close">
       <div class="field">
         <label for="task-title">Tarea</label>
-        <input
+        <LineField
           id="task-title"
           v-model="form.title"
-          type="text"
           class="input title-input"
-          autocomplete="off"
           enterkeyhint="done"
           :aria-invalid="errorMessage ? 'true' : undefined"
           :aria-describedby="errorMessage ? 'task-error' : undefined"
@@ -234,7 +238,7 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', onHidden)
 }
 
 .title-input {
-  min-block-size: 3rem;
+  --line-field-height: 3rem;
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-medium);
 }

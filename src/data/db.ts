@@ -23,3 +23,10 @@ export class AppDatabase extends Dexie {
 }
 
 export const db = new AppDatabase()
+
+// Android congela las pestañas en segundo plano. Dexie ya cierra la conexión en
+// `pagehide`, pero no en `freeze`: sin esto, una pestaña olvidada podría retener
+// la base de datos. Se vuelve a abrir sola con la siguiente consulta.
+if (typeof document !== 'undefined') {
+  document.addEventListener('freeze', () => db.close({ disableAutoOpen: false }))
+}
