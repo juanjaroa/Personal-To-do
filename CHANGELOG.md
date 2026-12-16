@@ -5,7 +5,7 @@ Todos los cambios relevantes del proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
-## [Sin publicar]
+## [0.2.0] - 2026-12-16
 
 Nueva experiencia de uso, que pasa a ser la dirección del producto
 ([docs/direccion.md](docs/direccion.md)). No cambia el esquema de la base de
@@ -40,6 +40,11 @@ datos: los datos existentes se conservan.
 - **Inbox** y el paso de confirmar: cada tarea aparece al momento en Hoy,
   también las que estaban pendientes de organizar.
 - **Settings** de la navegación, hasta que tenga opciones.
+
+### Pendiente para próximas versiones
+
+- Búsqueda, filtros, ordenamiento y drag and drop, previstos antes para la 0.2.
+- Papelera y pantalla de ajustes, previstas antes para la 0.2.
 
 ## [0.1.1] - 2026-12-04
 
@@ -110,4 +115,5 @@ en el dispositivo (IndexedDB) y la aplicación funciona sin conexión.
 - Autenticación con Supabase y sincronización entre dispositivos (v0.3–v0.4).
 - Notificaciones y recordatorios (v0.5).
 
+[0.2.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.2.0
 [0.1.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.1.0
