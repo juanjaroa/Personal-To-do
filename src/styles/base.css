@@ -98,6 +98,13 @@
 
 /* Utilidades */
 @layer utilities {
+  @media (width < 48rem) {
+    /* !important: los estilos de componente, fuera de capas, tendrían prioridad */
+    .desktop-only {
+      display: none !important;
+    }
+  }
+
   .visually-hidden:not(:focus, :active) {
     position: absolute;
     inline-size: 1px;

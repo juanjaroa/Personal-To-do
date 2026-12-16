@@ -64,6 +64,7 @@
     --font-size-md: 1rem;
     --font-size-lg: 1.125rem;
     --font-size-xl: 1.5rem;
+    --font-size-2xl: 2.125rem;
     --font-weight-normal: 400;
     --font-weight-medium: 500;
     --font-weight-bold: 650;
@@ -78,15 +79,15 @@
     --space-5: 1.5rem;
     --space-6: 2rem;
     --control-height: 2.5rem;
-    --row-padding-block: var(--space-3);
+    --row-height: 3.25rem;
 
     /* Área táctil mínima independiente de la densidad */
     --tap-target-min: 2.75rem;
 
     /* ---------- Formas y elevación ---------- */
     --radius-sm: 0.25rem;
-    --radius-md: 0.5rem;
-    --radius-lg: 0.75rem;
+    --radius-md: 0.625rem;
+    --radius-lg: 0.875rem;
     --radius-full: 999px;
     --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.08);
     --shadow-md: 0 4px 12px oklch(0% 0 0 / 0.12), 0 1px 3px oklch(0% 0 0 / 0.08);
@@ -104,7 +105,8 @@
     --z-toast: 40;
 
     /* ---------- Layout ---------- */
-    --sidebar-width: 15rem;
+    --sidebar-width: 14rem;
+    --content-width: 44rem;
     --bottom-nav-height: 4rem;
     --drawer-width: 26rem;
 
@@ -121,6 +123,6 @@
     --space-5: 1rem;
     --space-6: 1.5rem;
     --control-height: 2rem;
-    --row-padding-block: var(--space-1);
+    --row-height: 2.5rem;
   }
 }

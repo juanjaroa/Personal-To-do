@@ -20,4 +20,26 @@ describe('useToast', () => {
     dismiss(id)
     expect(toasts.value).toHaveLength(0)
   })
+
+  it('con una acción dura más y no se retira mientras está en uso', () => {
+    const { show, pause, resume, toasts } = useToast()
+    const id = show('Hecha', 'info', { label: 'Deshacer', run: () => {} })
+    vi.advanceTimersByTime(5000)
+    expect(toasts.value).toHaveLength(1)
+
+    pause(id)
+    vi.advanceTimersByTime(60_000)
+    expect(toasts.value).toHaveLength(1)
+
+    resume(id)
+    vi.advanceTimersByTime(8000)
+    expect(toasts.value).toHaveLength(0)
+  })
+
+  it('un aviso nuevo sustituye al anterior', () => {
+    const { show, toasts } = useToast()
+    show('primero')
+    show('segundo')
+    expect(toasts.value.map((t) => t.message)).toEqual(['segundo'])
+  })
 })
