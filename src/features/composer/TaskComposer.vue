@@ -1,0 +1,186 @@
+<script setup lang="ts">
+/** Captura de tareas: basta con el título; fecha, prioridad y proyecto son opcionales. */
+import { computed, ref, useId, useTemplateRef, watch } from 'vue'
+import { TASK_PRIORITIES, ValidationError } from '@/domain'
+import { projectRepository, taskRepository, useLiveQuery } from '@/data'
+import DateMenu from '@/shared/components/DateMenu.vue'
+import { useToday } from '@/shared/composables/useToday'
+import { formatRelativeDay } from '@/shared/format'
+import { PRIORITY_LABELS } from '@/shared/labels'
+import { useTaskDraft } from './useTaskDraft'
+
+const props = defineProps<{
+  /** Proyecto preseleccionado (dentro de la vista de un proyecto). */
+  defaultProjectId?: string
+  /** Muestra siempre las opciones, sin esperar a que se use el campo. */
+  expanded?: boolean
+}>()
+
+const { draft, hasDraft, clearDraft } = useTaskDraft()
+const { data: projects } = useLiveQuery(() => projectRepository.all(), [])
+const today = useToday()
+
+const id = useId()
+const titleInput = useTemplateRef<HTMLInputElement>('titleInput')
+const focusWithin = ref(false)
+const errorMessage = ref('')
+const statusMessage = ref('')
+
+const showOptions = computed(() => props.expanded || focusWithin.value || hasDraft.value)
+const projectId = computed({
+  get: () => draft.projectId ?? props.defaultProjectId ?? '',
+  set: (value) => (draft.projectId = value),
+})
+
+watch(
+  () => draft.title,
+  (value) => {
+    if (!value.trim()) return
+    errorMessage.value = ''
+    statusMessage.value = ''
+  },
+)
+
+function onFocusOut(event: FocusEvent) {
+  const form = event.currentTarget as HTMLElement
+  if (form.contains(event.relatedTarget as Node | null)) return
+  focusWithin.value = false
+  errorMessage.value = ''
+}
+
+async function save() {
+  errorMessage.value = ''
+  try {
+    const task = await taskRepository.add({
+      title: draft.title,
+      dueDate: draft.dueDate,
+      priority: draft.priority,
+      projectId: projectId.value || null,
+    })
+    clearDraft()
+    const when = task.dueDate ? `para ${formatRelativeDay(task.dueDate, today.value)}` : 'sin fecha'
+    statusMessage.value = `«${task.title}» añadida ${when}`
+  } catch (error) {
+    errorMessage.value =
+      error instanceof ValidationError
+        ? 'Escribe qué tienes que hacer'
+        : 'No se pudo guardar la tarea'
+  }
+  titleInput.value?.focus()
+}
+</script>
+
+<template>
+  <form
+    class="composer"
+    novalidate
+    @submit.prevent="save"
+    @focusin="focusWithin = true"
+    @focusout="onFocusOut"
+  >
+    <div class="main-line">
+      <label :for="id" class="visually-hidden">Nueva tarea</label>
+      <input
+        :id="id"
+        ref="titleInput"
+        v-model="draft.title"
+        type="text"
+        class="title-input"
+        autocomplete="off"
+        enterkeyhint="done"
+        placeholder="¿Qué tienes que hacer?"
+        :autofocus="expanded"
+        :aria-invalid="errorMessage ? 'true' : undefined"
+        :aria-describedby="errorMessage ? `${id}-error` : undefined"
+      />
+      <button type="submit" class="btn btn-primary">Añadir</button>
+    </div>
+    <p v-if="errorMessage" :id="`${id}-error`" class="field-error">{{ errorMessage }}</p>
+
+    <div v-show="showOptions" class="options">
+      <DateMenu v-model="draft.dueDate" context="la tarea nueva" placeholder="Fecha" variant="chip" />
+      <select v-model="draft.priority" class="chip-select" aria-label="Prioridad">
+        <option v-for="p in TASK_PRIORITIES" :key="p" :value="p">
+          {{ p === 'none' ? 'Prioridad' : PRIORITY_LABELS[p] }}
+        </option>
+      </select>
+      <select v-if="projects.length" v-model="projectId" class="chip-select" aria-label="Proyecto">
+        <option value="">Sin proyecto</option>
+        <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
+      </select>
+    </div>
+    <p role="status" class="status">{{ statusMessage }}</p>
+  </form>
+</template>
+
+<style scoped>
+.composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.main-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+
+  &:has(input:focus) {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 1px var(--color-accent);
+  }
+}
+
+.title-input {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  padding-inline: var(--space-3);
+  border: 0;
+  background: transparent;
+
+  /* El foco se indica en el contenedor */
+  &:focus-visible {
+    outline: none;
+  }
+
+  &::placeholder {
+    color: var(--color-text-muted);
+    opacity: 1;
+  }
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip-select {
+  min-block-size: 2.25rem;
+  max-inline-size: 12rem;
+  padding-inline: var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  font-size: var(--font-size-sm);
+  text-overflow: ellipsis;
+
+  &:hover {
+    background-color: var(--color-surface-hover);
+  }
+}
+
+.status {
+  color: var(--color-success);
+  font-size: var(--font-size-sm);
+
+  &:empty {
+    margin-block-start: calc(-1 * var(--space-2));
+  }
+}
+</style>
