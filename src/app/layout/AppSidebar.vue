@@ -66,12 +66,11 @@ const route = useRoute()
     color: var(--color-text);
   }
 
-  /* Página actual: fondo + peso + barra lateral, no solo color */
+  /* Página actual: fondo + peso, no solo color */
   &:is([aria-current='page'], [data-active]) {
     background-color: var(--color-surface-hover);
     color: var(--color-text);
     font-weight: var(--font-weight-medium);
-    box-shadow: inset 3px 0 0 var(--color-accent);
   }
 }
 

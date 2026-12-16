@@ -29,7 +29,7 @@ function countLabel(count: number) {
 </script>
 
 <template>
-  <PageView title="Projects">
+  <PageView title="Proyectos">
     <template #actions>
       <button type="button" class="btn" @click="formOpen = true">
         <AppIcon name="plus" />
@@ -54,9 +54,10 @@ function countLabel(count: number) {
         </RouterLink>
       </li>
     </ul>
-    <p v-else-if="!loading" class="empty">
-      Aún no tienes proyectos. Agrupa tareas relacionadas creando uno con «Nuevo proyecto».
-    </p>
+    <div v-else-if="!loading" class="empty-state">
+      <p class="empty-title">Aún no tienes proyectos</p>
+      <p>Crea uno para reunir tareas relacionadas: una mudanza, un viaje, un curso…</p>
+    </div>
 
     <ProjectFormDrawer :open="formOpen" @close="formOpen = false" />
   </PageView>
@@ -73,9 +74,9 @@ function countLabel(count: number) {
   display: grid;
   gap: var(--space-2);
   block-size: 100%;
-  padding: var(--space-4);
+  padding: var(--space-4) var(--space-5);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   background-color: var(--color-surface);
   color: var(--color-text);
   text-decoration: none;
@@ -117,10 +118,5 @@ function countLabel(count: number) {
 .count {
   color: var(--color-text-muted);
   font-size: var(--font-size-xs);
-}
-
-.empty {
-  color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
 }
 </style>
