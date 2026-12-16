@@ -5,6 +5,8 @@ import { type Project, ValidationError } from '@/domain'
 import { projectRepository } from '@/data'
 import AppDrawer from '@/shared/components/AppDrawer.vue'
 import InlineConfirm from '@/shared/components/InlineConfirm.vue'
+import LineField from '@/shared/components/LineField.vue'
+import { usePendingSave } from '@/shared/composables/usePendingSave'
 import { useToast } from '@/shared/composables/useToast'
 import { PROJECT_COLORS } from './projectColors'
 
@@ -12,6 +14,7 @@ const props = defineProps<{ open: boolean; project?: Project | null }>()
 const emit = defineEmits<{ close: []; saved: [project: Project] }>()
 
 const toast = useToast()
+const { progress, run } = usePendingSave()
 const form = reactive({ name: '', description: '', color: '' })
 const errorMessage = ref('')
 const confirmingDiscard = ref(false)
@@ -54,7 +57,9 @@ function requestClose() {
   else emit('close')
 }
 
-async function save() {
+const save = () => run(saveProject)
+
+async function saveProject() {
   const input = { name: form.name, description: form.description, color: form.color || null }
   try {
     const saved = props.project
@@ -80,12 +85,10 @@ async function save() {
     <form class="project-form" novalidate @submit.prevent="save">
       <div class="field">
         <label for="project-name">Nombre</label>
-        <input
+        <LineField
           id="project-name"
           v-model="form.name"
-          type="text"
           class="input"
-          autocomplete="off"
           autofocus
           :aria-invalid="errorMessage ? 'true' : undefined"
           :aria-describedby="errorMessage ? 'project-error' : undefined"
@@ -117,6 +120,11 @@ async function save() {
         </label>
       </fieldset>
 
+      <p v-if="progress === 'slow'" role="alert" class="field-error">
+        El almacenamiento no responde. El proyecto se guardará en cuanto pueda; no cierres la
+        aplicación. Cierra otras pestañas de Vinnie si las tienes abiertas.
+      </p>
+
       <InlineConfirm
         v-if="confirmingDiscard"
         confirm-label="Descartar"
@@ -129,8 +137,8 @@ async function save() {
 
       <div v-else class="button-row">
         <button type="button" class="btn" @click="requestClose">Cancelar</button>
-        <button type="submit" class="btn btn-primary">
-          {{ isEdit ? 'Guardar' : 'Crear proyecto' }}
+        <button type="submit" class="btn btn-primary" :aria-disabled="progress !== 'idle'">
+          {{ progress !== 'idle' ? 'Guardando…' : isEdit ? 'Guardar' : 'Crear proyecto' }}
         </button>
       </div>
     </form>

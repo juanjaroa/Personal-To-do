@@ -1,4 +1,5 @@
-import { computed, reactive } from 'vue'
+import { computed, reactive, watch } from 'vue'
+import { usePendingSave } from '@/shared/composables/usePendingSave'
 import type { DateKey, TaskPriority } from '@/domain'
 
 const emptyDraft = () => ({
@@ -9,11 +10,29 @@ const emptyDraft = () => ({
   projectId: undefined as string | undefined,
 })
 
+const STORAGE_KEY = 'task-draft'
+
+function readSaved(): Partial<ReturnType<typeof emptyDraft>> {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
+  } catch {
+    return {}
+  }
+}
+
 /**
  * Borrador de la tarea nueva, compartido por toda la app: se conserva al cerrar
  * el panel o cambiar de sección, por lo que nunca hay que preguntar si descartarlo.
  */
-const draft = reactive(emptyDraft())
+const draft = reactive({ ...emptyDraft(), ...readSaved() })
+
+// También sobrevive a recargar o cerrar la app. No depende de IndexedDB, que es
+// justo lo que puede estar fallando cuando hay que recargar.
+watch(draft, (value) => {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(value))
+  } catch {}
+})
 
 const hasDraft = computed(
   () =>
@@ -23,6 +42,9 @@ const hasDraft = computed(
     draft.projectId !== undefined,
 )
 
+/** Compartido como el borrador: cambiar de pantalla no permite enviarlo dos veces. */
+const pendingSave = usePendingSave()
+
 export function useTaskDraft() {
-  return { draft, hasDraft, clearDraft: () => Object.assign(draft, emptyDraft()) }
+  return { draft, hasDraft, pendingSave, clearDraft: () => Object.assign(draft, emptyDraft()) }
 }

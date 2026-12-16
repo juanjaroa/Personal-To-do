@@ -10,6 +10,7 @@ import {
 } from '@/domain'
 import { db } from './db'
 import { EntityNotFoundError } from './errors'
+import { watchStorage } from './storageStatus'
 
 async function getExisting(id: string): Promise<Project> {
   const project = await db.projects.get(id)
@@ -20,16 +21,16 @@ async function getExisting(id: string): Promise<Project> {
 export const projectRepository = {
   async add(input: NewProjectInput): Promise<Project> {
     const project = createProject(input)
-    await db.projects.add(project)
+    await watchStorage(db.projects.add(project))
     return project
   },
 
   update(id: string, changes: ProjectChanges): Promise<Project> {
-    return db.transaction('rw', db.projects, async () => {
+    return watchStorage(db.transaction('rw', db.projects, async () => {
       const next = updateProject(await getExisting(id), changes)
       await db.projects.put(next)
       return next
-    })
+    }))
   },
 
   /**
@@ -37,7 +38,7 @@ export const projectRepository = {
    * elimina sus tareas o las deja sin proyecto. Todo en una transacción.
    */
   remove(id: string, mode: ProjectDeletionMode): Promise<void> {
-    return db.transaction('rw', db.projects, db.tasks, async () => {
+    return watchStorage(db.transaction('rw', db.projects, db.tasks, async () => {
       const now = new Date()
       await db.projects.put(markDeleted(await getExisting(id), now))
 
@@ -51,7 +52,7 @@ export const projectRepository = {
         mode === 'delete-tasks' ? markDeleted(task, now) : updateTask(task, { projectId: null }, now),
       )
       await db.tasks.bulkPut(updated)
-    })
+    }))
   },
 
   async get(id: string): Promise<Project | undefined> {

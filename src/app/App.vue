@@ -6,6 +6,7 @@ import TaskDetail from '@/features/task-detail/TaskDetail.vue'
 import ToastHost from '@/shared/components/ToastHost.vue'
 import AppBottomNav from './layout/AppBottomNav.vue'
 import AppSidebar from './layout/AppSidebar.vue'
+import StorageAlert from './StorageAlert.vue'
 import UpdatePrompt from './UpdatePrompt.vue'
 
 const route = useRoute()
@@ -27,6 +28,7 @@ watch(
   <div class="app-layout">
     <AppSidebar />
     <main id="main" ref="main" tabindex="-1" class="app-main">
+      <StorageAlert />
       <RouterView />
     </main>
     <AppBottomNav />
