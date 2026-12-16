@@ -57,7 +57,7 @@ const route = useRoute()
 
   /* Página actual: color + indicador superior + peso, no solo color */
   &:is([aria-current='page'], [data-active]) {
-    color: var(--color-accent);
+    color: var(--color-accent-text);
     font-weight: var(--font-weight-bold);
     box-shadow: inset 0 3px 0 var(--color-accent);
   }
