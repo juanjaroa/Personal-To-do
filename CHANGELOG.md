@@ -7,8 +7,9 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
-Propuesta de nueva experiencia de uso (rama `feature/nueva-ux`). No cambia el
-esquema de la base de datos: los datos existentes se conservan.
+Nueva experiencia de uso, que pasa a ser la dirección del producto
+([docs/direccion.md](docs/direccion.md)). No cambia el esquema de la base de
+datos: los datos existentes se conservan.
 
 ### Añadido
 
@@ -21,6 +22,8 @@ esquema de la base de datos: los datos existentes se conservan.
 
 ### Cambiado
 
+- **Nombre**: la aplicación se llama Vinnie, también al instalarla.
+- **Icono**: una «V» que también es un check, en blanco sobre verde.
 - **Listas en lugar de tablas**: círculo para completar, texto para abrir el
   detalle y fecha a la derecha. La prioridad y el proyecto solo aparecen si
   están definidos.
