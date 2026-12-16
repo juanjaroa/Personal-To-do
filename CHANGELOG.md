@@ -24,6 +24,7 @@ datos: los datos existentes se conservan.
 
 - **Nombre**: la aplicación se llama Vinnie, también al instalarla.
 - **Icono**: una «V» que también es un check, en blanco sobre verde.
+- **Color**: el verde del icono sustituye al azul en toda la interfaz.
 - **Listas en lugar de tablas**: círculo para completar, texto para abrir el
   detalle y fecha a la derecha. La prioridad y el proyecto solo aparecen si
   están definidos.

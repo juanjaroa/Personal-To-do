@@ -17,8 +17,26 @@ renombra**: las tareas guardadas dejarían de estar accesibles.
 ## Icono
 
 Una «V» que también es un check: un solo trazo blanco, con el brazo derecho más
-largo, sobre verde `#15803d`. El original es `public/favicon.svg`; los PNG de
-`public/` se generan a partir de él. El acento de la interfaz sigue siendo azul.
+largo, sobre verde. El original es `public/favicon.svg`; los PNG de `public/` se
+generan a partir de él.
+
+## Color
+
+El verde `#15803d` es el color de la marca y de toda la interfaz: botones,
+enlaces, foco y selección. Los grises llevan un matiz verde muy sutil. Rojo,
+naranja y amarillo se reservan para vencidas y prioridades; los colores de los
+proyectos los elige el usuario.
+
+El tono exacto y el dibujo de la «V» están en exploración. Al decidirlos hay que
+actualizar:
+
+- `src/styles/tokens.css`: `--brand-600` (tema claro) y `--brand-400` (oscuro).
+- `public/favicon.svg` y los cuatro PNG de `public/`.
+- `vite.config.ts`: `theme_color`.
+- Si cambian los grises del fondo: `background_color` en `vite.config.ts` y los
+  dos `theme-color` de `index.html`.
+
+El texto debe mantener un contraste mínimo de 4,5:1 en ambos temas.
 
 ## Principios
 
