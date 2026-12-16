@@ -11,8 +11,9 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['favicon.svg', 'apple-touch-icon-180x180.png'],
       manifest: {
-        name: 'Personal To-do',
-        short_name: 'To-do',
+        id: '/',
+        name: 'Vinnie',
+        short_name: 'Vinnie',
         description: 'Gestor personal de tareas y proyectos',
         lang: 'es',
         start_url: '/',
