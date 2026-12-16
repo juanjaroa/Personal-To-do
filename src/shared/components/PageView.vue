@@ -1,12 +1,16 @@
 <script setup lang="ts">
 /** Estructura común de cada vista: encabezado con título y contenido. */
-defineProps<{ title: string }>()
+defineProps<{ title: string; subtitle?: string }>()
 </script>
 
 <template>
   <section class="page" aria-labelledby="page-title">
     <header class="page-header">
-      <h1 id="page-title">{{ title }}</h1>
+      <div class="heading">
+        <slot name="before-title" />
+        <h1 id="page-title">{{ title }}</h1>
+        <p v-if="subtitle" class="subtitle">{{ subtitle }}</p>
+      </div>
       <slot name="actions" />
     </header>
     <slot />
@@ -16,22 +20,42 @@ defineProps<{ title: string }>()
 <style scoped>
 .page {
   display: grid;
-  gap: var(--space-5);
-  padding: var(--space-5) var(--space-4);
+  gap: var(--space-6);
+  padding: var(--space-5) var(--space-3);
   /* Espacio para que el botón flotante no tape el final del contenido */
-  padding-block-end: calc(var(--space-6) + 3.5rem);
-  max-inline-size: 72rem;
+  padding-block-end: calc(var(--space-6) + 4.5rem);
+  max-inline-size: var(--content-width);
   margin-inline: auto;
 }
 
 .page-header {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: end;
   justify-content: space-between;
   gap: var(--space-3);
+  padding-inline: var(--space-3);
+}
+
+.heading {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
 
   & h1 {
-    font-size: var(--font-size-xl);
+    font-size: var(--font-size-2xl);
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+}
+
+.subtitle {
+  color: var(--color-text-muted);
+}
+
+@media (width >= 48rem) {
+  .page {
+    padding-block-start: 3.5rem;
   }
 }
 </style>

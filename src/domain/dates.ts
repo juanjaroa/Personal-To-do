@@ -19,3 +19,21 @@ export function isValidDateKey(value: string): boolean {
   const date = new Date(year, month - 1, day)
   return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day
 }
+
+/** Convierte la clave en una fecha a medianoche local. */
+export function fromDateKey(key: DateKey): Date {
+  const [year, month, day] = key.split('-').map(Number) as [number, number, number]
+  return new Date(year, month - 1, day)
+}
+
+export function addDays(key: DateKey, days: number): DateKey {
+  const date = fromDateKey(key)
+  date.setDate(date.getDate() + days)
+  return toDateKey(date)
+}
+
+/** Lunes siguiente a la fecha indicada (nunca la propia fecha). */
+export function nextMonday(key: DateKey): DateKey {
+  const weekday = fromDateKey(key).getDay()
+  return addDays(key, (8 - weekday) % 7 || 7)
+}

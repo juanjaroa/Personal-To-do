@@ -1,87 +1,61 @@
 <script setup lang="ts">
-import { computed, reactive, ref, useTemplateRef, watch } from 'vue'
-import {
-  TASK_PRIORITIES,
-  TASK_STATUSES,
-  type Task,
-  type TaskChanges,
-  type TaskPriority,
-  type TaskStatus,
-  ValidationError,
-} from '@/domain'
+/**
+ * Detalle de una tarea. Todo se guarda solo: los textos al salir del campo o al
+ * cerrar, y el resto de campos en cuanto cambian.
+ */
+import { computed, onBeforeUnmount, onMounted, reactive, ref, shallowRef, useTemplateRef, watch } from 'vue'
+import { isActive, TASK_PRIORITIES, type Task, type TaskChanges, type TaskPriority } from '@/domain'
 import { projectRepository, taskRepository, useLiveQuery } from '@/data'
 import AppDrawer from '@/shared/components/AppDrawer.vue'
-import InlineConfirm from '@/shared/components/InlineConfirm.vue'
+import AppIcon from '@/shared/components/AppIcon.vue'
+import DateMenu from '@/shared/components/DateMenu.vue'
 import { useAutoGrow } from '@/shared/composables/useAutoGrow'
-import { useToast } from '@/shared/composables/useToast'
 import { formatDateTime } from '@/shared/format'
-import { PRIORITY_LABELS, STATUS_LABELS } from '@/shared/labels'
+import { PRIORITY_LABELS } from '@/shared/labels'
+import { useTaskActions } from '@/features/tasks/useTaskActions'
 import { useTaskDetail } from './useTaskDetail'
 
 const { openTaskId, closeTask } = useTaskDetail()
-const toast = useToast()
+const { complete, reactivate, archive, remove } = useTaskActions()
 
 const { data: projects } = useLiveQuery(() => projectRepository.all(), [])
+const { data: liveTask, loading } = useLiveQuery(
+  () => (openTaskId.value ? taskRepository.get(openTaskId.value) : undefined),
+  undefined,
+  openTaskId,
+)
 
-/** Copia de la tarea al abrir; el formulario se compara con ella. */
-const task = ref<Task | null>(null)
-const form = reactive({
-  title: '',
-  notes: '',
-  status: 'pending' as TaskStatus,
-  priority: 'none' as TaskPriority,
-  dueDate: '',
-  projectId: '',
-})
+/** Última tarea mostrada: se mantiene durante la animación de cierre. */
+const task = shallowRef<Task | null>(null)
+const open = computed(() => openTaskId.value !== null && task.value?.id === openTaskId.value)
+
+/** Textos en edición y su último valor guardado. */
+const form = reactive({ title: '', notes: '' })
+const saved = { title: '', notes: '' }
 const errorMessage = ref('')
-const confirming = ref<'discard' | 'delete' | null>(null)
 
-const open = computed(() => openTaskId.value !== null && task.value !== null)
-
-function loadForm(source: Task) {
-  form.title = source.title
-  form.notes = source.notes
-  form.status = source.status
-  form.priority = source.priority
-  form.dueDate = source.dueDate ?? ''
-  form.projectId = source.projectId ?? ''
-  errorMessage.value = ''
-  confirming.value = null
-}
-
-/** Solo los campos modificados: base para la futura fusión por campo. */
-const changes = computed<TaskChanges>(() => {
-  const t = task.value
-  if (!t) return {}
-  const result: TaskChanges = {}
-  if (form.title !== t.title) result.title = form.title
-  if (form.notes !== t.notes) result.notes = form.notes
-  if (form.status !== t.status) result.status = form.status
-  if (form.priority !== t.priority) result.priority = form.priority
-  if ((form.dueDate || null) !== t.dueDate) result.dueDate = form.dueDate || null
-  if ((form.projectId || null) !== t.projectId) result.projectId = form.projectId || null
-  return result
-})
-const isDirty = computed(() => Object.keys(changes.value).length > 0)
-
-/** Notas: 2 líneas de inicio, crecen hasta 6 y después hacen scroll. */
 const notesInput = useTemplateRef<HTMLTextAreaElement>('notesInput')
-const notesAutoGrow = useAutoGrow(notesInput, () => form.notes, { minRows: 2, maxRows: 6 })
+const notesAutoGrow = useAutoGrow(notesInput, () => form.notes, { minRows: 3, maxRows: 12 })
 
-watch(openTaskId, async (id) => {
+watch([liveTask, loading], () => {
+  const id = openTaskId.value
+  const current = liveTask.value
   if (!id) return
-  // Si se cerró a la fuerza con cambios pendientes, se conserva el borrador.
-  if (task.value?.id === id && isDirty.value) return
-  const found = await taskRepository.get(id)
-  if (!found) {
-    closeTask()
-    return
+  if (current?.id === id) {
+    const isOther = task.value?.id !== id
+    task.value = current
+    // Un cambio externo no pisa lo que se está escribiendo.
+    if (isOther || form.title === saved.title) form.title = current.title
+    if (isOther || form.notes === saved.notes) form.notes = current.notes
+    saved.title = current.title
+    saved.notes = current.notes
+    if (isOther) notesAutoGrow.reset()
+  } else if (!loading.value && !current) {
+    closeTask() // Ya no existe
   }
-  task.value = found
-  loadForm(found)
-  notesAutoGrow.reset()
 })
 
+watch(openTaskId, () => (errorMessage.value = ''))
 watch(
   () => form.title,
   (value) => {
@@ -89,89 +63,134 @@ watch(
   },
 )
 
-function close() {
-  confirming.value = null
+async function update(changes: TaskChanges) {
+  if (!task.value) return false
+  try {
+    await taskRepository.update(task.value.id, changes)
+    errorMessage.value = ''
+    return true
+  } catch {
+    errorMessage.value = 'No se pudo guardar el cambio. Inténtalo de nuevo.'
+    return false
+  }
+}
+
+/** Guarda los textos modificados. Un título vacío nunca se guarda. */
+async function saveTexts() {
+  const changes: TaskChanges = {}
+  const title = form.title.trim()
+  if (title && title !== saved.title) changes.title = title
+  if (form.notes !== saved.notes) changes.notes = form.notes
+  if (Object.keys(changes).length === 0) return true
+
+  const previous = { ...saved }
+  Object.assign(saved, changes)
+  if (changes.title) form.title = changes.title
+  const ok = await update(changes)
+  if (!ok) Object.assign(saved, previous)
+  return ok
+}
+
+function onTitleBlur() {
+  if (!form.title.trim()) errorMessage.value = 'El título no puede quedar vacío'
+  else saveTexts()
+}
+
+async function close() {
+  if (!(await saveTexts())) return
+  // Con el título vacío se conserva el anterior.
+  if (!form.title.trim()) form.title = saved.title
   closeTask()
 }
 
-function requestClose() {
-  if (isDirty.value) confirming.value = 'discard'
-  else close()
+/** Guarda lo pendiente, cierra y ejecuta una acción que se puede deshacer desde el aviso. */
+async function closeAnd(action: (task: Task) => unknown) {
+  const current = task.value
+  if (!current) return
+  await close()
+  if (openTaskId.value === null) action({ ...current, title: saved.title })
 }
 
-function discard() {
-  if (task.value) loadForm(task.value)
-  close()
+/** En móvil el sistema puede cerrar la app en segundo plano sin más avisos. */
+function onHidden() {
+  if (open.value && document.visibilityState === 'hidden') saveTexts()
 }
-
-async function save() {
-  const t = task.value
-  if (!t) return
-  if (!isDirty.value) {
-    close()
-    return
-  }
-  try {
-    task.value = await taskRepository.update(t.id, changes.value)
-    close()
-  } catch (error) {
-    errorMessage.value =
-      error instanceof ValidationError ? error.message : 'No se pudieron guardar los cambios'
-  }
-}
-
-async function confirmFromInbox() {
-  if (!task.value) return
-  task.value = await taskRepository.confirm(task.value.id)
-}
-
-/** Archiva guardando también los cambios pendientes del formulario. */
-async function archive() {
-  const t = task.value
-  if (!t) return
-  try {
-    task.value = await taskRepository.update(t.id, { ...changes.value, status: 'archived' })
-    toast.show(`«${task.value.title}» archivada`)
-    close()
-  } catch (error) {
-    errorMessage.value =
-      error instanceof ValidationError ? error.message : 'No se pudo archivar la tarea'
-  }
-}
-
-async function remove() {
-  if (!task.value) return
-  await taskRepository.remove(task.value.id)
-  task.value = null
-  close()
-}
+onMounted(() => document.addEventListener('visibilitychange', onHidden))
+onBeforeUnmount(() => document.removeEventListener('visibilitychange', onHidden))
 </script>
 
 <template>
-  <AppDrawer
-    :open="open"
-    title="Detalle de tarea"
-    @request-close="requestClose"
-    @closed="closeTask"
-  >
-    <form v-if="task" class="task-form" novalidate @submit.prevent="save">
-      <div v-if="task.location === 'inbox'" class="inbox-notice">
-        <p>Esta tarea está en Inbox, pendiente de organizar.</p>
-        <button type="button" class="btn" @click="confirmFromInbox">Mover a Overview</button>
-      </div>
-
+  <AppDrawer :open="open" title="Detalle de la tarea" @request-close="close" @closed="close">
+    <form v-if="task" class="task-form" novalidate @submit.prevent="close">
       <div class="field">
-        <label for="task-title">Título</label>
+        <label for="task-title">Tarea</label>
         <input
           id="task-title"
           v-model="form.title"
           type="text"
-          class="input"
+          class="input title-input"
           autocomplete="off"
+          enterkeyhint="done"
           :aria-invalid="errorMessage ? 'true' : undefined"
           :aria-describedby="errorMessage ? 'task-error' : undefined"
+          @blur="onTitleBlur"
         />
-        <p v-if="errorMessage" id="task-error" class="field-error">{{ errorMessage }}</p>
+        <p v-if="errorMessage" id="task-error" role="alert" class="field-error">{{ errorMessage }}</p>
+      </div>
+
+      <div class="state-actions">
+        <template v-if="isActive(task)">
+          <button type="button" class="btn btn-primary" @click="closeAnd(complete)">
+            <AppIcon name="check" />
+            Marcar como hecha
+          </button>
+          <button
+            type="button"
+            class="btn btn-toggle"
+            :aria-pressed="task.status === 'in_progress'"
+            @click="update({ status: task.status === 'in_progress' ? 'pending' : 'in_progress' })"
+          >
+            En curso
+          </button>
+        </template>
+        <template v-else>
+          <p class="state">
+            {{ task.status === 'completed' ? 'Esta tarea está hecha.' : 'Esta tarea está archivada.' }}
+          </p>
+          <button type="button" class="btn" @click="closeAnd(reactivate)">Reactivar</button>
+        </template>
+      </div>
+
+      <div class="properties">
+        <span aria-hidden="true">Fecha</span>
+        <DateMenu
+          :model-value="task.dueDate"
+          :context="task.title"
+          placeholder="Sin fecha"
+          variant="chip"
+          @update:model-value="update({ dueDate: $event })"
+        />
+
+        <label for="task-priority">Prioridad</label>
+        <select
+          id="task-priority"
+          class="input"
+          :value="task.priority"
+          @change="update({ priority: ($event.target as HTMLSelectElement).value as TaskPriority })"
+        >
+          <option v-for="p in TASK_PRIORITIES" :key="p" :value="p">{{ PRIORITY_LABELS[p] }}</option>
+        </select>
+
+        <label for="task-project">Proyecto</label>
+        <select
+          id="task-project"
+          class="input"
+          :value="task.projectId ?? ''"
+          @change="update({ projectId: ($event.target as HTMLSelectElement).value || null })"
+        >
+          <option value="">Sin proyecto</option>
+          <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
+        </select>
       </div>
 
       <div class="field">
@@ -181,82 +200,29 @@ async function remove() {
           ref="notesInput"
           v-model="form.notes"
           class="input"
-          rows="2"
+          rows="3"
+          @blur="saveTexts"
         ></textarea>
       </div>
 
-      <div class="field-group">
-        <div class="field">
-          <label for="task-project">Proyecto</label>
-          <select id="task-project" v-model="form.projectId" class="input">
-            <option value="">Sin proyecto</option>
-            <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="task-priority">Prioridad</label>
-          <select id="task-priority" v-model="form.priority" class="input">
-            <option v-for="p in TASK_PRIORITIES" :key="p" :value="p">
-              {{ PRIORITY_LABELS[p] }}
-            </option>
-          </select>
-        </div>
-      </div>
-      <div class="field-group">
-        <div class="field">
-          <label for="task-due">Fecha límite</label>
-          <input id="task-due" v-model="form.dueDate" type="date" class="input" />
-        </div>
-        <div class="field">
-          <label for="task-status">Estado</label>
-          <select id="task-status" v-model="form.status" class="input">
-            <option v-for="s in TASK_STATUSES" :key="s" :value="s">{{ STATUS_LABELS[s] }}</option>
-          </select>
-        </div>
-      </div>
-
-      <dl class="meta">
-        <div>
-          <dt>Creada</dt>
-          <dd>{{ formatDateTime(task.createdAt) }}</dd>
-        </div>
-        <div>
-          <dt>Última modificación</dt>
-          <dd>{{ formatDateTime(task.updatedAt) }}</dd>
-        </div>
-      </dl>
-
-      <InlineConfirm
-        v-if="confirming === 'discard'"
-        confirm-label="Descartar cambios"
-        cancel-label="Seguir editando"
-        @confirm="discard"
-        @cancel="confirming = null"
-      >
-        Tienes cambios sin guardar. ¿Quieres descartarlos?
-      </InlineConfirm>
-
-      <InlineConfirm
-        v-else-if="confirming === 'delete'"
-        confirm-label="Eliminar"
-        @confirm="remove"
-        @cancel="confirming = null"
-      >
-        ¿Eliminar esta tarea?
-      </InlineConfirm>
-
-      <div v-else class="footer">
-        <div class="button-row">
-          <button type="button" class="btn btn-danger" @click="confirming = 'delete'">Eliminar</button>
-          <button v-if="task.status !== 'archived'" type="button" class="btn" @click="archive">
+      <footer class="footer">
+        <p class="meta">
+          Los cambios se guardan solos. Creada el {{ formatDateTime(task.createdAt) }}.
+        </p>
+        <div class="footer-actions">
+          <button
+            v-if="task.status !== 'archived'"
+            type="button"
+            class="btn btn-quiet"
+            @click="closeAnd(archive)"
+          >
             Archivar
           </button>
+          <button type="button" class="btn btn-quiet btn-danger" @click="closeAnd(remove)">
+            Eliminar
+          </button>
         </div>
-        <div class="button-row">
-          <button type="button" class="btn" @click="requestClose">Cancelar</button>
-          <button type="submit" class="btn btn-primary">Guardar</button>
-        </div>
-      </div>
+      </footer>
     </form>
   </AppDrawer>
 </template>
@@ -264,50 +230,63 @@ async function remove() {
 <style scoped>
 .task-form {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
 
-.inbox-notice {
+.title-input {
+  min-block-size: 3rem;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+}
+
+.state-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-2);
-  padding: var(--space-3);
-  border-radius: var(--radius-md);
-  background-color: color-mix(in oklch, var(--color-accent) 10%, transparent);
-  font-size: var(--font-size-sm);
 }
 
-/* Una fecha por línea, con su etiqueta delante */
-.meta {
-  display: grid;
-  gap: var(--space-1);
-  margin: 0;
-
-  & > div {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--space-2);
-  }
-
-  & dt::after {
-    content: ':';
-  }
-
-  font-size: var(--font-size-sm);
+.state {
+  margin-inline-end: auto;
   color: var(--color-text-muted);
+}
 
-  & dd {
-    margin: 0;
-    color: var(--color-text);
+/* Etiqueta y valor en la misma línea: se leen como una ficha, no como un formulario */
+.properties {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+
+  & > :is(label, span) {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+  }
+
+  & :deep(.date-button) {
+    justify-self: start;
+    min-block-size: var(--control-height);
+    font-size: var(--font-size-md);
   }
 }
 
 .footer {
+  display: grid;
+  gap: var(--space-3);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-border);
+}
+
+.footer-actions {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--space-2);
+  margin-inline: calc(-1 * var(--space-3));
+}
+
+.meta {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
 }
 </style>

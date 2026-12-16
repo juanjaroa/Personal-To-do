@@ -30,17 +30,6 @@
     line-height: var(--line-height);
   }
 
-  /* Campos en parejas (dos por fila mientras quepan) */
-  .field-group {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-    gap: var(--space-3);
-
-    & .input {
-      min-inline-size: 0;
-    }
-  }
-
   .field-error {
     font-size: var(--font-size-sm);
     color: var(--color-danger);
@@ -83,13 +72,32 @@
     color: var(--color-danger);
   }
 
-  .btn-link {
-    padding: var(--space-1) 0;
-    border: 0;
-    background: transparent;
-    color: var(--color-accent);
-    font-size: var(--font-size-sm);
-    text-decoration: underline;
+  /* Acción secundaria: sin borde hasta interactuar */
+  .btn-quiet {
+    padding-inline: var(--space-3);
+    border-color: transparent;
+    background-color: transparent;
+  }
+
+  .btn-toggle[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    background-color: color-mix(in oklch, var(--color-accent) 12%, transparent);
+    color: var(--color-accent-text);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+  }
+
+  /* Pantalla sin contenido: qué significa y qué hacer */
+  .empty-state {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-5) var(--space-3);
+    color: var(--color-text-muted);
+
+    & .empty-title {
+      color: var(--color-text);
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-medium);
+    }
   }
 
   .button-row {
