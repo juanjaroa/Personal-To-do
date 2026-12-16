@@ -1,26 +1,29 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { compareDueDate, comparePriority, isActive, type ProjectDeletionMode } from '@/domain'
+import { DUE_GROUPS, groupByDue, type ProjectDeletionMode } from '@/domain'
 import { projectRepository, taskRepository, useLiveQuery } from '@/data'
 import PageView from '@/shared/components/PageView.vue'
 import { useToast } from '@/shared/composables/useToast'
-import TaskTable from '@/features/tasks/TaskTable.vue'
+import { useToday } from '@/shared/composables/useToday'
+import { DUE_GROUP_LABELS } from '@/shared/labels'
+import TaskComposer from '@/features/composer/TaskComposer.vue'
+import TaskList from '@/features/tasks/TaskList.vue'
 import ProjectDeleteDialog from './ProjectDeleteDialog.vue'
 import ProjectFormDrawer from './ProjectFormDrawer.vue'
-import { PROJECT_COLORS } from './projectColors'
 
 const props = defineProps<{ id: string }>()
 
 const router = useRouter()
 const toast = useToast()
+const today = useToday()
 
 const { data: project, loading } = useLiveQuery(
   () => projectRepository.get(props.id),
   undefined,
   () => props.id,
 )
-const { data: tasks } = useLiveQuery(
+const { data: tasks, loading: loadingTasks } = useLiveQuery(
   () => taskRepository.byProject(props.id),
   [],
   () => props.id,
@@ -30,14 +33,11 @@ const { data: projects } = useLiveQuery(() => projectRepository.all(), [])
 const formOpen = ref(false)
 const deleteOpen = ref(false)
 
-/** Tareas activas por prioridad y fecha límite. */
-const activeTasks = computed(() =>
-  tasks.value.filter(isActive).sort((a, b) => comparePriority(a, b) || compareDueDate(a, b)),
-)
+const groups = computed(() => {
+  const byDue = groupByDue(tasks.value, today.value)
+  return DUE_GROUPS.map((name) => ({ name, tasks: byDue[name] })).filter((g) => g.tasks.length)
+})
 const completedCount = computed(() => tasks.value.filter((t) => t.status === 'completed').length)
-const colorName = computed(
-  () => PROJECT_COLORS.find((c) => c.value === project.value?.color)?.name,
-)
 
 async function remove(mode: ProjectDeletionMode) {
   const current = project.value
@@ -55,38 +55,43 @@ async function remove(mode: ProjectDeletionMode) {
 
 <template>
   <PageView v-if="project" :title="project.name">
+    <template #before-title>
+      <RouterLink :to="{ name: 'projects' }" class="back">
+        <span aria-hidden="true">←</span> Proyectos
+      </RouterLink>
+    </template>
     <template #actions>
       <div class="button-row">
-        <button type="button" class="btn" @click="formOpen = true">Editar</button>
-        <button type="button" class="btn btn-danger" @click="deleteOpen = true">Eliminar</button>
+        <button type="button" class="btn btn-quiet" @click="formOpen = true">Editar</button>
+        <button type="button" class="btn btn-quiet btn-danger" @click="deleteOpen = true">
+          Eliminar
+        </button>
       </div>
     </template>
 
-    <RouterLink :to="{ name: 'projects' }" class="back">← Todos los proyectos</RouterLink>
+    <p v-if="project.description" class="description">{{ project.description }}</p>
 
-    <div v-if="project.color || project.description" class="summary">
-      <p v-if="project.color" class="color-label">
-        <span class="color" :style="{ backgroundColor: project.color }" aria-hidden="true"></span>
-        {{ colorName ?? 'Color personalizado' }}
-      </p>
-      <p v-if="project.description" class="description">{{ project.description }}</p>
-    </div>
+    <TaskComposer class="desktop-only" :default-project-id="project.id" />
 
-    <section aria-labelledby="project-tasks-title" class="tasks">
-      <h2 id="project-tasks-title">Tareas pendientes</h2>
-      <TaskTable
-        v-if="activeTasks.length"
-        :tasks="activeTasks"
+    <template v-if="!loadingTasks">
+      <TaskList
+        v-for="group in groups"
+        :key="group.name"
+        :title="DUE_GROUP_LABELS[group.name]"
+        :tasks="group.tasks"
         :projects="projects"
-        :label="`Tareas pendientes de ${project.name}`"
-        show-priority
+        :tone="group.name === 'overdue' ? 'danger' : 'default'"
+        hide-project
       />
-      <p v-else class="muted">No hay tareas pendientes en este proyecto.</p>
-      <p v-if="completedCount" class="muted">
-        {{ completedCount === 1 ? '1 tarea completada' : `${completedCount} tareas completadas` }}
-        en este proyecto.
+      <div v-if="!groups.length" class="empty-state">
+        <p class="empty-title">No queda nada pendiente en este proyecto</p>
+        <p>Las tareas que añadas desde aquí se asignan a él automáticamente.</p>
+      </div>
+      <p v-if="completedCount" class="completed-count">
+        {{ completedCount === 1 ? '1 tarea hecha' : `${completedCount} tareas hechas` }} en este
+        proyecto.
       </p>
-    </section>
+    </template>
 
     <ProjectFormDrawer :open="formOpen" :project="project" @close="formOpen = false" />
     <ProjectDeleteDialog
@@ -99,8 +104,12 @@ async function remove(mode: ProjectDeletionMode) {
   </PageView>
 
   <PageView v-else-if="!loading" title="Proyecto no encontrado">
-    <p class="muted">Este proyecto no existe o se ha eliminado.</p>
-    <RouterLink :to="{ name: 'projects' }" class="back">← Todos los proyectos</RouterLink>
+    <template #before-title>
+      <RouterLink :to="{ name: 'projects' }" class="back">
+        <span aria-hidden="true">←</span> Proyectos
+      </RouterLink>
+    </template>
+    <p class="description">Este proyecto no existe o se ha eliminado.</p>
   </PageView>
 </template>
 
@@ -110,41 +119,14 @@ async function remove(mode: ProjectDeletionMode) {
   font-size: var(--font-size-sm);
 }
 
-.summary {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.color-label {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
-}
-
-.color {
-  inline-size: 1rem;
-  block-size: 1rem;
-  flex-shrink: 0;
-  border-radius: var(--radius-full);
-}
-
 .description {
+  padding-inline: var(--space-3);
   color: var(--color-text-muted);
   white-space: pre-line;
 }
 
-.tasks {
-  display: grid;
-  gap: var(--space-3);
-
-  & h2 {
-    font-size: var(--font-size-lg);
-  }
-}
-
-.muted {
+.completed-count {
+  padding-inline: var(--space-3);
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
 }

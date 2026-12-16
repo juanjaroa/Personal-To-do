@@ -1,0 +1,45 @@
+import type { RouteRecordRaw } from 'vue-router'
+
+declare module 'vue-router' {
+  interface RouteMeta {
+    title?: string
+    /** La vista incluye su propio campo de captura en escritorio. */
+    inlineComposer?: boolean
+  }
+}
+
+export const routes: RouteRecordRaw[] = [
+  { path: '/', redirect: { name: 'today' } },
+  {
+    path: '/hoy',
+    name: 'today',
+    component: () => import('@/features/today/TodayView.vue'),
+    meta: { title: 'Hoy', inlineComposer: true },
+  },
+  {
+    path: '/proyectos',
+    name: 'projects',
+    component: () => import('@/features/projects/ProjectsView.vue'),
+    meta: { title: 'Proyectos' },
+  },
+  {
+    path: '/proyectos/:id',
+    name: 'project',
+    component: () => import('@/features/projects/ProjectView.vue'),
+    props: true,
+    meta: { title: 'Proyecto', inlineComposer: true },
+  },
+  {
+    path: '/hechas',
+    name: 'done',
+    component: () => import('@/features/done/DoneView.vue'),
+    meta: { title: 'Hechas' },
+  },
+
+  // Direcciones de versiones anteriores (marcadores y accesos directos)
+  { path: '/completed', redirect: { name: 'done' } },
+  { path: '/archived', redirect: { name: 'done', query: { ver: 'archivadas' } } },
+  { path: '/projects', redirect: { name: 'projects' } },
+  { path: '/projects/:id', redirect: (to) => ({ name: 'project', params: { id: to.params.id } }) },
+  { path: '/:pathMatch(.*)*', redirect: { name: 'today' } },
+]

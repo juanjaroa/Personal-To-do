@@ -1,7 +1,9 @@
-# Personal To-do
+# Vinnie
 
 Aplicación PWA de productividad personal para gestionar tareas y proyectos,
-con funcionamiento offline.
+con funcionamiento offline. Cada tarea cumplida es una pequeña victoria.
+
+Antes de cambiar la interfaz, consulta la [dirección del producto](docs/direccion.md).
 
 ## Estado
 
@@ -35,6 +37,7 @@ pnpm preview      # sirve el build (útil para probar la PWA y el modo offline)
 ## Estructura
 
 ```
+docs/        # dirección del producto
 src/
   app/        # punto de entrada, router, layout y navegación
   domain/     # modelo y reglas de negocio (funciones puras)

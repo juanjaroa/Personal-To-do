@@ -131,3 +131,27 @@ export function compareDueDate(a: Task, b: Task): number {
   if (b.dueDate === null) return -1
   return a.dueDate < b.dueDate ? -1 : 1
 }
+
+/** Grupos de la vista principal, en el orden en que se muestran. */
+export const DUE_GROUPS = ['overdue', 'today', 'upcoming', 'undated'] as const
+export type DueGroup = (typeof DUE_GROUPS)[number]
+
+function dueGroupOf(task: Task, today: DateKey): DueGroup {
+  if (task.dueDate === null) return 'undated'
+  if (task.dueDate < today) return 'overdue'
+  return task.dueDate === today ? 'today' : 'upcoming'
+}
+
+/** Por fecha límite, después por prioridad y, a igualdad, lo más reciente primero. */
+export function compareForList(a: Task, b: Task): number {
+  return compareDueDate(a, b) || comparePriority(a, b) || b.createdAt.localeCompare(a.createdAt)
+}
+
+/** Reparte las tareas activas por fecha límite; cada grupo queda ordenado. */
+export function groupByDue(tasks: readonly Task[], today: DateKey): Record<DueGroup, Task[]> {
+  const groups: Record<DueGroup, Task[]> = { overdue: [], today: [], upcoming: [], undated: [] }
+  for (const task of tasks.filter(isActive).sort(compareForList)) {
+    groups[dueGroupOf(task, today)].push(task)
+  }
+  return groups
+}

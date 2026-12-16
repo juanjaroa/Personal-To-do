@@ -8,7 +8,10 @@ const route = useRoute()
 
 <template>
   <aside class="sidebar">
-    <p class="brand">Personal To-do</p>
+    <p class="brand">
+      <img src="/favicon.svg" alt="" width="28" height="28" />
+      Vinnie
+    </p>
     <nav aria-label="Navegación principal">
       <ul role="list" class="nav-list">
         <li v-for="item in navItems" :key="item.name">
@@ -40,6 +43,9 @@ const route = useRoute()
 }
 
 .brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
   padding-inline: var(--space-3);
   font-weight: var(--font-weight-bold);
   font-size: var(--font-size-lg);
@@ -66,12 +72,11 @@ const route = useRoute()
     color: var(--color-text);
   }
 
-  /* Página actual: fondo + peso + barra lateral, no solo color */
+  /* Página actual: fondo + peso, no solo color */
   &:is([aria-current='page'], [data-active]) {
     background-color: var(--color-surface-hover);
     color: var(--color-text);
     font-weight: var(--font-weight-medium);
-    box-shadow: inset 3px 0 0 var(--color-accent);
   }
 }
 

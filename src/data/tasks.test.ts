@@ -40,24 +40,58 @@ describe('taskRepository', () => {
     expect((await taskRepository.get(task.id))?.version).toBe(1)
   })
 
-  it('confirma una tarea de Inbox y deja de aparecer en Inbox', async () => {
-    const task = await taskRepository.add({ title: 'x' })
-    expect(await taskRepository.inbox()).toHaveLength(1)
+  it('lista todas las tareas activas, también las que estaban en Inbox', async () => {
+    await taskRepository.add({ title: 'en inbox', location: 'inbox' })
+    const b = await taskRepository.add({ title: 'b', location: 'overview' })
+    const c = await taskRepository.add({ title: 'c' })
+    const d = await taskRepository.add({ title: 'd' })
+    await taskRepository.update(b.id, { status: 'in_progress' })
+    await taskRepository.update(c.id, { status: 'completed' })
+    await taskRepository.update(d.id, { status: 'archived' })
 
-    await taskRepository.confirm(task.id)
-
-    expect(await taskRepository.inbox()).toHaveLength(0)
-    expect((await taskRepository.get(task.id))?.location).toBe('overview')
+    expect((await taskRepository.active()).map((t) => t.title).sort()).toEqual(['b', 'en inbox'])
   })
 
-  it('Inbox no incluye tareas completadas ni archivadas', async () => {
+  it('recupera una tarea eliminada', async () => {
+    const task = await taskRepository.add({ title: 'x' })
+    await taskRepository.remove(task.id)
+    await taskRepository.restore(task.id)
+
+    expect(await taskRepository.get(task.id)).toMatchObject({ title: 'x', deletedAt: null })
+  })
+
+  it('deshacer una finalización recupera el estado y borra solo su evento', async () => {
+    const task = await taskRepository.add({ title: 'x', status: 'in_progress' })
+    await taskRepository.update(task.id, { status: 'completed' })
+    await taskRepository.update(task.id, { status: 'in_progress' })
+    await taskRepository.update(task.id, { status: 'completed' })
+    await taskRepository.undoStatus(task.id, 'in_progress')
+
+    expect((await taskRepository.get(task.id))?.status).toBe('in_progress')
+    expect(await db.completionEvents.count()).toBe(1)
+  })
+
+  it('deshacer el archivado de una tarea hecha no cuenta otra finalización', async () => {
+    const task = await taskRepository.add({ title: 'x' })
+    await taskRepository.update(task.id, { status: 'completed' })
+    await taskRepository.update(task.id, { status: 'archived' })
+    await taskRepository.undoStatus(task.id, 'completed')
+
+    expect((await taskRepository.get(task.id))?.status).toBe('completed')
+    expect(await db.completionEvents.count()).toBe(1)
+  })
+
+  it('lista las hechas por su última finalización, no por la última edición', async () => {
     const a = await taskRepository.add({ title: 'a' })
     const b = await taskRepository.add({ title: 'b' })
-    await taskRepository.add({ title: 'c' })
-    await taskRepository.update(a.id, { status: 'completed' })
-    await taskRepository.update(b.id, { status: 'archived' })
+    for (const t of [a, b]) await taskRepository.update(t.id, { status: 'completed' })
+    const [eventA] = await db.completionEvents.where('taskId').equals(a.id).toArray()
+    await db.completionEvents.update(eventA!.id, { completedAt: '2026-01-01T10:00:00.000Z' })
+    await taskRepository.update(a.id, { notes: 'editada después' })
 
-    expect((await taskRepository.inbox()).map((t) => t.title)).toEqual(['c'])
+    const completed = await taskRepository.completed()
+    expect(completed.map((c) => c.task.title)).toEqual(['b', 'a'])
+    expect(completed[1]?.completedAt).toBe('2026-01-01T10:00:00.000Z')
   })
 
   it('elimina lógicamente: el registro se conserva pero no se lista', async () => {
@@ -67,21 +101,9 @@ describe('taskRepository', () => {
     expect((await db.tasks.get(task.id))?.deletedAt).not.toBeNull()
     expect(await taskRepository.get(task.id)).toBeUndefined()
     expect(await taskRepository.all()).toHaveLength(0)
-    expect(await taskRepository.inbox()).toHaveLength(0)
+    expect(await taskRepository.active()).toHaveLength(0)
     expect(await taskRepository.byProject('p1')).toHaveLength(0)
     await expect(taskRepository.update(task.id, { title: 'y' })).rejects.toThrow(EntityNotFoundError)
-  })
-
-  it('Overview incluye solo tareas activas confirmadas', async () => {
-    const a = await taskRepository.add({ title: 'a', location: 'overview' })
-    const b = await taskRepository.add({ title: 'b', location: 'overview' })
-    const c = await taskRepository.add({ title: 'c', location: 'overview' })
-    await taskRepository.add({ title: 'en inbox' })
-    await taskRepository.update(b.id, { status: 'completed' })
-    await taskRepository.remove(c.id)
-    await taskRepository.update(a.id, { status: 'in_progress' })
-
-    expect((await taskRepository.overview()).map((t) => t.title)).toEqual(['a'])
   })
 
   it('filtra por estado y por proyecto', async () => {
