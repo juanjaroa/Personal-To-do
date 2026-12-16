@@ -12,6 +12,7 @@ import {
 } from '@/domain'
 import { db } from './db'
 import { EntityNotFoundError } from './errors'
+import { watchStorage } from './storageStatus'
 
 const notDeleted = (task: Task) => task.deletedAt === null
 
@@ -30,20 +31,20 @@ async function getExisting(id: string): Promise<Task> {
 export const taskRepository = {
   async add(input: NewTaskInput): Promise<Task> {
     const task = createTask(input)
-    await db.tasks.add(task)
+    await watchStorage(db.tasks.add(task))
     return task
   },
 
   /** Aplica cambios y registra un evento de finalización si corresponde, de forma atómica. */
   update(id: string, changes: TaskChanges): Promise<Task> {
-    return db.transaction('rw', db.tasks, db.completionEvents, async () => {
+    return watchStorage(db.transaction('rw', db.tasks, db.completionEvents, async () => {
       const previous = await getExisting(id)
       const next = updateTask(previous, changes)
       await db.tasks.put(next)
       const event = completionEventFor(previous, next)
       if (event) await db.completionEvents.add(event)
       return next
-    })
+    }))
   },
 
   /**
@@ -51,7 +52,7 @@ export const taskRepository = {
    * también el historial: borra la finalización deshecha y no registra otra.
    */
   undoStatus(id: string, previousStatus: TaskStatus): Promise<Task> {
-    return db.transaction('rw', db.tasks, db.completionEvents, async () => {
+    return watchStorage(db.transaction('rw', db.tasks, db.completionEvents, async () => {
       const current = await getExisting(id)
       const next = updateTask(current, { status: previousStatus })
       await db.tasks.put(next)
@@ -61,26 +62,26 @@ export const taskRepository = {
         if (last) await db.completionEvents.delete(last.id)
       }
       return next
-    })
+    }))
   },
 
   remove(id: string): Promise<Task> {
-    return db.transaction('rw', db.tasks, async () => {
+    return watchStorage(db.transaction('rw', db.tasks, async () => {
       const next = markDeleted(await getExisting(id), new Date())
       await db.tasks.put(next)
       return next
-    })
+    }))
   },
 
   /** Recupera una tarea eliminada. */
   restore(id: string): Promise<Task> {
-    return db.transaction('rw', db.tasks, async () => {
+    return watchStorage(db.transaction('rw', db.tasks, async () => {
       const task = await db.tasks.get(id)
       if (!task) throw new EntityNotFoundError('Tarea', id)
       const next = restore(task, new Date())
       await db.tasks.put(next)
       return next
-    })
+    }))
   },
 
   async get(id: string): Promise<Task | undefined> {

@@ -1,5 +1,6 @@
 import { liveQuery, type Subscription } from 'dexie'
 import { getCurrentScope, onScopeDispose, readonly, shallowRef, watch, type WatchSource } from 'vue'
+import { reportStorageError } from './storageStatus'
 
 /**
  * Expone el resultado de una consulta Dexie como estado reactivo de Vue.
@@ -26,8 +27,9 @@ export function useLiveQuery<T>(
         loading.value = false
       },
       error: (err) => {
+        // `loading` no cambia: un fallo de lectura no debe parecer una lista vacía.
         error.value = err
-        loading.value = false
+        reportStorageError(err)
       },
     })
   }

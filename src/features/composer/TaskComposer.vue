@@ -3,6 +3,7 @@
 import { computed, ref, useId, useTemplateRef, watch } from 'vue'
 import { TASK_PRIORITIES, ValidationError } from '@/domain'
 import { projectRepository, taskRepository, useLiveQuery } from '@/data'
+import LineField from '@/shared/components/LineField.vue'
 import DateMenu from '@/shared/components/DateMenu.vue'
 import { useToday } from '@/shared/composables/useToday'
 import { formatRelativeDay } from '@/shared/format'
@@ -16,12 +17,13 @@ const props = defineProps<{
   expanded?: boolean
 }>()
 
-const { draft, hasDraft, clearDraft } = useTaskDraft()
+const { draft, hasDraft, clearDraft, pendingSave } = useTaskDraft()
+const { progress } = pendingSave
 const { data: projects } = useLiveQuery(() => projectRepository.all(), [])
 const today = useToday()
 
 const id = useId()
-const titleInput = useTemplateRef<HTMLInputElement>('titleInput')
+const titleInput = useTemplateRef<InstanceType<typeof LineField>>('titleInput')
 const focusWithin = ref(false)
 const errorMessage = ref('')
 const statusMessage = ref('')
@@ -48,7 +50,9 @@ function onFocusOut(event: FocusEvent) {
   errorMessage.value = ''
 }
 
-async function save() {
+const save = () => pendingSave.run(addTask)
+
+async function addTask() {
   errorMessage.value = ''
   try {
     const task = await taskRepository.add({
@@ -80,22 +84,29 @@ async function save() {
   >
     <div class="main-line">
       <label :for="id" class="visually-hidden">Nueva tarea</label>
-      <input
+      <LineField
         :id="id"
         ref="titleInput"
         v-model="draft.title"
-        type="text"
         class="title-input"
-        autocomplete="off"
         enterkeyhint="done"
         placeholder="¿Qué tienes que hacer?"
         :autofocus="expanded"
+        :readonly="progress !== 'idle'"
         :aria-invalid="errorMessage ? 'true' : undefined"
         :aria-describedby="errorMessage ? `${id}-error` : undefined"
       />
-      <button type="submit" class="btn btn-primary">Añadir</button>
+      <!-- aria-disabled y no disabled: el botón conserva el foco y no se cierran las opciones -->
+      <button type="submit" class="btn btn-primary" :aria-disabled="progress !== 'idle'">
+        {{ progress === 'idle' ? 'Añadir' : 'Guardando…' }}
+      </button>
     </div>
     <p v-if="errorMessage" :id="`${id}-error`" class="field-error">{{ errorMessage }}</p>
+
+    <p v-if="progress === 'slow'" role="alert" class="field-error">
+      El almacenamiento no responde. La tarea sigue aquí y se guardará en cuanto pueda; no cierres
+      la aplicación. Cierra otras pestañas de Vinnie si las tienes abiertas.
+    </p>
 
     <div v-show="showOptions" class="options">
       <DateMenu v-model="draft.dueDate" context="la tarea nueva" placeholder="Fecha" variant="chip" />
@@ -129,7 +140,7 @@ async function save() {
   border-radius: var(--radius-lg);
   background-color: var(--color-surface);
 
-  &:has(input:focus) {
+  &:has(.title-input:focus) {
     border-color: var(--color-accent);
     box-shadow: 0 0 0 1px var(--color-accent);
   }
@@ -138,7 +149,7 @@ async function save() {
 .title-input {
   flex: 1;
   min-inline-size: 0;
-  min-block-size: 2.75rem;
+  --line-field-height: 2.75rem;
   padding-inline: var(--space-3);
   border: 0;
   background: transparent;
