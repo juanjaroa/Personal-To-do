@@ -5,6 +5,16 @@ Todos los cambios relevantes del proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [Unreleased]
+
+### Añadido
+
+- **Buscar**: nueva sección para encontrar cualquier tarea, también hechas y
+  archivadas, por título o notas, sin distinguir mayúsculas ni tildes.
+  Filtros por estado y proyecto (incluidas las tareas sin proyecto) y orden por
+  fecha límite, prioridad o modificación más reciente. La búsqueda se conserva
+  en la dirección al volver atrás o recargar.
+
 ## [0.2.1] - 2026-12-16
 
 Correcciones para Android. No cambia el esquema de la base de datos.
