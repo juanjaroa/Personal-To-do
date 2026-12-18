@@ -50,7 +50,11 @@ El texto debe mantener un contraste mínimo de 4,5:1 en ambos temas.
 - Pantalla principal por fecha: Vencidas, Hoy, Próximas y Sin fecha. Los grupos
   vacíos no se muestran.
 - Las tareas nuevas aparecen al momento en Hoy, sin pasos intermedios.
-- Tres secciones: Hoy, Proyectos y Hechas (que incluye las archivadas).
+- Cuatro secciones: Hoy, Proyectos, Hechas (que incluye las archivadas) y
+  Buscar. Buscar es una pantalla propia, decidida el 18 de diciembre de 2026,
+  para no añadir controles a las demás vistas: busca por título y notas sin
+  distinguir tildes, en todas las tareas, con filtros por estado y proyecto y
+  orden por fecha, prioridad o modificación.
 - Listas de una columna: círculo para completar, texto para abrir el detalle y
   fecha para cambiarla.
 - El detalle se guarda solo y el borrador de una tarea nueva se conserva.

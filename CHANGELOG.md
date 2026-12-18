@@ -5,6 +5,25 @@ Todos los cambios relevantes del proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [0.3.0] - 2026-12-18
+
+Búsqueda de tareas. No cambia el esquema de la base de datos.
+
+### Añadido
+
+- **Buscar**: nueva sección para encontrar cualquier tarea, también hechas y
+  archivadas, por título o notas, sin distinguir mayúsculas ni tildes.
+  Filtros por estado y proyecto (incluidas las tareas sin proyecto) y orden por
+  fecha límite, prioridad o modificación más reciente. La búsqueda se conserva
+  en la dirección al volver atrás o recargar.
+
+### Pendiente para próximas versiones
+
+- Papelera y pantalla de ajustes.
+- Drag and drop.
+- Autenticación con Supabase y sincronización entre dispositivos.
+- Notificaciones y recordatorios.
+
 ## [0.2.1] - 2026-12-16
 
 Correcciones para Android. No cambia el esquema de la base de datos.
@@ -139,6 +158,7 @@ en el dispositivo (IndexedDB) y la aplicación funciona sin conexión.
 - Autenticación con Supabase y sincronización entre dispositivos (v0.3–v0.4).
 - Notificaciones y recordatorios (v0.5).
 
+[0.3.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.3.0
 [0.2.1]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.2.1
 [0.2.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.2.0
 [0.1.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.1.0
