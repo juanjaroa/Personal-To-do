@@ -30,6 +30,7 @@ describe('rutas', () => {
     ['/archived', '/hechas?ver=archivadas'],
     ['/projects', '/proyectos'],
     ['/projects/abc', '/proyectos/abc'],
+    ['/buscar?q=hola', '/buscar?q=hola'],
   ])('%s lleva a %s', async (from, to) => {
     const router = createRouter({ history: createMemoryHistory(), routes: stubbed })
     await router.push(from)

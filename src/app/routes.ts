@@ -35,6 +35,12 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/features/done/DoneView.vue'),
     meta: { title: 'Hechas' },
   },
+  {
+    path: '/buscar',
+    name: 'search',
+    component: () => import('@/features/search/SearchView.vue'),
+    meta: { title: 'Buscar' },
+  },
 
   // Direcciones de versiones anteriores (marcadores y accesos directos)
   { path: '/completed', redirect: { name: 'done' } },

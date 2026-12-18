@@ -16,4 +16,5 @@ export const navItems: NavItem[] = [
   { name: 'today', path: '/hoy', label: 'Hoy', icon: 'today' },
   { name: 'projects', path: '/proyectos', label: 'Proyectos', icon: 'projects' },
   { name: 'done', path: '/hechas', label: 'Hechas', icon: 'done' },
+  { name: 'search', path: '/buscar', label: 'Buscar', icon: 'search' },
 ]
