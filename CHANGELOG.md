@@ -28,6 +28,11 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - **Colores de proyecto**: paleta más luminosa, legible sobre los fondos verdes.
   Los proyectos conservan el color elegido.
 - **Selector de proyecto**: muestra el icono y el color de cada proyecto.
+- **Tarjetas de proyecto**: todas de la misma altura; el nombre ocupa una línea
+  y la descripción, como máximo dos.
+- **Selectores**: la misma flecha y separación que el selector de proyecto.
+- **Eliminar y Descartar**: en rojo intenso.
+- **Títulos**: interlineado más corto; etiquetas de fecha vencida más bajas.
 
 ## [0.3.0] - 2026-12-18
 

@@ -177,11 +177,17 @@ async function addTask() {
   gap: var(--space-2);
 }
 
+/* Misma flecha y hueco que el selector de proyecto */
 .chip-select {
   min-block-size: 2.25rem;
   max-inline-size: 12rem;
-  padding-inline: var(--space-3);
+  padding-inline: var(--space-3) calc(var(--space-3) + 1.25em + var(--space-2));
   border: 0;
+  appearance: none;
+  background-image: var(--select-chevron);
+  background-repeat: no-repeat;
+  background-position: right var(--space-3) center;
+  background-size: 1.25em;
   border-radius: var(--radius-control);
   background-color: var(--color-field);
   font-size: var(--font-size-sm);

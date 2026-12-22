@@ -96,7 +96,7 @@ function onDateChange() {
     :style="{ anchorName }"
   >
     <AppIcon v-if="!modelValue || variant === 'chip'" name="calendar" />
-    <span v-if="label">{{ variant === 'chip' ? capitalize(label) : label }}</span>
+    <span v-if="label" class="date-label">{{ variant === 'chip' ? capitalize(label) : label }}</span>
   </button>
 
   <div

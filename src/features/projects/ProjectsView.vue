@@ -68,12 +68,10 @@ function openAdd(project: Project) {
         v-bind="projectColorAttrs(project.color)"
       >
         <RouterLink :to="{ name: 'project', params: { id: project.id } }" class="project-card">
-          <ProjectIcon :icon="project.icon" tile size="lg" />
-          <span class="text">
-            <span class="name">{{ project.name }}</span>
-            <span v-if="project.description" class="description">{{ project.description }}</span>
-            <span class="count">{{ countLabel(activeCounts.get(project.id) ?? 0) }}</span>
-          </span>
+          <ProjectIcon :icon="project.icon" tile size="md" />
+          <span class="name" :title="project.name">{{ project.name }}</span>
+          <span class="count">{{ countLabel(activeCounts.get(project.id) ?? 0) }}</span>
+          <span class="description">{{ project.description }}</span>
         </RouterLink>
         <div class="actions">
           <button type="button" class="action" @click="openAdd(project)">
@@ -128,41 +126,57 @@ function openAdd(project: Project) {
   }
 }
 
+/*
+ * Altura fija para que todas las tarjetas midan lo mismo: icono a la izquierda
+ * con nombre (una línea) y pendientes alineados a él; debajo, la descripción a
+ * todo el ancho con su espacio reservado aunque esté vacía.
+ */
 .project-card {
-  color: var(--color-text);
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-4);
+  --description-lines: 2;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  column-gap: var(--space-3);
+  row-gap: 0;
+  align-items: center;
   padding: var(--space-4);
   border-radius: var(--radius-lg) var(--radius-lg) var(--radius-sm) var(--radius-sm);
+  color: var(--color-text);
   text-decoration: none;
-}
 
-.text {
-  display: grid;
-  gap: var(--space-1);
-  min-inline-size: 0;
+  & .project-icon {
+    grid-row: 1 / 3;
+  }
 }
 
 .name {
-  overflow-wrap: anywhere;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  align-self: end;
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.count {
+  align-self: start;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
 }
 
 .description {
   display: -webkit-box;
+  grid-column: 1 / -1;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  -webkit-line-clamp: var(--description-lines);
+  line-clamp: var(--description-lines);
+  block-size: calc(var(--description-lines) * 1lh);
+  margin-block-start: var(--space-3);
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
-}
-
-.count {
-  color: var(--color-text-muted);
-  font-size: var(--font-size-xs);
+  line-height: var(--line-height);
 }
 
 .actions {
@@ -180,8 +194,13 @@ function openAdd(project: Project) {
   border: 0;
   border-radius: var(--radius-sm);
   font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
   text-align: start;
+
+  /* Icono con trazo más grueso, a juego con el texto en negrita */
+  & .icon {
+    stroke-width: 2.75;
+  }
 
   /* Color del proyecto aclarado (mismo tono) para que el texto se lea siempre */
   color: light-dark(
