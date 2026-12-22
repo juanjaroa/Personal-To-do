@@ -4,12 +4,18 @@
  * prioridades y proyectos, cada opción lado a lado con su contraste medido y
  * la posibilidad de probarla en toda la app.
  */
+import { defineAsyncComponent } from 'vue'
 import PageView from '@/shared/components/PageView.vue'
 import ThemePreview from './ThemePreview.vue'
 import { appearanceGroups, type AppearanceKey } from './options'
 import { type ColorMode, useAppearance } from './useAppearance'
 
 const { appearance, mode, setOption, setMode } = useAppearance()
+
+// Solo en desarrollo: en el build de producción esta rama desaparece
+const SampleDataPanel = import.meta.env.DEV
+  ? defineAsyncComponent(() => import('@/dev/SampleDataPanel.vue'))
+  : null
 
 const modes: { value: ColorMode; label: string }[] = [
   { value: 'light dark', label: 'Sistema' },
@@ -23,6 +29,8 @@ const withOption = (key: AppearanceKey, id: string) => ({ ...appearance.value, [
 
 <template>
   <PageView class="wide" title="Tema" subtitle="Apariencia en exploración">
+    <component :is="SampleDataPanel" v-if="SampleDataPanel" />
+
     <section class="group" aria-labelledby="theme-base">
       <header class="group-header">
         <div>
