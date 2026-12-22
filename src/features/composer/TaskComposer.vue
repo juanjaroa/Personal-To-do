@@ -136,18 +136,16 @@ async function addTask() {
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-1);
-  border: 1px solid var(--color-border-strong);
   /* Píldora: medio alto del campo más el relleno */
   border-radius: calc(1.375rem + var(--space-1));
   background-color: var(--color-field);
-
-  & .btn {
-    border-radius: var(--radius-full);
-  }
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
 
   &:has(.title-input:focus) {
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 1px var(--color-accent);
+    background-color: var(--color-field-focus);
+    box-shadow: 0 0 0 2px var(--color-focus-soft);
   }
 }
 
@@ -180,14 +178,19 @@ async function addTask() {
   min-block-size: 2.25rem;
   max-inline-size: 12rem;
   padding-inline: var(--space-3);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-full);
+  border: 0;
+  border-radius: var(--radius-control);
   background-color: var(--color-field);
   font-size: var(--font-size-sm);
   text-overflow: ellipsis;
 
   &:hover {
     background-color: var(--color-surface-hover);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--color-focus-soft);
   }
 }
 

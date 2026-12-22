@@ -8,61 +8,67 @@
 @layer tokens {
   :root {
     /* ---------- Nivel 1: paleta ---------- */
-    /*
-     * Verdes de marca. Los cuatro de la paleta son 600, 400, 300 y 100; el
-     * resto son tonos derivados para fondos, campos y texto con buen contraste.
-     */
-    --green-50: #eef8e3;
-    --green-100: #dcefc4;
-    --green-200: #c9e5ac;
-    --green-300: #93d486;
-    --green-400: #64b37c;
-    --green-600: #457a4c;
-    --green-700: #3a6840;
-    --green-800: #2f5a36;
-    --green-850: #29502f;
-    --green-900: #22432a;
-    --green-950: #16301b;
+    /* Paleta de marca, de oscuro a claro */
+    --p1: #063b00;
+    --p2: #266210;
+    --p3: #90b800;
+    --p4: #e1e100;
 
-    --red-400: oklch(85% 0.09 25);
-    --red-600: oklch(50% 0.2 27);
-    --orange-400: oklch(85% 0.11 60);
-    --orange-600: oklch(50% 0.15 50);
+    /* Claros a propósito: los fondos son verdes oscuros en ambos modos */
+    --red-400: oklch(88% 0.07 25);
+    --orange-400: oklch(88% 0.09 60);
     --yellow-400: oklch(85% 0.14 90);
-    --yellow-700: oklch(48% 0.1 85);
-  }
 
-  /*
-   * El tema por defecto también se puede aplicar a un elemento con
-   * [data-theme='actual'], para compararlo con las propuestas de themes.css.
-   */
-  :root,
-  [data-theme='actual'] {
     /* ---------- Nivel 2: colores semánticos ---------- */
-    /* Tema claro: fondo verde claro y texto verde oscuro. Oscuro: al revés. */
-    --color-bg: light-dark(var(--green-100), var(--green-800));
-    --color-surface: light-dark(var(--green-50), var(--green-850));
-    --color-surface-raised: light-dark(var(--green-50), var(--green-850));
-    --color-surface-hover: light-dark(var(--green-200), var(--green-700));
-    /* Campos de texto y selectores: un verde más oscuro que el fondo */
-    --color-field: light-dark(var(--green-200), var(--green-900));
-    --color-text: light-dark(var(--green-950), var(--green-100));
-    --color-text-muted: light-dark(var(--green-700), var(--green-300));
-    --color-border: light-dark(color-mix(in oklch, var(--green-300) 60%, var(--green-100)), var(--green-600));
-    --color-border-strong: light-dark(var(--green-600), var(--green-400));
+    /*
+     * Tonos por canal: fondo P2 en claro y P1 en oscuro; superficies, campos y
+     * bordes mantienen su tono y croma y solo cambian la luminosidad (L de OKLCH).
+     * Acento amarillo (P4) para botones, enlaces y foco.
+     */
+    --color-bg: light-dark(var(--p2), var(--p1));
+    --color-surface: light-dark(
+      oklch(from var(--p2) calc(l + 0.04) c h),
+      oklch(from var(--p1) calc(l + 0.04) c h)
+    );
+    --color-surface-raised: var(--color-surface);
+    --color-surface-hover: light-dark(
+      oklch(from var(--p2) calc(l + 0.09) c h),
+      oklch(from var(--p1) calc(l + 0.09) c h)
+    );
+    /* Campos de texto y selectores: más oscuros que el fondo y sin borde */
+    --color-field: light-dark(
+      oklch(from var(--p2) calc(l - 0.07) c h),
+      oklch(from var(--p1) calc(l - 0.07) c h)
+    );
+    --color-field-focus: light-dark(
+      oklch(from var(--p2) calc(l - 0.04) c h),
+      oklch(from var(--p1) calc(l - 0.03) c h)
+    );
+    --color-text: oklch(from var(--p3) 0.96 calc(c * 0.3) h);
+    --color-text-muted: light-dark(
+      oklch(from var(--p3) 0.88 calc(c * 0.6) h),
+      oklch(from var(--p3) 0.84 calc(c * 0.6) h)
+    );
+    --color-border: light-dark(
+      oklch(from var(--p2) calc(l + 0.14) c h),
+      oklch(from var(--p1) calc(l + 0.14) c h)
+    );
+    --color-border-strong: oklch(from var(--p3) calc(l - 0.04) c h);
 
-    --color-accent: light-dark(var(--green-600), var(--green-300));
-    --color-accent-text: light-dark(var(--green-700), var(--green-300));
-    --color-on-accent: light-dark(#f6fbf0, var(--green-950));
+    --color-accent: var(--p4);
+    --color-accent-text: var(--p4);
+    --color-on-accent: var(--p1);
     --color-focus: var(--color-accent);
+    /* Foco de los campos: un halo suave en lugar del contorno */
+    --color-focus-soft: color-mix(in oklch, var(--color-accent) 40%, transparent);
 
-    --color-danger: light-dark(var(--red-600), var(--red-400));
+    --color-danger: var(--red-400);
     --color-success: var(--color-accent-text);
-    --color-warning: light-dark(var(--yellow-700), var(--yellow-400));
+    --color-warning: var(--yellow-400);
 
     /* Prioridades: siempre acompañadas de texto/icono, nunca solo color */
     --color-priority-critical: var(--color-danger);
-    --color-priority-high: light-dark(var(--orange-600), var(--orange-400));
+    --color-priority-high: var(--orange-400);
     --color-priority-medium: var(--color-warning);
     --color-priority-low: var(--color-text-muted);
     --color-priority-none: var(--color-text-muted);
@@ -102,6 +108,8 @@
     --radius-md: 0.625rem;
     --radius-lg: 0.875rem;
     --radius-full: 999px;
+    /* Botones y controles: siempre en forma de píldora */
+    --radius-control: var(--radius-full);
     /* Campos en forma de píldora: medio alto de control, también si crecen */
     --radius-field: calc(var(--control-height) / 2);
     --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.08);
