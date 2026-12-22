@@ -16,19 +16,6 @@
           localStorage.getItem('color-scheme') ?? 'light dark'
         const density = localStorage.getItem('density')
         if (density) document.documentElement.dataset.density = density
-        // Opciones de apariencia en exploración (pestaña Tema)
-        const apariencia = JSON.parse(localStorage.getItem('apariencia') ?? '{}')
-        const atributos = {
-          overdue: 'data-overdue',
-          priority: 'data-priority',
-          projectPalette: 'data-project-palette',
-          projectStyle: 'data-project-style',
-        }
-        for (const [clave, atributo] of Object.entries(atributos)) {
-          if (typeof apariencia[clave] === 'string') {
-            document.documentElement.setAttribute(atributo, apariencia[clave])
-          }
-        }
       } catch {}
     </script>
     <title>Vinnie</title>
