@@ -17,6 +17,7 @@ Consulta el [CHANGELOG](CHANGELOG.md) para el detalle de cada versión.
 - Vue 3 (Composition API) + Vite + TypeScript
 - CSS moderno nativo (custom properties, nesting, cascade layers)
 - Dexie.js sobre IndexedDB
+- Lucide (`@lucide/vue`) para los iconos de proyecto
 - vite-plugin-pwa (Workbox)
 - Vitest
 - Cloudflare Pages (hosting)
@@ -34,10 +35,11 @@ pnpm build        # build de producción en dist/
 pnpm preview      # sirve el build (útil para probar la PWA y el modo offline)
 ```
 
-Con `pnpm dev`, la pestaña **Tema** muestra un panel para cargar y quitar
-**datos de prueba**: proyectos con cada color y tareas con todos los estados,
-prioridades y tipos de fecha, también hechas y archivadas. Se añaden junto a
-los datos reales y se quitan sin tocarlos. No existe en el build de producción.
+Con `pnpm dev` aparece la pestaña **Tema**, que no existe en el build de
+producción. Tiene un panel para cargar y quitar **datos de prueba**: proyectos
+con cada color e icono y tareas con todos los estados, prioridades y tipos de
+fecha, también hechas y archivadas. Se añaden junto a los datos reales y se
+quitan sin tocarlos.
 
 ## Estructura
 
