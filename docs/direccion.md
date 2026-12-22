@@ -22,28 +22,41 @@ generan a partir de él.
 
 ## Color
 
+Paleta de marca, decidida el 22 de diciembre de 2026, de oscuro a claro:
+`#063B00` (P1), `#266210` (P2), `#90B800` (P3) y `#E1E100` (P4). Tema de
+**tonos por canal con acento amarillo**:
+
+- **Fondo**: P2 en claro y P1 en oscuro. Superficies, campos y bordes mantienen
+  el tono y el croma del fondo y solo cambian la luminosidad (L de OKLCH, con
+  colores relativos `oklch(from …)`).
+- **Texto**: P3 llevado casi a blanco; el secundario, P3 más claro.
+- **Acento**: P4 en botones principales, enlaces y foco, con texto P1 encima.
+  P3 queda para los bordes marcados.
+- Rojo, naranja y amarillo son tonos claros (`oklch(88% …)`): sobre fondos verdes
+  oscuros, un rojo intenso como texto no llega a 4,5:1 y se lee como salmón. Para
+  un rojo de verdad hay que usar una etiqueta (fondo rojo y texto claro).
+
+**Campos y controles**: los campos no tienen borde; se distinguen por un relleno
+más oscuro que el fondo y, al enfocarlos, muestran un halo suave
+(`--color-focus-soft`) en lugar del contorno. Es un foco más débil que el de
+botones y enlaces, que conservan el contorno de 2 px. Campos, botones y
+controles van en forma de píldora (`--radius-field`, `--radius-control`).
+
 **En exploración** (22 de diciembre de 2026): la pestaña temporal **Tema**
-(`/tema`) compara propuestas con la paleta `#063B00`, `#266210`, `#90B800` y
-`#E1E100` (fondo `#266210` en claro y `#063B00` en oscuro). Las propuestas están
-en `src/styles/themes.css` y se pueden probar en toda la app. Al elegir una, pasa
-a `tokens.css`, se actualiza esta sección y se quitan la pestaña y `themes.css`.
-Mientras tanto, el tema por defecto sigue siendo el siguiente.
+(`/tema`) muestra el tema en claro y oscuro y compara opciones para vencidas
+(texto, etiqueta roja, etiqueta vinotinto), prioridades (texto, intensas,
+etiquetas), paleta de proyectos (actual, vivos, pastel) y protagonismo del
+proyecto (punto, etiqueta, franja), con el contraste medido. Cada opción se puede
+probar en toda la app; se guarda en el dispositivo (`localStorage['apariencia']`).
+Las opciones están en `src/styles/options.css` como atributos `data-*` en
+`<html>`. Al elegir, la opción elegida pasa a ser el valor por defecto, se
+actualiza esta sección y se quitan la pestaña y las opciones descartadas.
 
-Paleta de marca, decidida el 22 de diciembre de 2026: `#457A4C`, `#64B37C`,
-`#93D486` y `#DCEFC4`. Toda la interfaz es verde, en dos temas según el
-sistema:
+Los proyectos guardan el color de la paleta original; la paleta activa lo
+traduce por nombre (`data-project-color`), así que cambiar de paleta no toca los
+datos.
 
-- **Claro**: fondo `#DCEFC4`, texto verde muy oscuro, botones `#457A4C`.
-- **Oscuro**: fondo verde oscuro derivado de `#457A4C` (`#2F5A36`), texto
-  `#DCEFC4`, texto secundario y botones `#93D486`. El fondo es más oscuro que
-  `#457A4C` porque `#DCEFC4` sobre `#457A4C` solo alcanza 4,15:1.
-- Los campos de texto y los selectores van en un verde más oscuro que el fondo
-  y tienen forma de píldora (`--radius-field`).
-
-Rojo, naranja y amarillo se reservan para vencidas y prioridades, ajustados para
-leerse sobre ambos fondos; los colores de los proyectos los elige el usuario.
-
-Los tonos están en `src/styles/tokens.css` (`--green-*`). Si cambian, hay que
+Los tonos están en `src/styles/tokens.css` (`--p1` a `--p4`). Si cambian, hay que
 actualizar también `theme_color` y `background_color` en `vite.config.ts` y los
 dos `theme-color` de `index.html`. El icono sigue en el verde anterior
 (`#15803d`); al cambiarlo hay que regenerar los cuatro PNG de `public/`.
