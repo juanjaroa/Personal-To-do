@@ -11,6 +11,7 @@ import TaskComposer from '@/features/composer/TaskComposer.vue'
 import TaskList from '@/features/tasks/TaskList.vue'
 import ProjectDeleteDialog from './ProjectDeleteDialog.vue'
 import ProjectFormDrawer from './ProjectFormDrawer.vue'
+import { projectColorAttrs } from './projectColors'
 
 const props = defineProps<{ id: string }>()
 
@@ -54,7 +55,12 @@ async function remove(mode: ProjectDeletionMode) {
 </script>
 
 <template>
-  <PageView v-if="project" :title="project.name">
+  <PageView
+    v-if="project"
+    :title="project.name"
+    class="project-page"
+    v-bind="projectColorAttrs(project.color)"
+  >
     <template #before-title>
       <RouterLink :to="{ name: 'projects' }" class="back">
         <span aria-hidden="true">←</span> Proyectos
@@ -114,6 +120,12 @@ async function remove(mode: ProjectDeletionMode) {
 </template>
 
 <style scoped>
+/* Color del proyecto junto al título, según la opción de protagonismo */
+.project-page :deep(.heading) {
+  padding-inline-start: calc(var(--project-card-stripe) * 2);
+  border-inline-start: var(--project-card-stripe) solid var(--project-color, transparent);
+}
+
 .back {
   justify-self: start;
   font-size: var(--font-size-sm);

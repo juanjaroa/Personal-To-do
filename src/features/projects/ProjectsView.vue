@@ -5,6 +5,7 @@ import { projectRepository, taskRepository, useLiveQuery } from '@/data'
 import AppIcon from '@/shared/components/AppIcon.vue'
 import PageView from '@/shared/components/PageView.vue'
 import ProjectFormDrawer from './ProjectFormDrawer.vue'
+import { projectColorAttrs } from './projectColors'
 
 const { data: projects, loading } = useLiveQuery(() => projectRepository.all(), [])
 const { data: tasks } = useLiveQuery(() => taskRepository.all(), [])
@@ -39,14 +40,13 @@ function countLabel(count: number) {
 
     <ul v-if="projects.length" role="list" class="project-grid">
       <li v-for="project in projects" :key="project.id">
-        <RouterLink :to="{ name: 'project', params: { id: project.id } }" class="project-card">
+        <RouterLink
+          :to="{ name: 'project', params: { id: project.id } }"
+          class="project-card"
+          v-bind="projectColorAttrs(project.color)"
+        >
           <span class="name">
-            <span
-              class="color"
-              :class="{ none: !project.color }"
-              :style="project.color ? { backgroundColor: project.color } : undefined"
-              aria-hidden="true"
-            ></span>
+            <span class="color" :class="{ none: !project.color }" aria-hidden="true"></span>
             {{ project.name }}
           </span>
           <span v-if="project.description" class="description">{{ project.description }}</span>
@@ -76,8 +76,15 @@ function countLabel(count: number) {
   block-size: 100%;
   padding: var(--space-4) var(--space-5);
   border: 1px solid var(--color-border);
+  /* Franja y tinte del color del proyecto, según la opción de protagonismo */
+  border-inline-start: max(1px, var(--project-card-stripe)) solid
+    var(--project-color, var(--color-border));
   border-radius: var(--radius-lg);
-  background-color: var(--color-surface);
+  background-color: color-mix(
+    in oklch,
+    var(--project-color, var(--color-surface)) var(--project-card-tint),
+    var(--color-surface)
+  );
   color: var(--color-text);
   text-decoration: none;
 
@@ -99,6 +106,7 @@ function countLabel(count: number) {
   block-size: 0.75rem;
   flex-shrink: 0;
   border-radius: var(--radius-full);
+  background-color: var(--project-color, transparent);
 
   &.none {
     border: 1px dashed var(--color-border-strong);

@@ -115,7 +115,7 @@ async function saveProject() {
         </label>
         <label v-for="c in PROJECT_COLORS" :key="c.value" class="swatch">
           <input v-model="form.color" type="radio" name="project-color" :value="c.value" />
-          <span class="swatch-color" :style="{ backgroundColor: c.value }" aria-hidden="true"></span>
+          <span class="swatch-color" :data-project-color="c.key" aria-hidden="true"></span>
           <span>{{ c.name }}</span>
         </label>
       </fieldset>
@@ -174,7 +174,7 @@ async function saveProject() {
   min-block-size: var(--control-height);
   padding-inline: var(--space-2);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   font-size: var(--font-size-sm);
 
   &:has(:checked) {
@@ -198,6 +198,7 @@ async function saveProject() {
 .swatch-color {
   inline-size: 1rem;
   block-size: 1rem;
+  background-color: var(--project-color);
   flex-shrink: 0;
   border-radius: var(--radius-full);
 
