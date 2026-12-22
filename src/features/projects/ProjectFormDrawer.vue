@@ -223,7 +223,7 @@ async function saveProject() {
   }
 
   & label:has(:focus-visible) {
-    outline: 2px solid var(--color-focus);
+    outline: var(--focus-ring);
     outline-offset: 2px;
   }
 }

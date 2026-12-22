@@ -37,10 +37,15 @@ Paleta de marca, decidida el 22 de diciembre de 2026, de oscuro a claro:
   un rojo de verdad hay que usar una etiqueta (fondo rojo y texto claro).
 
 **Campos y controles**: los campos no tienen borde; se distinguen por un relleno
-más oscuro que el fondo y, al enfocarlos, muestran un halo suave
-(`--color-focus-soft`) en lugar del contorno. Es un foco más débil que el de
-botones y enlaces, que conservan el contorno de 2 px. Campos, botones y
-controles van en forma de píldora (`--radius-field`, `--radius-control`).
+más oscuro que el fondo. Botones y controles van en forma de píldora
+(`--radius-field`, `--radius-control`). En el composer, el campo y «Añadir» son
+dos bloques unidos con esquinas exteriores redondeadas, como las tarjetas de
+proyecto y sus acciones. Los desplegables son un menú propio (`SelectMenu`) para
+que todos se vean igual.
+
+**Foco** (decidido el 22 de diciembre de 2026): una línea de 1 px del color del
+texto al 22 % (`--focus-ring`), en todos los elementos. Es deliberadamente más
+discreta de lo que recomienda WCAG para el indicador de foco.
 
 **Vencidas y prioridades** (decidido el 22 de diciembre de 2026): la fecha
 vencida y el título «Vencidas» van en una **etiqueta vinotinto** con texto claro.

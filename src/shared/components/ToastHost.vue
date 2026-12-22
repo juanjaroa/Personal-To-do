@@ -111,8 +111,8 @@ function runAction(id: number, action: ToastAction) {
   }
 
   &:focus-visible {
-    outline-color: currentColor;
-    outline-offset: -2px;
+    outline-color: color-mix(in oklch, currentColor 30%, transparent);
+    outline-offset: -1px;
   }
 }
 

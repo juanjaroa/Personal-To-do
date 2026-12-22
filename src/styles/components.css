@@ -18,15 +18,10 @@
     border: 0;
     border-radius: var(--radius-field);
     background-color: var(--color-field);
-    transition:
-      background-color var(--duration-fast) var(--ease-out),
-      box-shadow var(--duration-fast) var(--ease-out);
 
-    /* Sin borde: el foco es un halo suave y un fondo algo más claro */
+    /* Sin borde: el foco es la misma línea sutil, pegada al campo */
     &:focus-visible {
-      outline: none;
-      background-color: var(--color-field-focus);
-      box-shadow: 0 0 0 2px var(--color-focus-soft);
+      outline-offset: 0;
     }
 
     &[aria-invalid='true'] {

@@ -137,8 +137,7 @@ function onKeydown(event: KeyboardEvent) {
   }
 
   &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 2px var(--color-focus-soft);
+    outline-offset: 0;
   }
 
   &.empty {
@@ -231,8 +230,7 @@ function onKeydown(event: KeyboardEvent) {
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: -2px;
+    outline-offset: -1px;
   }
 
   &[aria-pressed='true'] {

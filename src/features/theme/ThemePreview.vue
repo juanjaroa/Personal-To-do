@@ -48,6 +48,7 @@ function measure() {
     textOn('Secundario', '.probe-muted'),
     textOn('Botón', '.probe-button'),
     textOn('Campo', '.probe-field'),
+    textOn('Añadir', '.probe-add'),
     textOn('Vencida', '.date.overdue .date-button'),
     textOn('Crítica', '.priority[data-priority="critical"]'),
     textOn('Alta', '.priority[data-priority="high"]'),
@@ -71,7 +72,7 @@ onMounted(async () => {
       <p class="subtitle probe-muted">Martes, 22 de diciembre</p>
       <div class="composer">
         <span class="placeholder probe-field">¿Qué tienes que hacer?</span>
-        <span class="btn btn-primary probe-button">Añadir</span>
+        <span class="add probe-add">+ Añadir</span>
       </div>
 
       <TaskList title="Vencidas" tone="danger" :tasks="overdue" :projects="projects" />
@@ -99,6 +100,7 @@ onMounted(async () => {
 
       <div class="controls">
         <span class="input select">Todas ▾</span>
+        <span class="btn btn-primary probe-button">Guardar</span>
         <span class="btn">Editar</span>
         <span class="link">Ver proyecto</span>
       </div>
@@ -145,18 +147,27 @@ onMounted(async () => {
   color: var(--color-text-muted);
 }
 
+/* Imita el composer: campo y botón como dos bloques unidos */
 .composer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
-  border-radius: var(--radius-full);
-  background-color: var(--color-field);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-1);
+
+  & > span {
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--color-field);
+  }
 }
 
 .placeholder {
+  border-radius: var(--radius-lg) var(--radius-sm) var(--radius-sm) var(--radius-lg);
   color: var(--color-text-muted);
+}
+
+.add {
+  border-radius: var(--radius-sm) var(--radius-lg) var(--radius-lg) var(--radius-sm);
+  color: var(--color-accent-text);
+  font-weight: var(--font-weight-bold);
 }
 
 /* Imita las tarjetas de la vista Proyectos con las mismas variables */

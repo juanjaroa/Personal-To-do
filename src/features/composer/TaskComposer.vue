@@ -3,6 +3,7 @@
 import { computed, ref, useId, useTemplateRef, watch } from 'vue'
 import { TASK_PRIORITIES, ValidationError } from '@/domain'
 import { projectRepository, taskRepository, useLiveQuery } from '@/data'
+import AppIcon from '@/shared/components/AppIcon.vue'
 import LineField from '@/shared/components/LineField.vue'
 import DateMenu from '@/shared/components/DateMenu.vue'
 import { useToday } from '@/shared/composables/useToday'
@@ -101,7 +102,8 @@ async function addTask() {
         :aria-describedby="errorMessage ? `${id}-error` : undefined"
       />
       <!-- aria-disabled y no disabled: el botón conserva el foco y no se cierran las opciones -->
-      <button type="submit" class="btn btn-primary" :aria-disabled="progress !== 'idle'">
+      <button type="submit" class="add-button" :aria-disabled="progress !== 'idle'">
+        <AppIcon name="plus" />
         {{ progress === 'idle' ? 'Añadir' : 'Guardando…' }}
       </button>
     </div>
@@ -140,40 +142,64 @@ async function addTask() {
   gap: var(--space-2);
 }
 
+/*
+ * Campo y botón como dos bloques unidos, igual que la tarjeta de proyecto y sus
+ * acciones: mismo material, separados por un hueco fino, esquinas exteriores
+ * redondeadas e interiores casi rectas.
+ */
 .main-line {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1);
-  /* Píldora: medio alto del campo más el relleno */
-  border-radius: calc(1.375rem + var(--space-1));
-  background-color: var(--color-field);
-  transition:
-    background-color var(--duration-fast) var(--ease-out),
-    box-shadow var(--duration-fast) var(--ease-out);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1);
+}
 
-  &:has(.title-input:focus) {
-    background-color: var(--color-field-focus);
-    box-shadow: 0 0 0 2px var(--color-focus-soft);
-  }
+.title-input,
+.add-button {
+  background-color: var(--color-field);
 }
 
 .title-input {
-  flex: 1;
-  min-inline-size: 0;
   --line-field-height: 2.75rem;
-  padding-inline: var(--space-3);
+  padding-inline: var(--space-4);
   border: 0;
-  background: transparent;
+  border-radius: var(--radius-lg) var(--radius-sm) var(--radius-sm) var(--radius-lg);
 
-  /* El foco se indica en el contenedor */
   &:focus-visible {
-    outline: none;
+    outline-offset: 0;
   }
 
   &::placeholder {
     color: var(--color-text-muted);
     opacity: 1;
+  }
+}
+
+.add-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-sm) var(--radius-lg) var(--radius-lg) var(--radius-sm);
+  color: var(--color-accent-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  transition: background-color var(--duration-fast) var(--ease-out);
+
+  & .icon {
+    stroke-width: 2.75;
+  }
+
+  &:hover:not([aria-disabled='true']) {
+    background-color: var(--color-surface-hover);
+  }
+
+  &:focus-visible {
+    outline-offset: 0;
+  }
+
+  &[aria-disabled='true'] {
+    opacity: 0.6;
   }
 }
 
