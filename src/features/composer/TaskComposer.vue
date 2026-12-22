@@ -8,6 +8,7 @@ import DateMenu from '@/shared/components/DateMenu.vue'
 import { useToday } from '@/shared/composables/useToday'
 import { formatRelativeDay } from '@/shared/format'
 import { PRIORITY_LABELS } from '@/shared/labels'
+import ProjectMenu from '@/features/projects/ProjectMenu.vue'
 import { useTaskDraft } from './useTaskDraft'
 
 const props = defineProps<{
@@ -115,10 +116,12 @@ async function addTask() {
           {{ p === 'none' ? 'Prioridad' : PRIORITY_LABELS[p] }}
         </option>
       </select>
-      <select v-if="projects.length" v-model="projectId" class="chip-select" aria-label="Proyecto">
-        <option value="">Sin proyecto</option>
-        <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
-      </select>
+      <ProjectMenu
+        v-if="projects.length"
+        :model-value="projectId || null"
+        :projects="projects"
+        @update:model-value="projectId = $event ?? ''"
+      />
     </div>
     <p role="status" class="status">{{ statusMessage }}</p>
   </form>

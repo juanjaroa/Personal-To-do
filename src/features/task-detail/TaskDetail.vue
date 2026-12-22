@@ -13,6 +13,7 @@ import LineField from '@/shared/components/LineField.vue'
 import { useAutoGrow } from '@/shared/composables/useAutoGrow'
 import { formatDateTime } from '@/shared/format'
 import { PRIORITY_LABELS } from '@/shared/labels'
+import ProjectMenu from '@/features/projects/ProjectMenu.vue'
 import { useTaskActions } from '@/features/tasks/useTaskActions'
 import { useTaskDetail } from './useTaskDetail'
 
@@ -186,15 +187,13 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', onHidden)
         </select>
 
         <label for="task-project">Proyecto</label>
-        <select
+        <ProjectMenu
           id="task-project"
-          class="input"
-          :value="task.projectId ?? ''"
-          @change="update({ projectId: ($event.target as HTMLSelectElement).value || null })"
-        >
-          <option value="">Sin proyecto</option>
-          <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
-        </select>
+          variant="field"
+          :model-value="task.projectId"
+          :projects="projects"
+          @update:model-value="update({ projectId: $event })"
+        />
       </div>
 
       <div class="field">

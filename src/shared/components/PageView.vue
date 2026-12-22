@@ -8,7 +8,11 @@ defineProps<{ title: string; subtitle?: string }>()
     <header class="page-header">
       <div class="heading">
         <slot name="before-title" />
-        <h1 id="page-title">{{ title }}</h1>
+        <div v-if="$slots['title-icon']" class="title-row">
+          <slot name="title-icon" />
+          <h1 id="page-title">{{ title }}</h1>
+        </div>
+        <h1 v-else id="page-title">{{ title }}</h1>
         <p v-if="subtitle" class="subtitle">{{ subtitle }}</p>
       </div>
       <slot name="actions" />
@@ -47,6 +51,13 @@ defineProps<{ title: string; subtitle?: string }>()
     letter-spacing: -0.02em;
     overflow-wrap: anywhere;
   }
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
 }
 
 .subtitle {
