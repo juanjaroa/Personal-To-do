@@ -196,13 +196,13 @@ onMounted(async () => {
 .search-icon {
   position: absolute;
   inset-block-start: calc((var(--control-height) - 1.25em) / 2);
-  inset-inline-start: var(--space-3);
+  inset-inline-start: var(--space-4);
   color: var(--color-text-muted);
   pointer-events: none;
 }
 
 .search-input {
-  padding-inline: calc(var(--space-3) * 2 + 1.25em);
+  padding-inline: calc(var(--space-4) + 1.25em + var(--space-2));
 }
 
 .clear {
@@ -215,7 +215,7 @@ onMounted(async () => {
   block-size: var(--control-height);
   padding: 0;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-full);
   background: transparent;
   color: var(--color-text-muted);
 
