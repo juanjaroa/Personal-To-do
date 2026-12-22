@@ -4,6 +4,7 @@
  * y oscuro a la vez, con el contraste medido.
  */
 import PageView from '@/shared/components/PageView.vue'
+import SelectMenu from '@/shared/components/SelectMenu.vue'
 import SampleDataPanel from '@/dev/SampleDataPanel.vue'
 import ThemePreview from './ThemePreview.vue'
 import { type ColorMode, useAppearance } from './useAppearance'
@@ -32,14 +33,13 @@ const modes: { value: ColorMode; label: string }[] = [
         </div>
         <div class="field">
           <label for="theme-mode">Modo de la app</label>
-          <select
+          <SelectMenu
             id="theme-mode"
-            class="input"
-            :value="mode"
-            @change="setMode(($event.target as HTMLSelectElement).value as ColorMode)"
-          >
-            <option v-for="m in modes" :key="m.value" :value="m.value">{{ m.label }}</option>
-          </select>
+            :model-value="mode"
+            :options="modes"
+            label="Modo de la app"
+            @update:model-value="setMode"
+          />
         </div>
       </header>
       <div class="previews">

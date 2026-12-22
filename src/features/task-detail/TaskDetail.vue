@@ -4,7 +4,7 @@
  * cerrar, y el resto de campos en cuanto cambian.
  */
 import { computed, onBeforeUnmount, onMounted, reactive, ref, shallowRef, useTemplateRef, watch } from 'vue'
-import { isActive, TASK_PRIORITIES, type Task, type TaskChanges, type TaskPriority } from '@/domain'
+import { isActive, TASK_PRIORITIES, type Task, type TaskChanges } from '@/domain'
 import { projectRepository, taskRepository, useLiveQuery } from '@/data'
 import AppDrawer from '@/shared/components/AppDrawer.vue'
 import AppIcon from '@/shared/components/AppIcon.vue'
@@ -14,6 +14,7 @@ import { useAutoGrow } from '@/shared/composables/useAutoGrow'
 import { formatDateTime } from '@/shared/format'
 import { PRIORITY_LABELS } from '@/shared/labels'
 import ProjectMenu from '@/features/projects/ProjectMenu.vue'
+import SelectMenu from '@/shared/components/SelectMenu.vue'
 import { useTaskActions } from '@/features/tasks/useTaskActions'
 import { useTaskDetail } from './useTaskDetail'
 
@@ -21,6 +22,7 @@ const { openTaskId, closeTask } = useTaskDetail()
 const { complete, reactivate, archive, remove } = useTaskActions()
 
 const { data: projects } = useLiveQuery(() => projectRepository.all(), [])
+const priorityOptions = TASK_PRIORITIES.map((p) => ({ value: p, label: PRIORITY_LABELS[p] }))
 const { data: liveTask, loading } = useLiveQuery(
   () => (openTaskId.value ? taskRepository.get(openTaskId.value) : undefined),
   undefined,
@@ -177,14 +179,13 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', onHidden)
         />
 
         <label for="task-priority">Prioridad</label>
-        <select
+        <SelectMenu
           id="task-priority"
-          class="input"
-          :value="task.priority"
-          @change="update({ priority: ($event.target as HTMLSelectElement).value as TaskPriority })"
-        >
-          <option v-for="p in TASK_PRIORITIES" :key="p" :value="p">{{ PRIORITY_LABELS[p] }}</option>
-        </select>
+          :model-value="task.priority"
+          :options="priorityOptions"
+          label="Prioridad"
+          @update:model-value="update({ priority: $event })"
+        />
 
         <label for="task-project">Proyecto</label>
         <ProjectMenu

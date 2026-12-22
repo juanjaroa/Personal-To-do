@@ -77,12 +77,6 @@
     --color-danger-solid: oklch(52% 0.2 27);
     --color-on-danger: oklch(98% 0.01 25);
 
-    /*
-     * Flecha de los <select>: el mismo chevron que el selector de proyecto, en
-     * el color del texto secundario (en claro y oscuro es casi igual).
-     */
-    --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c3dd8e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-
     /* ---------- Vencidas: etiqueta vinotinto con texto claro ---------- */
     --overdue-fg: oklch(95% 0.03 15);
     --overdue-bg: oklch(38% 0.13 15);

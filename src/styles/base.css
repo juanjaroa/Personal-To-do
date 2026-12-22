@@ -46,6 +46,18 @@
     text-size-adjust: none;
   }
 
+  /*
+   * Con un drawer abierto y el teclado visible, Chrome en Android (con la barra
+   * de herramientas inferior) deja un hueco entre el final de la página y el
+   * teclado del alto de esa barra. Ese hueco muestra el fondo del documento,
+   * que sin esto es el de <body> y queda como una franja más oscura bajo el
+   * drawer. Con el fondo del drawer en <html>, el hueco se funde con él; <body>
+   * sigue pintando su propio fondo.
+   */
+  :root:has(dialog.drawer[open]) {
+    background-color: var(--color-surface-raised);
+  }
+
   body {
     min-block-size: 100dvb;
     font-family: var(--font-sans);

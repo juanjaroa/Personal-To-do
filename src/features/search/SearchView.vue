@@ -18,6 +18,7 @@ import { projectRepository, taskRepository, useLiveQuery } from '@/data'
 import AppIcon from '@/shared/components/AppIcon.vue'
 import LineField from '@/shared/components/LineField.vue'
 import PageView from '@/shared/components/PageView.vue'
+import SelectMenu from '@/shared/components/SelectMenu.vue'
 import { SORT_ORDER_LABELS, STATUS_FILTER_LABELS } from '@/shared/labels'
 import TaskList from '@/features/tasks/TaskList.vue'
 
@@ -77,6 +78,14 @@ const order = computed<SortOrder>({
 })
 
 /** Valor del selector: '' = todos, 'sin-proyecto' o el id de un proyecto. */
+const statusOptions = STATUS_FILTERS.map((s) => ({ value: s, label: STATUS_FILTER_LABELS[s] }))
+const orderOptions = SORT_ORDERS.map((o) => ({ value: o, label: SORT_ORDER_LABELS[o] }))
+const projectOptions = computed(() => [
+  { value: ANY_PROJECT, label: 'Todos' },
+  { value: NO_PROJECT, label: 'Sin proyecto' },
+  ...projects.value.map((p) => ({ value: p.id, label: p.name })),
+])
+
 const project = computed<string>({
   get: () => param('proyecto') ?? ANY_PROJECT,
   set: (value) => setParam('proyecto', value),
@@ -150,23 +159,15 @@ onMounted(async () => {
     <div class="filters">
       <div class="field">
         <label for="search-status">Estado</label>
-        <select id="search-status" v-model="status" class="input">
-          <option v-for="s in STATUS_FILTERS" :key="s" :value="s">{{ STATUS_FILTER_LABELS[s] }}</option>
-        </select>
+        <SelectMenu id="search-status" v-model="status" :options="statusOptions" label="Estado" />
       </div>
       <div class="field">
         <label for="search-project">Proyecto</label>
-        <select id="search-project" v-model="project" class="input">
-          <option :value="ANY_PROJECT">Todos</option>
-          <option :value="NO_PROJECT">Sin proyecto</option>
-          <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
-        </select>
+        <SelectMenu id="search-project" v-model="project" :options="projectOptions" label="Proyecto" />
       </div>
       <div class="field">
         <label for="search-order">Ordenar por</label>
-        <select id="search-order" v-model="order" class="input">
-          <option v-for="o in SORT_ORDERS" :key="o" :value="o">{{ SORT_ORDER_LABELS[o] }}</option>
-        </select>
+        <SelectMenu id="search-order" v-model="order" :options="orderOptions" label="Ordenar por" />
       </div>
     </div>
 

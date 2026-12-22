@@ -9,6 +9,7 @@ import { useToday } from '@/shared/composables/useToday'
 import { formatRelativeDay } from '@/shared/format'
 import { PRIORITY_LABELS } from '@/shared/labels'
 import ProjectMenu from '@/features/projects/ProjectMenu.vue'
+import SelectMenu from '@/shared/components/SelectMenu.vue'
 import { useTaskDraft } from './useTaskDraft'
 
 const props = defineProps<{
@@ -28,6 +29,8 @@ const titleInput = useTemplateRef<InstanceType<typeof LineField>>('titleInput')
 const focusWithin = ref(false)
 const errorMessage = ref('')
 const statusMessage = ref('')
+
+const priorityOptions = TASK_PRIORITIES.map((p) => ({ value: p, label: PRIORITY_LABELS[p] }))
 
 const showOptions = computed(() => props.expanded || focusWithin.value || hasDraft.value)
 const projectId = computed({
@@ -111,11 +114,14 @@ async function addTask() {
 
     <div v-show="showOptions" class="options">
       <DateMenu v-model="draft.dueDate" context="la tarea nueva" placeholder="Fecha" variant="chip" />
-      <select v-model="draft.priority" class="chip-select" aria-label="Prioridad">
-        <option v-for="p in TASK_PRIORITIES" :key="p" :value="p">
-          {{ p === 'none' ? 'Prioridad' : PRIORITY_LABELS[p] }}
-        </option>
-      </select>
+      <SelectMenu
+        v-model="draft.priority"
+        :options="priorityOptions"
+        label="Prioridad"
+        variant="chip"
+        placeholder="Prioridad"
+        placeholder-value="none"
+      />
       <ProjectMenu
         v-if="projects.length"
         :model-value="projectId || null"
@@ -175,32 +181,6 @@ async function addTask() {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-}
-
-/* Misma flecha y hueco que el selector de proyecto */
-.chip-select {
-  min-block-size: 2.25rem;
-  max-inline-size: 12rem;
-  padding-inline: var(--space-3) calc(var(--space-3) + 1.25em + var(--space-2));
-  border: 0;
-  appearance: none;
-  background-image: var(--select-chevron);
-  background-repeat: no-repeat;
-  background-position: right var(--space-3) center;
-  background-size: 1.25em;
-  border-radius: var(--radius-control);
-  background-color: var(--color-field);
-  font-size: var(--font-size-sm);
-  text-overflow: ellipsis;
-
-  &:hover {
-    background-color: var(--color-surface-hover);
-  }
-
-  &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 2px var(--color-focus-soft);
-  }
 }
 
 .status {

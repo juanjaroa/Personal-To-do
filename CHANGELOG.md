@@ -30,7 +30,10 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - **Selector de proyecto**: muestra el icono y el color de cada proyecto.
 - **Tarjetas de proyecto**: todas de la misma altura; el nombre ocupa una línea
   y la descripción, como máximo dos.
-- **Selectores**: la misma flecha y separación que el selector de proyecto.
+- **Selectores**: todos con la misma estética, también al desplegarse (menú
+  propio en lugar del nativo, con teclado: flechas, Inicio, Fin, Enter y Escape).
+- **Drawer con el teclado abierto**: sin la franja oscura que Chrome en Android
+  dejaba entre el drawer y el teclado.
 - **Eliminar y Descartar**: en rojo intenso.
 - **Títulos**: interlineado más corto; etiquetas de fecha vencida más bajas.
 
