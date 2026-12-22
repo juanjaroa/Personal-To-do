@@ -22,19 +22,24 @@ generan a partir de él.
 
 ## Color
 
-El verde `#15803d` es el color de la marca y de toda la interfaz: botones,
-enlaces, foco y selección. Los grises llevan un matiz verde muy sutil. Rojo,
-naranja y amarillo se reservan para vencidas y prioridades; los colores de los
-proyectos los elige el usuario.
+Paleta de marca, decidida el 22 de diciembre de 2026: `#457A4C`, `#64B37C`,
+`#93D486` y `#DCEFC4`. Toda la interfaz es verde, en dos temas según el
+sistema:
 
-El tono exacto y el dibujo de la «V» están en exploración. Al decidirlos hay que
-actualizar:
+- **Claro**: fondo `#DCEFC4`, texto verde muy oscuro, botones `#457A4C`.
+- **Oscuro**: fondo verde oscuro derivado de `#457A4C` (`#2F5A36`), texto
+  `#DCEFC4`, texto secundario y botones `#93D486`. El fondo es más oscuro que
+  `#457A4C` porque `#DCEFC4` sobre `#457A4C` solo alcanza 4,15:1.
+- Los campos de texto y los selectores van en un verde más oscuro que el fondo
+  y tienen forma de píldora (`--radius-field`).
 
-- `src/styles/tokens.css`: `--brand-600` (tema claro) y `--brand-400` (oscuro).
-- `public/favicon.svg` y los cuatro PNG de `public/`.
-- `vite.config.ts`: `theme_color`.
-- Si cambian los grises del fondo: `background_color` en `vite.config.ts` y los
-  dos `theme-color` de `index.html`.
+Rojo, naranja y amarillo se reservan para vencidas y prioridades, ajustados para
+leerse sobre ambos fondos; los colores de los proyectos los elige el usuario.
+
+Los tonos están en `src/styles/tokens.css` (`--green-*`). Si cambian, hay que
+actualizar también `theme_color` y `background_color` en `vite.config.ts` y los
+dos `theme-color` de `index.html`. El icono sigue en el verde anterior
+(`#15803d`); al cambiarlo hay que regenerar los cuatro PNG de `public/`.
 
 El texto debe mantener un contraste mínimo de 4,5:1 en ambos temas.
 
