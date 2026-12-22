@@ -137,8 +137,13 @@ async function addTask() {
   gap: var(--space-2);
   padding: var(--space-1);
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface);
+  /* Píldora: medio alto del campo más el relleno */
+  border-radius: calc(1.375rem + var(--space-1));
+  background-color: var(--color-field);
+
+  & .btn {
+    border-radius: var(--radius-full);
+  }
 
   &:has(.title-input:focus) {
     border-color: var(--color-accent);
@@ -174,10 +179,10 @@ async function addTask() {
 .chip-select {
   min-block-size: 2.25rem;
   max-inline-size: 12rem;
-  padding-inline: var(--space-2);
+  padding-inline: var(--space-3);
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface);
+  border-radius: var(--radius-full);
+  background-color: var(--color-field);
   font-size: var(--font-size-sm);
   text-overflow: ellipsis;
 

@@ -5,6 +5,16 @@ Todos los cambios relevantes del proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [Unreleased]
+
+### Cambiado
+
+- **Colores**: nueva paleta verde (#457A4C, #64B37C, #93D486 y #DCEFC4). En
+  tema claro, fondo verde claro y texto verde oscuro; en oscuro, fondo verde
+  oscuro y texto verde claro. Todos los textos mantienen un contraste mínimo de
+  4,5:1.
+- **Campos**: en un verde más oscuro que el fondo y con forma de píldora.
+
 ## [0.3.0] - 2026-12-18
 
 Búsqueda de tareas. No cambia el esquema de la base de datos.
