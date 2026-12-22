@@ -22,6 +22,13 @@ generan a partir de él.
 
 ## Color
 
+**En exploración** (22 de diciembre de 2026): la pestaña temporal **Tema**
+(`/tema`) compara propuestas con la paleta `#063B00`, `#266210`, `#90B800` y
+`#E1E100` (fondo `#266210` en claro y `#063B00` en oscuro). Las propuestas están
+en `src/styles/themes.css` y se pueden probar en toda la app. Al elegir una, pasa
+a `tokens.css`, se actualiza esta sección y se quitan la pestaña y `themes.css`.
+Mientras tanto, el tema por defecto sigue siendo el siguiente.
+
 Paleta de marca, decidida el 22 de diciembre de 2026: `#457A4C`, `#64B37C`,
 `#93D486` y `#DCEFC4`. Toda la interfaz es verde, en dos temas según el
 sistema:

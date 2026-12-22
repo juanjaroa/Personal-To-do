@@ -30,7 +30,14 @@
     --orange-600: oklch(50% 0.15 50);
     --yellow-400: oklch(85% 0.14 90);
     --yellow-700: oklch(48% 0.1 85);
+  }
 
+  /*
+   * El tema por defecto también se puede aplicar a un elemento con
+   * [data-theme='actual'], para compararlo con las propuestas de themes.css.
+   */
+  :root,
+  [data-theme='actual'] {
     /* ---------- Nivel 2: colores semánticos ---------- */
     /* Tema claro: fondo verde claro y texto verde oscuro. Oscuro: al revés. */
     --color-bg: light-dark(var(--green-100), var(--green-800));
@@ -59,7 +66,9 @@
     --color-priority-medium: var(--color-warning);
     --color-priority-low: var(--color-text-muted);
     --color-priority-none: var(--color-text-muted);
+  }
 
+  :root {
     /* ---------- Tipografía ---------- */
     --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;

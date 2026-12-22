@@ -41,6 +41,13 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/features/search/SearchView.vue'),
     meta: { title: 'Buscar' },
   },
+  {
+    // Temporal: comparar propuestas de color hasta elegir una
+    path: '/tema',
+    name: 'theme',
+    component: () => import('@/features/theme/ThemeView.vue'),
+    meta: { title: 'Tema' },
+  },
 
   // Direcciones de versiones anteriores (marcadores y accesos directos)
   { path: '/completed', redirect: { name: 'done' } },
