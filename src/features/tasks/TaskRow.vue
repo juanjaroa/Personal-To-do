@@ -14,6 +14,7 @@ import AppIcon from '@/shared/components/AppIcon.vue'
 import DateMenu from '@/shared/components/DateMenu.vue'
 import { useToday } from '@/shared/composables/useToday'
 import { PRIORITY_LABELS } from '@/shared/labels'
+import { projectColorAttrs } from '@/features/projects/projectColors'
 import { useTaskDetail } from '@/features/task-detail/useTaskDetail'
 import { useTaskActions } from './useTaskActions'
 
@@ -68,7 +69,7 @@ async function onDueDate(dueDate: DateKey | null) {
 </script>
 
 <template>
-  <li ref="row" class="row" :data-status="task.status">
+  <li ref="row" class="row" :data-status="task.status" v-bind="projectColorAttrs(project?.color)">
     <button
       v-if="active"
       type="button"
@@ -93,12 +94,7 @@ async function onDueDate(dueDate: DateKey | null) {
           {{ PRIORITY_LABELS[task.priority] }}
         </span>
         <span v-if="project" class="project">
-          <span
-            v-if="project.color"
-            class="project-color"
-            :style="{ backgroundColor: project.color }"
-            aria-hidden="true"
-          ></span>
+          <span v-if="project.color" class="project-color" aria-hidden="true"></span>
           <span class="visually-hidden">Proyecto</span>
           <span class="project-name">{{ project.name }}</span>
         </span>
@@ -127,6 +123,8 @@ async function onDueDate(dueDate: DateKey | null) {
   align-items: start;
   min-block-size: var(--row-height);
   border-radius: var(--radius-md);
+  /* Franja de color del proyecto, según la opción de protagonismo */
+  box-shadow: inset var(--project-row-stripe, 0) 0 0 var(--project-color, transparent);
 
   &:hover {
     background-color: var(--color-surface-hover);
@@ -213,27 +211,47 @@ button.check {
   font-weight: var(--font-weight-medium);
 }
 
+/* Colores y forma según la opción de prioridades (src/styles/options.css) */
 .priority {
+  padding-inline: var(--priority-pad);
+  border-radius: var(--radius-full);
   font-weight: var(--font-weight-medium);
 
   &[data-priority='critical'] {
-    color: var(--color-priority-critical);
+    background-color: var(--priority-critical-bg);
+    color: var(--priority-critical-fg);
   }
 
   &[data-priority='high'] {
-    color: var(--color-priority-high);
+    background-color: var(--priority-high-bg);
+    color: var(--priority-high-fg);
   }
 
   &[data-priority='medium'] {
-    color: var(--color-priority-medium);
+    background-color: var(--priority-medium-bg);
+    color: var(--priority-medium-fg);
+  }
+
+  &[data-priority='low'] {
+    background-color: var(--priority-low-bg);
+    color: var(--priority-low-fg);
   }
 }
 
+/* Protagonismo del proyecto según la opción elegida: punto, etiqueta o franja */
 .project {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
   max-inline-size: 100%;
+  padding-inline: var(--project-chip-pad);
+  border-radius: var(--radius-full);
+  background-color: color-mix(
+    in oklch,
+    var(--project-color, transparent) var(--project-chip-tint),
+    transparent
+  );
+  color: var(--project-name-color);
 }
 
 .project-name {
@@ -243,10 +261,12 @@ button.check {
 }
 
 .project-color {
+  display: var(--project-dot);
   inline-size: 0.5rem;
   block-size: 0.5rem;
   flex-shrink: 0;
   border-radius: var(--radius-full);
+  background-color: var(--project-color);
 }
 
 .date {
@@ -257,8 +277,14 @@ button.check {
   color: var(--color-text-muted);
 
   &.overdue {
-    color: var(--color-danger);
+    color: var(--overdue-fg);
     font-weight: var(--font-weight-medium);
+
+    /* Etiqueta de vencida, según la opción elegida (src/styles/options.css) */
+    & :deep(.date-button) {
+      background-color: var(--overdue-bg);
+      color: var(--overdue-fg);
+    }
   }
 }
 
@@ -268,7 +294,7 @@ button.check {
   margin-inline-end: var(--space-1);
   padding-inline: var(--space-3);
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--color-accent-text);
   font-size: var(--font-size-sm);

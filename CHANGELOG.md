@@ -9,17 +9,19 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ### Añadido
 
-- **Tema** (temporal): pestaña para comparar propuestas de color en modo claro
-  y oscuro a la vez, con el contraste medido de cada combinación, y probar
-  cualquiera en toda la app. También permite forzar el modo claro u oscuro.
+- **Tema** (temporal): pestaña para ver el tema en claro y oscuro a la vez y
+  comparar opciones de vencidas, prioridades, paleta de proyectos y protagonismo
+  del color del proyecto, con el contraste medido. Cada opción se puede probar
+  en toda la app. También permite forzar el modo claro u oscuro.
 
 ### Cambiado
 
-- **Colores**: nueva paleta verde (#457A4C, #64B37C, #93D486 y #DCEFC4). En
-  tema claro, fondo verde claro y texto verde oscuro; en oscuro, fondo verde
-  oscuro y texto verde claro. Todos los textos mantienen un contraste mínimo de
-  4,5:1.
-- **Campos**: en un verde más oscuro que el fondo y con forma de píldora.
+- **Colores**: nueva paleta (#063B00, #266210, #90B800 y #E1E100). Fondo verde
+  oscuro en ambos modos, tonos derivados por luminosidad y acento amarillo.
+  Todos los textos mantienen un contraste mínimo de 4,5:1.
+- **Campos**: sin borde, en un verde más oscuro que el fondo y con un foco
+  suave.
+- **Botones y controles**: en forma de píldora.
 
 ## [0.3.0] - 2026-12-18
 

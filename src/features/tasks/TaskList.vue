@@ -29,7 +29,7 @@ function projectOf(task: Task) {
 <template>
   <section :aria-labelledby="titleId">
     <h2 :id="titleId" class="group-title" :class="{ 'visually-hidden': hideTitle }" :data-tone="tone">
-      {{ title }}
+      <span class="title-text">{{ title }}</span>
       <span class="count">
         {{ tasks.length }}
         <span class="visually-hidden">{{ tasks.length === 1 ? 'tarea' : 'tareas' }}</span>
@@ -50,8 +50,12 @@ function projectOf(task: Task) {
   border-block-end: 1px solid var(--color-border);
   font-size: var(--font-size-md);
 
-  &[data-tone='danger'] {
-    color: var(--color-danger);
+  /* Vencidas: mismo estilo que la fecha vencida de cada tarea */
+  &[data-tone='danger'] .title-text {
+    padding-inline: var(--overdue-pad);
+    border-radius: var(--radius-full);
+    background-color: var(--overdue-bg);
+    color: var(--overdue-fg);
   }
 }
 

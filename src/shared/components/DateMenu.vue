@@ -145,7 +145,7 @@ function onDateChange() {
   min-inline-size: 2.25rem;
   padding-inline: var(--space-2);
   border: 1px solid transparent;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   background: transparent;
   color: inherit;
   font-size: var(--font-size-sm);
@@ -200,7 +200,7 @@ function onDateChange() {
   min-block-size: 2.5rem;
   padding-inline: var(--space-3);
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   background: transparent;
   text-align: start;
 

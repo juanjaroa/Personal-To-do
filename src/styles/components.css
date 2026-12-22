@@ -15,12 +15,22 @@
     inline-size: 100%;
     min-block-size: var(--control-height);
     padding-inline: var(--space-4);
-    border: 1px solid var(--color-border-strong);
+    border: 0;
     border-radius: var(--radius-field);
     background-color: var(--color-field);
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out);
+
+    /* Sin borde: el foco es un halo suave y un fondo algo más claro */
+    &:focus-visible {
+      outline: none;
+      background-color: var(--color-field-focus);
+      box-shadow: 0 0 0 2px var(--color-focus-soft);
+    }
 
     &[aria-invalid='true'] {
-      border-color: var(--color-danger);
+      box-shadow: 0 0 0 2px var(--color-danger);
     }
   }
 
@@ -43,7 +53,7 @@
     min-block-size: var(--control-height);
     padding-inline: var(--space-4);
     border: 1px solid var(--color-border-strong);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-control);
     background-color: var(--color-surface);
     font-weight: var(--font-weight-medium);
     text-decoration: none;

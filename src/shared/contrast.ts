@@ -24,6 +24,11 @@ let context: CanvasRenderingContext2D | null | undefined
  * a sRGB pintándolo en un canvas de 1×1. Devuelve null si no se puede resolver.
  */
 export function resolveColor(css: string): Rgb | null {
+  const rgba = resolveRgba(css)
+  return rgba ? [rgba[0], rgba[1], rgba[2]] : null
+}
+
+function resolveRgba(css: string): [number, number, number, number] | null {
   context ??= Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext(
     '2d',
     { willReadFrequently: true },
@@ -33,6 +38,29 @@ export function resolveColor(css: string): Rgb | null {
   context.fillStyle = '#000'
   context.fillStyle = css
   context.fillRect(0, 0, 1, 1)
-  const [r, g, b] = context.getImageData(0, 0, 1, 1).data
-  return [r!, g!, b!]
+  const [r, g, b, a] = context.getImageData(0, 0, 1, 1).data
+  // El canvas devuelve los canales sin premultiplicar
+  return [r!, g!, b!, a! / 255]
+}
+
+/**
+ * Color de fondo real detrás de un elemento: compone los fondos
+ * semitransparentes de él y de sus antecesores hasta llegar a uno opaco.
+ */
+export function backgroundBehind(el: Element): Rgb {
+  const layers: [number, number, number, number][] = []
+  for (let node: Element | null = el; node; node = node.parentElement) {
+    const rgba = resolveRgba(getComputedStyle(node).backgroundColor)
+    if (!rgba || rgba[3] === 0) continue
+    layers.push(rgba)
+    if (rgba[3] === 1) break
+  }
+  return layers.reduceRight<Rgb>(
+    (below, [r, g, b, a]) => [
+      r * a + below[0] * (1 - a),
+      g * a + below[1] * (1 - a),
+      b * a + below[2] * (1 - a),
+    ],
+    [255, 255, 255],
+  )
 }
