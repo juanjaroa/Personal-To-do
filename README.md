@@ -34,6 +34,11 @@ pnpm build        # build de producción en dist/
 pnpm preview      # sirve el build (útil para probar la PWA y el modo offline)
 ```
 
+Con `pnpm dev`, la pestaña **Tema** muestra un panel para cargar y quitar
+**datos de prueba**: proyectos con cada color y tareas con todos los estados,
+prioridades y tipos de fecha, también hechas y archivadas. Se añaden junto a
+los datos reales y se quitan sin tocarlos. No existe en el build de producción.
+
 ## Estructura
 
 ```
@@ -42,6 +47,7 @@ src/
   app/        # punto de entrada, router, layout y navegación
   domain/     # modelo y reglas de negocio (funciones puras)
   data/       # base de datos local (Dexie) y repositorios
+  dev/        # herramientas solo para desarrollo (datos de prueba)
   features/   # vistas y componentes por funcionalidad
   shared/     # componentes, composables y utilidades comunes
   styles/     # design tokens y estilos globales
