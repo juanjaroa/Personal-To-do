@@ -1,5 +1,5 @@
 /**
- * Datos de prueba para revisar colores y opciones de apariencia.
+ * Datos de prueba para revisar colores, iconos y estados en la interfaz.
  * Solo se usan en desarrollo (`import.meta.env.DEV`); no llegan al build de
  * producción. Cubren cada estado, prioridad, tipo de fecha y color de proyecto.
  *
@@ -14,6 +14,8 @@ import {
   type DateKey,
   type NewTaskInput,
   type Project,
+  PROJECT_ICONS,
+  type ProjectIcon,
   type Task,
   type TaskPriority,
   TASK_PRIORITIES,
@@ -48,13 +50,20 @@ export function buildSampleData(now: Date = new Date()): SampleData {
   const hoursAgo = (hours: number) => new Date(now.getTime() - hours * 3_600_000)
 
   // ---------- Proyectos ----------
-  const project = (name: string, color: string | null, description = '') => ({
-    ...createProject({ name, color, description }, hoursAgo(24 * 30)),
+  // Cada proyecto con un icono distinto, recorriendo la lista desde el segundo
+  let iconIndex = 0
+  const project = (
+    name: string,
+    color: string | null,
+    description = '',
+    icon: ProjectIcon | null = PROJECT_ICONS[++iconIndex % PROJECT_ICONS.length]!,
+  ) => ({
+    ...createProject({ name, color, description, icon }, hoursAgo(24 * 30)),
     id: nextId(),
   })
-  // Uno por cada color de la paleta, para ver las tres paletas completas
+  // Uno por cada color de la paleta
   const byColor = PROJECT_COLORS.map((c) => project(`Proyecto ${c.name.toLowerCase()}`, c.value))
-  const noColor = project('Sin color', null, 'Proyecto sin color asignado')
+  const noColor = project('Sin color ni icono', null, 'Color e icono por defecto', null)
   const customColor = project('Color propio', '#8b5a2b', 'Color fuera de la paleta (#8b5a2b)')
   const longName = project(
     'Proyecto con un nombre bastante largo para ver cómo se recorta en la interfaz',

@@ -1,8 +1,8 @@
 /**
  * Colores predefinidos para proyectos; el nombre acompaña siempre al color.
- * Los proyectos guardan `value`. El color que se ve sale de la paleta activa
- * (src/styles/options.css) a través de su `key`, así que cambiar de paleta no
- * modifica los datos guardados.
+ * Los proyectos guardan `value`, el color original. El que se ve es el de la
+ * paleta definida en src/styles/tokens.css (`--project-<key>`), así que
+ * cambiar de paleta no modifica los datos guardados.
  */
 export const PROJECT_COLORS = [
   { key: 'rojo', value: '#e5484d', name: 'Rojo' },

@@ -42,19 +42,34 @@ más oscuro que el fondo y, al enfocarlos, muestran un halo suave
 botones y enlaces, que conservan el contorno de 2 px. Campos, botones y
 controles van en forma de píldora (`--radius-field`, `--radius-control`).
 
-**En exploración** (22 de diciembre de 2026): la pestaña temporal **Tema**
-(`/tema`) muestra el tema en claro y oscuro y compara opciones para vencidas
-(texto, etiqueta roja, etiqueta vinotinto), prioridades (texto, intensas,
-etiquetas), paleta de proyectos (actual, vivos, pastel) y protagonismo del
-proyecto (punto, etiqueta, franja), con el contraste medido. Cada opción se puede
-probar en toda la app; se guarda en el dispositivo (`localStorage['apariencia']`).
-Las opciones están en `src/styles/options.css` como atributos `data-*` en
-`<html>`. Al elegir, la opción elegida pasa a ser el valor por defecto, se
-actualiza esta sección y se quitan la pestaña y las opciones descartadas.
+**Vencidas y prioridades** (decidido el 22 de diciembre de 2026): la fecha
+vencida y el título «Vencidas» van en una **etiqueta vinotinto** con texto claro.
+Las prioridades van en **etiquetas**: crítica roja con texto claro, alta naranja
+y media amarilla con texto oscuro, baja neutra.
 
-Los proyectos guardan el color de la paleta original; la paleta activa lo
-traduce por nombre (`data-project-color`), así que cambiar de paleta no toca los
-datos.
+**Proyectos** (decidido el 22 de diciembre de 2026): cada proyecto tiene **color e
+icono**. La paleta es la de colores **vivos**, luminosos para leerse sobre los
+verdes oscuros; el verde es menta para no confundirse con el fondo. Los iconos son
+30 del set Lucide (`@lucide/vue`, licencia ISC), elegidos en el formulario con una
+rejilla, junto a los círculos de color. Sin icono elegido se muestra la carpeta.
+
+- **Mosaico**: cuadrado redondeado del color del proyecto con el icono oscuro
+  encima. Va en las tarjetas de Proyectos, la cabecera del proyecto y el selector.
+- **Tarjetas de Proyectos**: mosaico, nombre y descripción o pendientes; debajo,
+  dos acciones separadas, **Añadir tarea** y **Editar**, en el color del proyecto.
+- **Filas de tareas y selector de proyecto**: icono pequeño en el color del
+  proyecto junto a su nombre. El selector es un menú propio, porque un `<select>`
+  no muestra iconos.
+- Como texto o icono suelto, el color del proyecto se aclara sin cambiar de tono
+  (`oklch(from … max(l, …) …)`) para llegar a 4,5:1 sobre ambos fondos; con
+  colores propios oscuros, el mosaico también se aclara.
+
+Los proyectos guardan el color original de `PROJECT_COLORS`; la paleta lo traduce
+por nombre (`data-project-color`), así que cambiar de paleta no toca los datos.
+
+**Herramientas de desarrollo**: con `pnpm dev` hay una pestaña **Tema** con datos
+de prueba y la vista previa del tema en claro y oscuro con el contraste medido. No
+existe en el build de producción.
 
 Los tonos están en `src/styles/tokens.css` (`--p1` a `--p4`). Si cambian, hay que
 actualizar también `theme_color` y `background_color` en `vite.config.ts` y los

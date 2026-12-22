@@ -1,6 +1,7 @@
 import {
   createProject,
   markDeleted,
+  normalizeProject,
   type NewProjectInput,
   type Project,
   type ProjectChanges,
@@ -15,7 +16,7 @@ import { watchStorage } from './storageStatus'
 async function getExisting(id: string): Promise<Project> {
   const project = await db.projects.get(id)
   if (!project || project.deletedAt !== null) throw new EntityNotFoundError('Proyecto', id)
-  return project
+  return normalizeProject(project)
 }
 
 export const projectRepository = {
@@ -57,12 +58,12 @@ export const projectRepository = {
 
   async get(id: string): Promise<Project | undefined> {
     const project = await db.projects.get(id)
-    return project && project.deletedAt === null ? project : undefined
+    return project && project.deletedAt === null ? normalizeProject(project) : undefined
   },
 
   /** Proyectos activos ordenados por nombre. */
   async all(): Promise<Project[]> {
     const projects = await db.projects.orderBy('name').toArray()
-    return projects.filter((p) => p.deletedAt === null)
+    return projects.filter((p) => p.deletedAt === null).map(normalizeProject)
   },
 }

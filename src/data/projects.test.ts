@@ -8,6 +8,16 @@ beforeEach(async () => {
 })
 
 describe('projectRepository', () => {
+  it('lee sin icono los proyectos guardados antes de que existiera', async () => {
+    const project = await projectRepository.add({ name: 'Antiguo' })
+    const { icon: _icon, ...legacy } = project
+    await db.projects.put(legacy as typeof project)
+
+    expect(await projectRepository.get(project.id)).toMatchObject({ icon: null })
+    expect((await projectRepository.all())[0]).toMatchObject({ icon: null })
+    expect(await projectRepository.update(project.id, { icon: 'viajes' })).toMatchObject({ icon: 'viajes' })
+  })
+
   it('crea, actualiza y lista proyectos ordenados por nombre', async () => {
     const b = await projectRepository.add({ name: 'Trabajo' })
     await projectRepository.add({ name: 'Casa' })

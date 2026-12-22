@@ -9,10 +9,11 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ### Añadido
 
-- **Tema** (temporal): pestaña para ver el tema en claro y oscuro a la vez y
-  comparar opciones de vencidas, prioridades, paleta de proyectos y protagonismo
-  del color del proyecto, con el contraste medido. Cada opción se puede probar
-  en toda la app. También permite forzar el modo claro u oscuro.
+- **Iconos de proyecto**: cada proyecto puede tener uno de 30 iconos, que se
+  elige en el formulario junto al color. Se ve en las tarjetas, en la cabecera
+  del proyecto, en las tareas y en el selector de proyecto.
+- **Tarjetas de proyecto con acciones**: Añadir tarea y Editar, directamente
+  desde la lista de proyectos.
 
 ### Cambiado
 
@@ -22,6 +23,11 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - **Campos**: sin borde, en un verde más oscuro que el fondo y con un foco
   suave.
 - **Botones y controles**: en forma de píldora.
+- **Vencidas**: en una etiqueta vinotinto.
+- **Prioridades**: en etiquetas de color.
+- **Colores de proyecto**: paleta más luminosa, legible sobre los fondos verdes.
+  Los proyectos conservan el color elegido.
+- **Selector de proyecto**: muestra el icono y el color de cada proyecto.
 
 ## [0.3.0] - 2026-12-18
 

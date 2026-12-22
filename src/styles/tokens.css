@@ -72,7 +72,51 @@
     --color-priority-medium: var(--color-warning);
     --color-priority-low: var(--color-text-muted);
     --color-priority-none: var(--color-text-muted);
+
+    /* ---------- Vencidas: etiqueta vinotinto con texto claro ---------- */
+    --overdue-fg: oklch(95% 0.03 15);
+    --overdue-bg: oklch(38% 0.13 15);
+    --overdue-pad: 0.55em;
+
+    /*
+     * ---------- Prioridades: etiquetas ----------
+     * Rojo intenso con texto claro; naranja y amarillo con texto oscuro.
+     * Siempre acompañadas de su nombre, nunca solo color.
+     */
+    --priority-critical-fg: oklch(98% 0.01 25);
+    --priority-critical-bg: oklch(52% 0.2 27);
+    --priority-high-fg: var(--p1);
+    --priority-high-bg: oklch(78% 0.15 60);
+    --priority-medium-fg: var(--p1);
+    --priority-medium-bg: oklch(90% 0.16 100);
+    --priority-low-fg: var(--color-text);
+    --priority-low-bg: var(--color-surface-hover);
+    --priority-pad: 0.55em;
+
+    /*
+     * ---------- Colores de proyecto: paleta «vivos» ----------
+     * Luminosos para leerse sobre los fondos verdes oscuros; el verde es menta
+     * para no confundirse con el fondo. Los proyectos guardan el color original
+     * de PROJECT_COLORS y se traducen por nombre con [data-project-color].
+     */
+    --project-rojo: #ff6b6b;
+    --project-naranja: #ff922b;
+    --project-ambar: #ffd43b;
+    --project-verde: #63e6be;
+    --project-turquesa: #3bc9db;
+    --project-azul: #4dabf7;
+    --project-violeta: #b197fc;
+    --project-rosa: #f783ac;
   }
+
+  [data-project-color='rojo'] { --project-color: var(--project-rojo); }
+  [data-project-color='naranja'] { --project-color: var(--project-naranja); }
+  [data-project-color='ambar'] { --project-color: var(--project-ambar); }
+  [data-project-color='verde'] { --project-color: var(--project-verde); }
+  [data-project-color='turquesa'] { --project-color: var(--project-turquesa); }
+  [data-project-color='azul'] { --project-color: var(--project-azul); }
+  [data-project-color='violeta'] { --project-color: var(--project-violeta); }
+  [data-project-color='rosa'] { --project-color: var(--project-rosa); }
 
   :root {
     /* ---------- Tipografía ---------- */

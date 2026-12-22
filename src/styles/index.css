@@ -6,6 +6,5 @@
 @layer reset, tokens, base, components, utilities;
 
 @import './tokens.css';
-@import './options.css';
 @import './base.css';
 @import './components.css';

@@ -3,7 +3,7 @@
  * Iconos SVG en línea, decorativos por defecto (aria-hidden).
  * Heredan el color del texto (currentColor) y escalan con la fuente (1em).
  */
-export type IconName = 'today' | 'projects' | 'done' | 'search' | 'palette' | 'calendar' | 'plus' | 'close' | 'chevron' | 'check'
+export type IconName = 'today' | 'projects' | 'done' | 'search' | 'palette' | 'calendar' | 'plus' | 'close' | 'chevron' | 'check' | 'edit'
 
 defineProps<{ name: IconName }>()
 
@@ -19,6 +19,7 @@ const paths: Record<IconName, string> = {
   close: 'M18 6 6 18M6 6l12 12',
   chevron: 'm6 9 6 6 6-6',
   check: 'M20 6 9 17l-5-5',
+  edit: 'M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z',
 }
 </script>
 

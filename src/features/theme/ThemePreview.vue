@@ -1,30 +1,24 @@
 <script setup lang="ts">
 /**
- * Vista previa en miniatura del tema con unas opciones de apariencia y un modo
- * concretos. Usa los componentes reales con datos de ejemplo que nunca se
+ * Vista previa en miniatura del tema en un modo (claro u oscuro) concreto. Usa los componentes reales con datos de ejemplo que nunca se
  * guardan; es `inert`, así que no se puede interactuar con ella.
  */
-import { computed, nextTick, onMounted, ref, useTemplateRef } from 'vue'
+import { nextTick, onMounted, ref, useTemplateRef } from 'vue'
 import { addDays, createProject, createTask, toDateKey } from '@/domain'
 import { backgroundBehind, contrastRatio, resolveColor } from '@/shared/contrast'
 import { PROJECT_COLORS, projectColorAttrs } from '@/features/projects/projectColors'
+import ProjectIcon from '@/features/projects/ProjectIcon.vue'
 import TaskList from '@/features/tasks/TaskList.vue'
-import { type Appearance, appearanceAttributes } from './options'
 
-const props = defineProps<{
-  scheme: 'light' | 'dark'
-  appearance: Appearance
-  /** Solo listas y tarjetas de proyecto, sin cabecera ni controles. */
-  compact?: boolean
-}>()
+const props = defineProps<{ scheme: 'light' | 'dark' }>()
 
 const today = toDateKey(new Date())
 const color = (key: string) => PROJECT_COLORS.find((c) => c.key === key)!.value
 const projects = [
-  createProject({ name: 'Trabajo', color: color('azul') }),
-  createProject({ name: 'Casa', color: color('violeta') }),
-  createProject({ name: 'Salud', color: color('rosa') }),
-  createProject({ name: 'Compras', color: color('naranja') }),
+  createProject({ name: 'Trabajo', color: color('azul'), icon: 'trabajo' }),
+  createProject({ name: 'Casa', color: color('violeta'), icon: 'herramientas' }),
+  createProject({ name: 'Salud', color: color('rosa'), icon: 'salud' }),
+  createProject({ name: 'Compras', color: color('naranja'), icon: 'dinero' }),
 ]
 const [work, home, health, shopping] = projects
 const overdue = [
@@ -36,8 +30,6 @@ const upcoming = [
   createTask({ title: 'Lista de la compra', dueDate: addDays(today, 4), priority: 'low', projectId: shopping!.id }),
 ]
 const done = [createTask({ title: 'Comprar pan', status: 'completed', projectId: shopping!.id })]
-
-const attrs = computed(() => appearanceAttributes(props.appearance))
 
 const root = useTemplateRef<HTMLElement>('root')
 const checks = ref<{ label: string; ratio: number }[]>([])
@@ -52,16 +44,17 @@ function measure() {
     return target && fg ? { label, ratio: contrastRatio(fg, backgroundBehind(target)) } : null
   }
   checks.value = [
-    !props.compact && textOn('Texto', '.probe-text'),
-    !props.compact && textOn('Secundario', '.probe-muted'),
-    !props.compact && textOn('Botón', '.probe-button'),
-    !props.compact && textOn('Campo', '.probe-field'),
+    textOn('Texto', '.probe-text'),
+    textOn('Secundario', '.probe-muted'),
+    textOn('Botón', '.probe-button'),
+    textOn('Campo', '.probe-field'),
     textOn('Vencida', '.date.overdue .date-button'),
     textOn('Crítica', '.priority[data-priority="critical"]'),
     textOn('Alta', '.priority[data-priority="high"]'),
     textOn('Media', '.priority[data-priority="medium"]'),
     textOn('Baja', '.priority[data-priority="low"]'),
     textOn('Proyecto', '.row .project'),
+    textOn('Acción', '.card .action'),
   ].filter((c): c is { label: string; ratio: number } => !!c)
 }
 
@@ -73,25 +66,17 @@ onMounted(async () => {
 
 <template>
   <div class="preview-wrap">
-    <div
-      ref="root"
-      class="preview"
-      v-bind="attrs"
-      :style="{ colorScheme: props.scheme }"
-      inert
-    >
-      <template v-if="!compact">
-        <p class="title probe-text">Hoy</p>
-        <p class="subtitle probe-muted">Martes, 22 de diciembre</p>
-        <div class="composer">
-          <span class="placeholder probe-field">¿Qué tienes que hacer?</span>
-          <span class="btn btn-primary probe-button">Añadir</span>
-        </div>
-      </template>
+    <div ref="root" class="preview" :style="{ colorScheme: props.scheme }" inert>
+      <p class="title probe-text">Hoy</p>
+      <p class="subtitle probe-muted">Martes, 22 de diciembre</p>
+      <div class="composer">
+        <span class="placeholder probe-field">¿Qué tienes que hacer?</span>
+        <span class="btn btn-primary probe-button">Añadir</span>
+      </div>
 
       <TaskList title="Vencidas" tone="danger" :tasks="overdue" :projects="projects" />
       <TaskList title="Próximas" :tasks="upcoming" :projects="projects" />
-      <TaskList v-if="!compact" title="Hechas" :tasks="done" :projects="projects" />
+      <TaskList title="Hechas" :tasks="done" :projects="projects" />
 
       <ul class="cards" role="list">
         <li
@@ -100,8 +85,11 @@ onMounted(async () => {
           class="card"
           v-bind="projectColorAttrs(project.color)"
         >
-          <span class="card-name"><span class="dot"></span>{{ project.name }}</span>
-          <span class="card-count">3 tareas pendientes</span>
+          <span class="card-top">
+            <ProjectIcon :icon="project.icon" tile size="md" />
+            <span class="card-name">{{ project.name }}</span>
+          </span>
+          <span class="action">+ Añadir tarea</span>
         </li>
       </ul>
 
@@ -109,7 +97,7 @@ onMounted(async () => {
         <li v-for="c in PROJECT_COLORS" :key="c.key" :data-project-color="c.key"></li>
       </ul>
 
-      <div v-if="!compact" class="controls">
+      <div class="controls">
         <span class="input select">Todas ▾</span>
         <span class="btn">Editar</span>
         <span class="link">Ver proyecto</span>
@@ -182,34 +170,27 @@ onMounted(async () => {
   display: grid;
   gap: var(--space-1);
   padding: var(--space-3);
-  border: 1px solid var(--color-border);
-  border-inline-start: max(1px, var(--project-card-stripe)) solid
-    var(--project-color, var(--color-border));
   border-radius: var(--radius-lg);
-  background-color: color-mix(
-    in oklch,
-    var(--project-color) var(--project-card-tint),
-    var(--color-surface)
-  );
+  background-color: var(--color-surface);
 }
 
-.card-name {
+.card-top {
   display: flex;
   align-items: center;
   gap: var(--space-2);
+}
+
+.card-name {
   font-weight: var(--font-weight-bold);
 }
 
-.dot {
-  inline-size: 0.625rem;
-  block-size: 0.625rem;
-  border-radius: var(--radius-full);
-  background-color: var(--project-color);
-}
-
-.card-count {
-  color: var(--color-text-muted);
+.action {
+  color: light-dark(
+    oklch(from var(--project-color) max(l, 0.95) min(c, 0.08) h),
+    oklch(from var(--project-color) max(l, 0.82) c h)
+  );
   font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
 }
 
 .swatches {

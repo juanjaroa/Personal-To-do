@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isActive, isOverdue, TASK_PRIORITIES, toDateKey } from '@/domain'
+import { isActive, isOverdue, PROJECT_ICONS, TASK_PRIORITIES, toDateKey } from '@/domain'
 import { PROJECT_COLORS } from '@/features/projects/projectColors'
 import { buildSampleData, isSampleId } from './sampleData'
 
@@ -18,6 +18,13 @@ describe('datos de prueba', () => {
     for (const c of PROJECT_COLORS) expect(projects.some((p) => p.color === c.value)).toBe(true)
     expect(projects.some((p) => p.color === null)).toBe(true)
     expect(projects.some((p) => p.color === '#8b5a2b')).toBe(true)
+  })
+
+  it('usa iconos válidos y distintos, y deja un proyecto sin icono', () => {
+    const icons = projects.map((p) => p.icon).filter((i) => i !== null)
+    expect(icons.every((i) => PROJECT_ICONS.includes(i))).toBe(true)
+    expect(new Set(icons).size).toBe(icons.length)
+    expect(projects.some((p) => p.icon === null)).toBe(true)
   })
 
   it('cubre cada estado y cada prioridad vencida, para hoy y activa', () => {
