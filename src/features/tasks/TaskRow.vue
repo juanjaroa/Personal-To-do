@@ -264,9 +264,16 @@ button.check {
     font-weight: var(--font-weight-medium);
 
     /* Etiqueta vinotinto de vencida (tokens en src/styles/tokens.css) */
+    /* Solo el texto lleva la píldora: más baja que el botón, que conserva su área táctil */
     & :deep(.date-button) {
-      background-color: var(--overdue-bg);
       color: var(--overdue-fg);
+    }
+
+    & :deep(.date-label) {
+      padding-inline: var(--overdue-pad);
+      border-radius: var(--radius-full);
+      background-color: var(--overdue-bg);
+      line-height: 1.4;
     }
   }
 }
