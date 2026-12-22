@@ -7,6 +7,12 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+### Añadido
+
+- **Tema** (temporal): pestaña para comparar propuestas de color en modo claro
+  y oscuro a la vez, con el contraste medido de cada combinación, y probar
+  cualquiera en toda la app. También permite forzar el modo claro u oscuro.
+
 ### Cambiado
 
 - **Colores**: nueva paleta verde (#457A4C, #64B37C, #93D486 y #DCEFC4). En
