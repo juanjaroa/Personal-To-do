@@ -16,6 +16,8 @@
           localStorage.getItem('color-scheme') ?? 'light dark'
         const density = localStorage.getItem('density')
         if (density) document.documentElement.dataset.density = density
+        const theme = localStorage.getItem('theme')
+        if (theme) document.documentElement.dataset.theme = theme
       } catch {}
     </script>
     <title>Vinnie</title>
