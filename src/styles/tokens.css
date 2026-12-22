@@ -40,10 +40,6 @@
       oklch(from var(--p2) calc(l - 0.07) c h),
       oklch(from var(--p1) calc(l - 0.07) c h)
     );
-    --color-field-focus: light-dark(
-      oklch(from var(--p2) calc(l - 0.04) c h),
-      oklch(from var(--p1) calc(l - 0.03) c h)
-    );
     --color-text: oklch(from var(--p3) 0.96 calc(c * 0.3) h);
     --color-text-muted: light-dark(
       oklch(from var(--p3) 0.88 calc(c * 0.6) h),
@@ -58,9 +54,12 @@
     --color-accent: var(--p4);
     --color-accent-text: var(--p4);
     --color-on-accent: var(--p1);
-    --color-focus: var(--color-accent);
-    /* Foco de los campos: un halo suave en lugar del contorno */
-    --color-focus-soft: color-mix(in oklch, var(--color-accent) 40%, transparent);
+    /*
+     * Foco: una línea de 1 px casi transparente que apenas contrasta. Decisión de
+     * diseño consciente: es más discreta de lo que pide WCAG (2.4.11/2.4.13).
+     */
+    --color-focus: color-mix(in oklch, var(--color-text) 22%, transparent);
+    --focus-ring: 1px solid var(--color-focus);
 
     --color-danger: var(--red-400);
     --color-success: var(--color-accent-text);

@@ -94,9 +94,9 @@
     background-color: color-mix(in oklch, var(--color-accent) 30%, transparent);
   }
 
-  /* Foco visible solo con teclado; funciona también en Forced Colors */
+  /* Foco visible solo con teclado; en Forced Colors el sistema da color a la línea */
   :focus-visible {
-    outline: 2px solid var(--color-focus);
+    outline: var(--focus-ring);
     outline-offset: 2px;
   }
 

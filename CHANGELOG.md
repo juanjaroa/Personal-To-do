@@ -20,8 +20,10 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - **Colores**: nueva paleta (#063B00, #266210, #90B800 y #E1E100). Fondo verde
   oscuro en ambos modos, tonos derivados por luminosidad y acento amarillo.
   Todos los textos mantienen un contraste mínimo de 4,5:1.
-- **Campos**: sin borde, en un verde más oscuro que el fondo y con un foco
-  suave.
+- **Campos**: sin borde y en un verde más oscuro que el fondo.
+- **Foco**: una línea de 1 px casi transparente en todos los elementos.
+- **Añadir tarea**: el campo y el botón forman dos bloques unidos, como las
+  tarjetas de proyecto y sus acciones.
 - **Botones y controles**: en forma de píldora.
 - **Vencidas**: en una etiqueta vinotinto.
 - **Prioridades**: en etiquetas de color.
