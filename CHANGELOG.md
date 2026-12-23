@@ -7,6 +7,11 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+### Cambiado
+
+- **Tarjetas de proyecto**: «Añadir tarea» y «Editar» usan el mismo tono que el
+  título: el del icono en claro y el del mosaico en oscuro.
+
 ## [0.4.2] - 2026-12-22
 
 Tema oscuro «bosque» y títulos de proyecto en su color. No cambia el esquema de
