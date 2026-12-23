@@ -26,12 +26,14 @@ Paleta de marca, decidida el 22 de diciembre de 2026, de oscuro a claro:
 `#063B00` (P1), `#266210` (P2), `#90B800` (P3) y `#E1E100` (P4). Tema de
 **oscuro por canal con acento amarillo** y **claro «papel»**.
 
-Oscuro:
+Oscuro «bosque» (decidido el 22 de diciembre de 2026, elegido entre Grafito,
+Noche, Bosque y Relieve):
 
-- **Fondo**: P1. Superficies, campos y bordes mantienen el tono y el croma del
-  fondo y solo cambian la luminosidad (L de OKLCH, con colores relativos
-  `oklch(from …)`).
-- **Texto**: P3 llevado casi a blanco; el secundario, P3 más claro.
+- **Fondo**: el canal de P1, más profundo (luminosidad 0,2) y con menos croma
+  (c × 0,55). Superficies, campos y bordes mantienen ese tono y croma y solo
+  cambian la luminosidad (L de OKLCH, con colores relativos `oklch(from …)`).
+- **Texto**: P3 llevado casi a blanco; el secundario, P3 más claro. Títulos en
+  lima suave (`--color-heading`).
 - **Acento**: P4 en botones principales, enlaces y foco, con texto P1 encima.
   P3 queda para los bordes marcados.
 - Rojo, naranja y amarillo son tonos claros (`oklch(88% …)`): sobre fondos verdes
@@ -59,9 +61,10 @@ variantes: Blanco, Verde claro, Canal P3 y Papel):
 - **Títulos en verde oscuro P1** (`--color-heading`): nombre de la app, títulos
   de vista y de grupo (Hoy, Próximas, Sin fecha…), títulos de drawers y de
   estados vacíos. En oscuro van como el texto.
-- **Títulos de proyecto** (tarjetas y cabecera; en prueba desde el 22 de
-  diciembre de 2026): en claro, el mismo tono oscuro que el icono del mosaico;
-  en oscuro, como los demás títulos.
+- **Títulos de proyecto** (tarjetas y cabecera, decidido el 22 de diciembre de
+  2026): en claro, el color del proyecto oscurecido por luminosidad, como el
+  icono del mosaico; en oscuro, el color del proyecto tal como se ve en el fondo
+  del mosaico (luminosidad 0,76 o más), entre 5,6 y 7,9:1.
 - **Acciones en verde P2** con texto claro. El amarillo, que sobre blanco apenas
   se distingue, queda para el oscuro.
 - El color de un proyecto como texto o icono se oscurece en vez de aclararse

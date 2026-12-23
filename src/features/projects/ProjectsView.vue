@@ -154,10 +154,14 @@ function openAdd(project: Project) {
   text-overflow: ellipsis;
   white-space: nowrap;
   align-self: end;
-  /* En claro, el tono del icono del mosaico (ver --project-tile-ink-l) */
+  /*
+   * En claro, el color del icono del mosaico (oscurecido, --project-tile-ink-l);
+   * en oscuro, el color que se ve en el mosaico (luminosidad 0,76 o más, como
+   * en ProjectIcon.vue).
+   */
   color: light-dark(
     oklch(from var(--project-color, var(--color-heading)) var(--project-tile-ink-l) c h),
-    var(--color-heading)
+    oklch(from var(--project-color, var(--color-heading)) max(l, 0.76) c h)
   );
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);

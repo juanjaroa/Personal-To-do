@@ -28,7 +28,7 @@ const modes: { value: ColorMode; label: string }[] = [
         <div>
           <h2 id="theme-base">Tema</h2>
           <p class="description">
-            Claro «papel» y oscuro por canal, a la vez y con el contraste medido.
+            Claro «papel» y oscuro «bosque», a la vez y con el contraste medido.
           </p>
         </div>
         <div class="field">
