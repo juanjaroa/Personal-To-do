@@ -5,8 +5,9 @@ especificación y que necesita un servidor: cuentas, sincronización entre
 dispositivos, notificaciones, sesiones y dispositivos. Nada de esto está
 implementado todavía.
 
-Estado: **borrador para decidir** (22 de diciembre de 2026). Las decisiones
-abiertas están al final (§11).
+Estado: **plataforma decidida** (22 de diciembre de 2026): Supabase, en un
+proyecto «vinnie» con schema `vinnie` (§8). Lo que sigue abierto está al final
+(§11).
 
 Restricción de partida: **solo planes gratuitos**, de cualquier proveedor. Nada
 que requiera tarjeta o pago.
@@ -98,7 +99,7 @@ Principios:
 | `invitations` | Correo, hash del token, caducidad, `used_at`, `revoked_at`, quién la creó |
 | `user_settings` | Horas de los resúmenes, zona horaria, tipos de aviso activados |
 | `push_subscriptions` | Suscripción Web Push de cada dispositivo |
-| `notifications` | Historial de avisos: tipo, tarea, fecha prevista, `created_at`, `read_at`, `delivered_at` |
+| `notifications` | Historial de avisos: tipo, tareas incluidas, fecha prevista, `created_at`, `read_at`, `delivered_at`. Se conserva **90 días** |
 
 - **`seq`** es un contador del servidor que aumenta con cada cambio. Permite
   pedir «todo lo que cambió desde la última vez» sin depender de los relojes de
@@ -179,7 +180,7 @@ conexión, enviando, al día, N pendientes, error) y los muestra la interfaz.
     al menos uno.
 - **Invitaciones**:
   - El administrador crea una invitación. Se guarda solo el hash del token, con
-    caducidad de 7 días.
+    caducidad de **3 días**.
   - Se envía el enlace por correo.
   - Al registrarse, el servidor comprueba que haya una invitación válida para
     ese correo y la marca como usada. Sin invitación válida no se crea la cuenta,
@@ -195,9 +196,8 @@ conexión, enviando, al día, N pendientes, error) y los muestra la interfaz.
   - La próxima vez que contacte con el servidor, el dispositivo borra sus datos
     locales.
   - Si quedaban cambios sin enviar se pierden. La app lo advierte al desvincular.
-- **Bloqueo por inactividad**:
-  - Es solo local: tapa la app tras el tiempo configurado y no toca la sesión.
-  - Cómo se desbloquea está pendiente (§11).
+- **Bloqueo por inactividad (§9.4): aplazado** por decisión del usuario. Queda
+  fuera de estas fases. Si se retoma, será solo local y no tocará la sesión.
 - **Cuenta**:
   - Exportar sigue siendo la copia JSON actual.
   - Eliminar la cuenta borra en el servidor todos sus datos y sesiones, y en el
@@ -214,16 +214,21 @@ conexión, enviando, al día, N pendientes, error) y los muestra la interfaz.
 - **Web Push** con claves VAPID. Al aceptar el permiso, el service worker se
   suscribe y la suscripción se guarda en `push_subscriptions`. La clave privada
   VAPID solo está en el servidor.
-- **Una tarea programada** cada 15 minutos decide qué avisos tocan para cada
-  cuenta según su zona horaria:
-  - el día antes del vencimiento;
-  - al empezar el día del vencimiento;
-  - una sola vez cuando la tarea vence;
-  - los resúmenes de las 8:00 y las 20:00.
-
-  Cada aviso se registra primero en `notifications`, que es el historial de §7.5,
-  y después se envía. Un registro único por tarea, tipo y fecha evita duplicados
-  si la tarea se ejecuta dos veces.
+- **Los avisos de vencimiento van dentro de los resúmenes** (decisión del
+  usuario), no como avisos sueltos:
+  - **Resumen de la mañana** (8:00 por defecto): lo que vence hoy y lo que ha
+    vencido desde el último resumen. Cada tarea vencida aparece una sola vez.
+  - **Resumen de cierre** (20:00 por defecto): lo que vence mañana y lo hecho
+    hoy.
+  - Si no hay nada que contar, no se envía.
+  - Las dos horas se configuran por separado y se interpretan en la zona horaria
+    del usuario.
+- **Una tarea programada** cada 15 minutos genera los resúmenes que tocan para
+  cada cuenta. Cada resumen se registra primero en `notifications`, que es el
+  historial de §7.5, y después se envía. Un registro único por cuenta, tipo y
+  día evita duplicados si la tarea se ejecuta dos veces.
+- **Retención**: el historial se conserva **90 días**; la misma tarea programada
+  borra lo anterior.
 - **Centro de avisos**: una vista de la app con el historial desde el servidor y
   la opción de marcarlos como leídos. Al tocar un aviso se abre la tarea.
 - **Zona horaria**: la app la envía en `user_settings` al detectar un cambio, y
@@ -249,11 +254,27 @@ documentación oficial (enlaces al final):
 | Pausa | No se pausa | **Se pausa tras una semana con poca actividad**; los datos se conservan |
 | Dominio de la API | El mismo (`vinnie.jroa.win/api`) | `*.supabase.co`, porque el dominio propio es de pago |
 
-Para el correo, en los dos casos: **Resend Free**, con 3.000 correos al mes y
+Para el correo, en los dos casos: **Resend Free** (servicio de envío de correo
+independiente de Supabase), con 3.000 correos al mes y
 100 al día, usando el dominio `jroa.win`. Requiere añadir registros DNS (SPF y
 DKIM) en la zona, que comparten tus otros proyectos.
 
-### Recomendación: B, Supabase Free
+### Decisión: B, Supabase Free
+
+**Confirmada por el usuario** el 22 de diciembre de 2026:
+
+- **Proyecto propio «vinnie»** dentro de la organización **In-House**. Un
+  proyecto aparte evita compartir con otras apps la autenticación (usuarios,
+  Google OAuth, plantillas de correo, SMTP, regla de invitaciones), los 500 MB y
+  la pausa.
+- **Tablas en el schema `vinnie`**, no en `public`. Hay que exponer el schema en
+  la Data API y crear el cliente con `db: { schema: 'vinnie' }`.
+- **Límite**: el plan gratuito admite **2 proyectos activos** en total, sumando
+  todas las organizaciones gratuitas. Con «vinnie», no queda un proyecto libre
+  para pruebas (§10).
+- **Conexión de desarrollo**: el MCP de Supabase, limitado a este proyecto.
+
+Motivos:
 
 - **Seguridad.** La autenticación es lo más delicado de la V1: tres métodos,
   unión de cuentas, revocar sesiones y recuperar el acceso. Supabase la trae
@@ -298,26 +319,28 @@ Cada fase se puede publicar y probar por separado:
 | 2 | Sincronización básica: Dexie v2, cola, envío y recepción, indicadores | 0.9 |
 | 3 | Conflictos por campo, papelera sincronizada y borrado definitivo en el servidor | 0.10 |
 | 4 | Notificaciones: permisos, Web Push, avisos de vencimiento, resúmenes, centro de avisos, Ajustes > Notificaciones | 0.11 |
-| 5 | Dispositivos y sesiones, bloqueo por inactividad, gestión y eliminación de la cuenta | 0.12 → 1.0 |
+| 5 | Dispositivos y sesiones, gestión y eliminación de la cuenta | 0.12 → 1.0 |
 
-Las pruebas se hacen contra un **proyecto de Supabase de prueba**, separado del
-de producción. El plan gratuito permite dos proyectos.
+Las pruebas no tienen proyecto propio: el segundo proyecto gratuito lo ocupa
+«vinnie». Primera opción: **Supabase local con la CLI**, si hay Docker. Si no, un
+schema `vinnie_dev` en el mismo proyecto, que comparte la autenticación con
+producción.
 
-## 11. Decisiones pendientes
+## 11. Decisiones
 
-1. **Plataforma**: confirmar B (Supabase Free).
-2. **Correo**: Resend con el dominio `jroa.win`. Implica añadir registros DNS en
+Resueltas el 22 de diciembre de 2026:
+
+- **Plataforma**: Supabase Free, proyecto «vinnie» en In-House, schema `vinnie`.
+- **Bloqueo por inactividad**: aplazado.
+- **Avisos de vencimiento**: dentro de los resúmenes de las 8:00 y las 20:00.
+- **Historial de avisos**: 90 días.
+- **Invitaciones**: caducan a los 3 días.
+
+Pendientes:
+
+1. **Correo**: Resend con el dominio `jroa.win`. Implica añadir registros DNS en
    la zona compartida, y ese paso lo harías tú en el panel.
-3. **Desbloqueo tras inactividad**: la especificación descarta el PIN. Opciones:
-   - volver a autenticarse con el método habitual;
-   - usar el desbloqueo del dispositivo (huella o Windows Hello) mediante WebAuthn.
-4. **Avisos de vencimiento**:
-   - enviarlos sueltos, como dice la especificación;
-   - o agruparlos en los resúmenes de las 8:00 y las 20:00 para que haya menos
-     avisos.
-5. **Retención del historial de avisos**: por ejemplo, 90 días.
-6. **Caducidad de las invitaciones**: se proponen 7 días.
-7. **Por verificar en el panel de Supabase** al empezar la fase 0:
+2. **Por verificar en Supabase** al empezar la fase 0:
    - que `pg_cron` está disponible en el plan gratuito;
    - que existe el hook para validar la invitación antes de crear la cuenta;
    - que la tarea programada cuenta como actividad frente a la pausa.
