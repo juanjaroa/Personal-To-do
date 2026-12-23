@@ -3,14 +3,20 @@
  * Copia de seguridad: exportar todos los datos a un archivo JSON e importarlo
  * en este u otro dispositivo. Importar combina: añade lo que falta, conserva lo
  * más reciente y nunca borra, así que no pide confirmación.
+ *
+ * En el móvil, exportar abre el menú Compartir del sistema; y una copia
+ * compartida hacia Vinnie (public/share-target.js) llega aquí con ?copia=compartida.
  */
-import { ref, useTemplateRef } from 'vue'
-import { backupRepository, type ImportResult } from '@/data'
+import { onMounted, ref, useTemplateRef } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { backupRepository, type ImportResult, takeSharedBackup } from '@/data'
 import { BackupError, backupFileName, parseBackup } from '@/domain'
 import AppIcon from '@/shared/components/AppIcon.vue'
 import { useToast } from '@/shared/composables/useToast'
 
 const toast = useToast()
+const route = useRoute()
+const router = useRouter()
 const fileInput = useTemplateRef<HTMLInputElement>('fileInput')
 const busy = ref(false)
 const error = ref('')
@@ -21,6 +27,17 @@ async function exportData() {
   try {
     const backup = await backupRepository.export()
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' })
+    const file = new File([blob], backupFileName(), { type: 'application/json' })
+    // En pantallas táctiles, el menú Compartir lleva la copia directo a WhatsApp, Drive…
+    if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: 'Copia de Vinnie' })
+      } catch (e) {
+        if (e instanceof DOMException && e.name === 'AbortError') return // cancelado
+        throw e
+      }
+      return
+    }
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
@@ -47,15 +64,11 @@ function summary({ tasks, projects }: ImportResult): string {
   return parts.length ? `Copia importada: ${parts.join(', ')}` : 'Copia importada: ya tenías todo al día'
 }
 
-async function importData(event: Event) {
-  const input = event.target as HTMLInputElement
-  const file = input.files?.[0]
-  input.value = '' // permite volver a elegir el mismo archivo
-  if (!file) return
+async function importText(read: () => Promise<string>) {
   error.value = ''
   busy.value = true
   try {
-    const result = await backupRepository.import(parseBackup(await file.text()))
+    const result = await backupRepository.import(parseBackup(await read()))
     toast.show(summary(result))
   } catch (e) {
     error.value = e instanceof BackupError ? e.message : 'No se pudo importar la copia. Inténtalo de nuevo.'
@@ -63,6 +76,21 @@ async function importData(event: Event) {
     busy.value = false
   }
 }
+
+function importFile(event: Event) {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  input.value = '' // permite volver a elegir el mismo archivo
+  if (file) void importText(() => file.text())
+}
+
+onMounted(async () => {
+  if (route.query.copia !== 'compartida') return
+  void router.replace({ query: {} })
+  const text = await takeSharedBackup()
+  if (text === null) error.value = 'No llegó ninguna copia. Vuelve a compartir el archivo con Vinnie.'
+  else await importText(async () => text)
+})
 </script>
 
 <template>
@@ -72,7 +100,8 @@ async function importData(event: Event) {
       <p class="help">
         Tus tareas solo se guardan en este dispositivo. Exporta una copia de vez en cuando y guárdala
         en un lugar seguro; al importarla se añade lo que falte y se conserva lo más reciente, sin
-        borrar nada.
+        borrar nada. En Android, con Vinnie instalada, también puedes compartir el archivo desde
+        WhatsApp u otra app y elegir Vinnie.
       </p>
       <div class="button-row">
         <button type="button" class="btn" :aria-disabled="busy" @click="!busy && exportData()">
@@ -86,9 +115,9 @@ async function importData(event: Event) {
         <input
           ref="fileInput"
           type="file"
-          accept="application/json,.json"
+          accept="application/json,.json,application/octet-stream,text/plain"
           hidden
-          @change="importData"
+          @change="importFile"
         />
       </div>
       <p v-if="error" class="error" role="alert">{{ error }}</p>

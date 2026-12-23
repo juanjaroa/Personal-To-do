@@ -12,6 +12,9 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - **Copia de los datos**: en Ajustes se puede exportar una copia de tareas y
   proyectos a un archivo e importarla en este u otro dispositivo. Al importar se
   añade lo que falta y se conserva lo más reciente, sin borrar nada.
+- **Compartir la copia**: en el móvil, exportar abre el menú Compartir para
+  enviarla por WhatsApp, correo o Drive. En Android, con la app instalada, una
+  copia recibida se importa compartiéndola con Vinnie.
 
 ## [0.4.3] - 2026-12-22
 

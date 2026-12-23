@@ -145,7 +145,10 @@ El texto debe mantener un contraste mínimo de 4,5:1 en ambos temas.
   de 2026, la copia de los datos: exportar a un archivo JSON e importarlo. Importar
   combina: añade lo que falta, conserva lo más reciente (más versión o, a igualdad,
   modificado después) y nunca borra, por eso no pide confirmación. La copia incluye
-  lo eliminado lógicamente y no incluye los datos de prueba.
+  lo eliminado lógicamente y no incluye los datos de prueba. En pantallas táctiles,
+  exportar abre el menú Compartir del sistema; y con la app instalada en Android,
+  Vinnie aparece como destino de Compartir para recibir una copia (por ejemplo,
+  desde WhatsApp, que no deja guardar el archivo en Descargas).
 - Buscar es una pantalla propia, decidida el 18 de diciembre de 2026,
   para no añadir controles a las demás vistas: busca por título y notas sin
   distinguir tildes, en todas las tareas, con filtros por estado y proyecto y

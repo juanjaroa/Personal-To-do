@@ -21,6 +21,21 @@ export default defineConfig({
         display: 'standalone',
         background_color: '#051c03',
         theme_color: '#063b00',
+        // Vinnie aparece en el menú Compartir de Android (con la app instalada) para
+        // recibir una copia de los datos, por ejemplo desde WhatsApp.
+        share_target: {
+          action: '/importar-copia',
+          method: 'POST',
+          enctype: 'multipart/form-data',
+          params: {
+            files: [
+              {
+                name: 'copia',
+                accept: ['application/json', 'application/octet-stream', 'text/plain', '.json'],
+              },
+            ],
+          },
+        },
         icons: [
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
           { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
@@ -37,6 +52,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
+        // Recibe los archivos compartidos (public/share-target.js)
+        importScripts: ['share-target.js'],
       },
     }),
   ],
