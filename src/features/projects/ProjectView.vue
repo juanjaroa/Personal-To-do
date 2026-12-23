@@ -58,6 +58,7 @@ async function remove(mode: ProjectDeletionMode) {
 <template>
   <PageView
     v-if="project"
+    class="project-page"
     :title="project.name"
     v-bind="projectColorAttrs(project.color)"
   >
@@ -123,6 +124,17 @@ async function remove(mode: ProjectDeletionMode) {
 </template>
 
 <style scoped>
+/* Título del proyecto más contenido que el de las secciones: 20 px en móvil, 24 en escritorio */
+.project-page :deep(h1) {
+  font-size: 1.25rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+
+  @media (width >= 48rem) {
+    font-size: var(--font-size-xl);
+  }
+}
+
 .back {
   justify-self: start;
   font-size: var(--font-size-sm);
