@@ -4,7 +4,7 @@
  * cerrar, y el resto de campos en cuanto cambian.
  */
 import { computed, onBeforeUnmount, onMounted, reactive, ref, shallowRef, useTemplateRef, watch } from 'vue'
-import { isActive, TASK_PRIORITIES, type Task, type TaskChanges, type TaskPriority } from '@/domain'
+import { isActive, type Task, type TaskChanges } from '@/domain'
 import { projectRepository, taskRepository, useLiveQuery } from '@/data'
 import AppDrawer from '@/shared/components/AppDrawer.vue'
 import AppIcon from '@/shared/components/AppIcon.vue'
@@ -12,7 +12,8 @@ import DateMenu from '@/shared/components/DateMenu.vue'
 import LineField from '@/shared/components/LineField.vue'
 import { useAutoGrow } from '@/shared/composables/useAutoGrow'
 import { formatDateTime } from '@/shared/format'
-import { PRIORITY_LABELS } from '@/shared/labels'
+import ProjectMenu from '@/features/projects/ProjectMenu.vue'
+import PriorityMenu from '@/features/tasks/PriorityMenu.vue'
 import { useTaskActions } from '@/features/tasks/useTaskActions'
 import { useTaskDetail } from './useTaskDetail'
 
@@ -176,25 +177,20 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', onHidden)
         />
 
         <label for="task-priority">Prioridad</label>
-        <select
+        <PriorityMenu
           id="task-priority"
-          class="input"
-          :value="task.priority"
-          @change="update({ priority: ($event.target as HTMLSelectElement).value as TaskPriority })"
-        >
-          <option v-for="p in TASK_PRIORITIES" :key="p" :value="p">{{ PRIORITY_LABELS[p] }}</option>
-        </select>
+          :model-value="task.priority"
+          @update:model-value="update({ priority: $event })"
+        />
 
         <label for="task-project">Proyecto</label>
-        <select
+        <ProjectMenu
           id="task-project"
-          class="input"
-          :value="task.projectId ?? ''"
-          @change="update({ projectId: ($event.target as HTMLSelectElement).value || null })"
-        >
-          <option value="">Sin proyecto</option>
-          <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
-        </select>
+          variant="field"
+          :model-value="task.projectId"
+          :projects="projects"
+          @update:model-value="update({ projectId: $event })"
+        />
       </div>
 
       <div class="field">
@@ -286,7 +282,8 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', onHidden)
   display: flex;
   justify-content: space-between;
   gap: var(--space-2);
-  margin-inline: calc(-1 * var(--space-3));
+  /* «Archivar» es discreto: su texto, no su caja, se alinea con el contenido */
+  margin-inline-start: calc(-1 * var(--button-padding-inline));
 }
 
 .meta {

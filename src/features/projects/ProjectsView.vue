@@ -1,15 +1,26 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { isActive } from '@/domain'
+import { isActive, type Project } from '@/domain'
 import { projectRepository, taskRepository, useLiveQuery } from '@/data'
+import AppDrawer from '@/shared/components/AppDrawer.vue'
 import AppIcon from '@/shared/components/AppIcon.vue'
 import PageView from '@/shared/components/PageView.vue'
+import TaskComposer from '@/features/composer/TaskComposer.vue'
+import { useTaskDraft } from '@/features/composer/useTaskDraft'
 import ProjectFormDrawer from './ProjectFormDrawer.vue'
+import ProjectIcon from './ProjectIcon.vue'
+import { projectColorAttrs } from './projectColors'
 
 const { data: projects, loading } = useLiveQuery(() => projectRepository.all(), [])
 const { data: tasks } = useLiveQuery(() => taskRepository.all(), [])
 
+/** Formulario de proyecto: `editing` es null para crear uno nuevo. */
 const formOpen = ref(false)
+const editing = ref<Project | null>(null)
+/** Proyecto al que se añade una tarea desde su tarjeta. */
+const addingTo = ref<Project | null>(null)
+const addOpen = ref(false)
+const { draft } = useTaskDraft()
 
 /** Tareas activas por proyecto. */
 const activeCounts = computed(() => {
@@ -26,32 +37,52 @@ function countLabel(count: number) {
   if (count === 0) return 'Sin tareas pendientes'
   return count === 1 ? '1 tarea pendiente' : `${count} tareas pendientes`
 }
+
+function openForm(project: Project | null) {
+  editing.value = project
+  formOpen.value = true
+}
+
+function openAdd(project: Project) {
+  // Elegido a propósito desde la tarjeta: sustituye al proyecto del borrador
+  draft.projectId = project.id
+  addingTo.value = project
+  addOpen.value = true
+}
 </script>
 
 <template>
   <PageView title="Proyectos">
     <template #actions>
-      <button type="button" class="btn" @click="formOpen = true">
+      <button type="button" class="btn" @click="openForm(null)">
         <AppIcon name="plus" />
         Nuevo proyecto
       </button>
     </template>
 
     <ul v-if="projects.length" role="list" class="project-grid">
-      <li v-for="project in projects" :key="project.id">
+      <li
+        v-for="project in projects"
+        :key="project.id"
+        class="project"
+        v-bind="projectColorAttrs(project.color)"
+      >
         <RouterLink :to="{ name: 'project', params: { id: project.id } }" class="project-card">
-          <span class="name">
-            <span
-              class="color"
-              :class="{ none: !project.color }"
-              :style="project.color ? { backgroundColor: project.color } : undefined"
-              aria-hidden="true"
-            ></span>
-            {{ project.name }}
-          </span>
-          <span v-if="project.description" class="description">{{ project.description }}</span>
+          <ProjectIcon :icon="project.icon" tile size="md" />
+          <span class="name" :title="project.name">{{ project.name }}</span>
           <span class="count">{{ countLabel(activeCounts.get(project.id) ?? 0) }}</span>
+          <span class="description">{{ project.description }}</span>
         </RouterLink>
+        <div class="actions">
+          <button type="button" class="action" @click="openAdd(project)">
+            <AppIcon name="plus" />
+            Añadir tarea<span class="visually-hidden"> a {{ project.name }}</span>
+          </button>
+          <button type="button" class="action" @click="openForm(project)">
+            <AppIcon name="edit" />
+            Editar<span class="visually-hidden"> {{ project.name }}</span>
+          </button>
+        </div>
       </li>
     </ul>
     <div v-else-if="!loading" class="empty-state">
@@ -59,64 +90,135 @@ function countLabel(count: number) {
       <p>Crea uno para reunir tareas relacionadas: una mudanza, un viaje, un curso…</p>
     </div>
 
-    <ProjectFormDrawer :open="formOpen" @close="formOpen = false" />
+    <ProjectFormDrawer :open="formOpen" :project="editing" @close="formOpen = false" />
+    <AppDrawer
+      :open="addOpen"
+      :title="addingTo ? `Nueva tarea en ${addingTo.name}` : 'Nueva tarea'"
+      @request-close="addOpen = false"
+      @closed="addOpen = false"
+    >
+      <TaskComposer v-if="addingTo" :key="addingTo.id" expanded :default-project-id="addingTo.id" />
+    </AppDrawer>
   </PageView>
 </template>
 
 <style scoped>
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+  gap: var(--space-4);
 }
 
-.project-card {
+/* Tarjeta principal y, debajo, dos acciones separadas por un hueco */
+.project {
   display: grid;
-  gap: var(--space-2);
-  block-size: 100%;
-  padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  grid-template-rows: 1fr auto;
+  gap: var(--space-1);
+}
+
+.project-card,
+.action {
   background-color: var(--color-surface);
+  transition: background-color var(--duration-fast) var(--ease-out);
+
+  &:hover {
+    background-color: var(--color-surface-hover);
+  }
+}
+
+/*
+ * Altura fija para que todas las tarjetas midan lo mismo: icono a la izquierda
+ * con nombre (una línea) y pendientes alineados a él; debajo, la descripción a
+ * todo el ancho con su espacio reservado aunque esté vacía.
+ */
+.project-card {
+  --description-lines: 2;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  column-gap: var(--space-3);
+  row-gap: 0;
+  align-items: center;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg) var(--radius-lg) var(--radius-sm) var(--radius-sm);
   color: var(--color-text);
   text-decoration: none;
 
-  &:hover {
-    border-color: var(--color-border-strong);
-    box-shadow: var(--shadow-sm);
+  & .project-icon {
+    grid-row: 1 / 3;
   }
 }
 
 .name {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  align-self: end;
+  /* En claro, el tono del icono del mosaico (ver --project-tile-ink-l) */
+  color: light-dark(
+    oklch(from var(--project-color, var(--color-heading)) var(--project-tile-ink-l) c h),
+    var(--color-heading)
+  );
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
 }
 
-.color {
-  inline-size: 0.75rem;
-  block-size: 0.75rem;
-  flex-shrink: 0;
-  border-radius: var(--radius-full);
-
-  &.none {
-    border: 1px dashed var(--color-border-strong);
-  }
+.count {
+  align-self: start;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
 }
 
 .description {
   display: -webkit-box;
+  grid-column: 1 / -1;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  -webkit-line-clamp: var(--description-lines);
+  line-clamp: var(--description-lines);
+  block-size: calc(var(--description-lines) * 1lh);
+  margin-block-start: var(--space-3);
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
+  line-height: var(--line-height);
 }
 
-.count {
-  color: var(--color-text-muted);
-  font-size: var(--font-size-xs);
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-1);
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--control-height);
+  padding-inline: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-align: start;
+
+  /* Icono con trazo más grueso, a juego con el texto en negrita */
+  & .icon {
+    stroke-width: 2.75;
+  }
+
+  /* Color del proyecto aclarado (mismo tono) para que el texto se lea siempre */
+  color: light-dark(
+    oklch(from var(--project-color, var(--color-accent-text)) var(--project-ink-light-l) var(--project-ink-light-c) h),
+    oklch(from var(--project-color, var(--color-accent-text)) max(l, 0.85) c h)
+  );
+
+  &:first-child {
+    border-end-start-radius: var(--radius-lg);
+  }
+
+  &:last-child {
+    border-end-end-radius: var(--radius-lg);
+  }
 }
 </style>

@@ -8,58 +8,134 @@
 @layer tokens {
   :root {
     /* ---------- Nivel 1: paleta ---------- */
-    --gray-0: oklch(99% 0.003 155);
-    --gray-50: oklch(97% 0.005 155);
-    --gray-100: oklch(94% 0.007 155);
-    --gray-200: oklch(89% 0.01 155);
-    --gray-400: oklch(70% 0.015 155);
-    --gray-500: oklch(52% 0.018 155);
-    --gray-700: oklch(37% 0.02 155);
-    --gray-800: oklch(27% 0.018 155);
-    --gray-850: oklch(22% 0.016 155);
-    --gray-900: oklch(18% 0.014 155);
-    --gray-950: oklch(14% 0.012 155);
+    /* Paleta de marca, de oscuro a claro */
+    --p1: #063b00;
+    --p2: #266210;
+    --p3: #90b800;
+    --p4: #e1e100;
 
-    /* Verde de marca: 600 en tema claro (igual que el icono), 400 en oscuro */
-    --brand-400: oklch(78% 0.14 150);
-    --brand-600: #15803d;
-    --red-400: oklch(72% 0.16 25);
-    --red-600: oklch(52% 0.2 27);
-    --orange-400: oklch(78% 0.14 60);
-    --orange-600: oklch(58% 0.17 50);
+    /* Claros a propósito: el fondo oscuro es verde oscuro */
+    --red-400: oklch(88% 0.07 25);
+    --orange-400: oklch(88% 0.09 60);
     --yellow-400: oklch(85% 0.14 90);
-    --yellow-700: oklch(55% 0.12 85);
 
     /* ---------- Nivel 2: colores semánticos ---------- */
-    --color-bg: light-dark(var(--gray-50), var(--gray-950));
-    --color-surface: light-dark(var(--gray-0), var(--gray-900));
-    --color-surface-raised: light-dark(var(--gray-0), var(--gray-850));
-    --color-surface-hover: light-dark(var(--gray-100), var(--gray-800));
-    --color-text: light-dark(var(--gray-900), var(--gray-50));
-    --color-text-muted: light-dark(var(--gray-500), var(--gray-400));
-    --color-border: light-dark(var(--gray-200), var(--gray-800));
-    --color-border-strong: light-dark(var(--gray-400), var(--gray-700));
-
-    --color-accent: light-dark(var(--brand-600), var(--brand-400));
-    /* Acento como texto: algo más oscuro en tema claro, legible sobre fondos teñidos */
-    --color-accent-text: light-dark(
-      color-mix(in oklch, var(--brand-600) 85%, black),
-      var(--brand-400)
+    /*
+     * Oscuro, «por canal»: fondo P1; superficies, campos y bordes mantienen su
+     * tono y croma y solo cambian la luminosidad (L de OKLCH). Acento amarillo P4.
+     *
+     * Claro, «papel»: fondo neutro cálido, tarjetas blancas y texto casi negro
+     * con un matiz verde. El verde de marca va en las acciones (P2) y en los
+     * títulos (P1, --color-heading). El amarillo, que sobre blanco apenas se
+     * distingue, queda para el oscuro.
+     */
+    --color-bg: light-dark(oklch(97% 0.006 95), var(--p1));
+    --color-surface: light-dark(oklch(100% 0 0), oklch(from var(--p1) calc(l + 0.04) c h));
+    --color-surface-raised: var(--color-surface);
+    --color-surface-hover: light-dark(
+      oklch(94.5% 0.01 110),
+      oklch(from var(--p1) calc(l + 0.09) c h)
     );
-    --color-on-accent: light-dark(var(--gray-0), var(--gray-950));
-    --color-focus: var(--color-accent);
+    /* Campos de texto y selectores: sin borde, más oscuros que el fondo en oscuro */
+    --color-field: light-dark(oklch(94% 0.008 95), oklch(from var(--p1) calc(l - 0.07) c h));
+    --color-text: light-dark(oklch(22% 0.035 140), oklch(from var(--p3) 0.96 calc(c * 0.3) h));
+    --color-text-muted: light-dark(
+      oklch(46% 0.03 130),
+      oklch(from var(--p3) 0.84 calc(c * 0.6) h)
+    );
+    /* Títulos: verde oscuro de marca en claro; en oscuro, como el texto */
+    --color-heading: light-dark(var(--p1), var(--color-text));
+    --color-border: light-dark(oklch(90% 0.01 100), oklch(from var(--p1) calc(l + 0.14) c h));
+    --color-border-strong: light-dark(
+      oklch(76% 0.02 120),
+      oklch(from var(--p3) calc(l - 0.04) c h)
+    );
 
-    --color-danger: light-dark(var(--red-600), var(--red-400));
-    --color-success: light-dark(var(--brand-600), var(--brand-400));
-    --color-warning: light-dark(var(--yellow-700), var(--yellow-400));
+    --color-accent: light-dark(var(--p2), var(--p4));
+    --color-accent-text: light-dark(oklch(from var(--p2) 0.45 c h), var(--p4));
+    --color-on-accent: light-dark(oklch(99% 0.01 115), var(--p1));
+    /*
+     * Foco: una línea de 1 px casi transparente que apenas contrasta. Decisión de
+     * diseño consciente: es más discreta de lo que pide WCAG (2.4.11/2.4.13).
+     */
+    --color-focus: color-mix(in oklch, var(--color-text) 22%, transparent);
+    --focus-ring: 1px solid var(--color-focus);
+
+    --color-danger: light-dark(oklch(50% 0.19 27), var(--red-400));
+    --color-success: light-dark(oklch(from var(--p2) 0.5 c h), var(--color-accent-text));
+    --color-warning: light-dark(oklch(52% 0.12 85), var(--yellow-400));
 
     /* Prioridades: siempre acompañadas de texto/icono, nunca solo color */
     --color-priority-critical: var(--color-danger);
-    --color-priority-high: light-dark(var(--orange-600), var(--orange-400));
+    --color-priority-high: light-dark(oklch(52% 0.14 55), var(--orange-400));
     --color-priority-medium: var(--color-warning);
     --color-priority-low: var(--color-text-muted);
     --color-priority-none: var(--color-text-muted);
 
+    /* Rojo intenso de relleno, para botones destructivos y etiquetas (5,7:1) */
+    --color-danger-solid: oklch(52% 0.2 27);
+    --color-on-danger: oklch(98% 0.01 25);
+
+    /* ---------- Vencidas: etiqueta vinotinto con texto claro ---------- */
+    --overdue-fg: oklch(95% 0.03 15);
+    --overdue-bg: oklch(38% 0.13 15);
+    --overdue-pad: 0.55em;
+
+    /*
+     * ---------- Prioridades: etiquetas ----------
+     * Rojo intenso con texto claro; naranja y amarillo con texto oscuro.
+     * Siempre acompañadas de su nombre, nunca solo color.
+     */
+    --priority-critical-fg: var(--color-on-danger);
+    --priority-critical-bg: var(--color-danger-solid);
+    --priority-high-fg: var(--p1);
+    --priority-high-bg: oklch(78% 0.15 60);
+    --priority-medium-fg: var(--p1);
+    --priority-medium-bg: oklch(90% 0.16 100);
+    /* Baja: gris pizarra neutro, para no confundirse con los verdes del tema */
+    --priority-low-fg: light-dark(oklch(36% 0.03 250), oklch(95% 0.01 250));
+    --priority-low-bg: light-dark(oklch(92.5% 0.012 250), oklch(42% 0.025 250));
+    --priority-pad: 0.55em;
+
+    /*
+     * ---------- Colores de proyecto ----------
+     * Tomados de la referencia color-icons.png. Mosaicos y textos los aclaran
+     * lo necesario para el contraste (ProjectIcon.vue). Los proyectos guardan
+     * el color original de PROJECT_COLORS y se traducen por nombre con
+     * [data-project-color].
+     */
+    --project-rojo: #fa423e;
+    --project-naranja: #c9551b;
+    --project-ambar: #997500;
+    --project-verde: #03933d;
+    --project-azul: #0285ff;
+    --project-violeta: #924ff7;
+    --project-rosa: #cc528a;
+
+    /*
+     * Color de un proyecto como texto o icono suelto en modo claro (luminosidad
+     * y croma de OKLCH, con l y c del color original): sobre el fondo claro se
+     * oscurece lo necesario para leerse. En oscuro se aclara (ProjectIcon.vue).
+     */
+    --project-ink-light-l: min(l, 0.5);
+    --project-ink-light-c: c;
+    /*
+     * Icono sobre el mosaico: el mismo color del proyecto, oscurecido a esta
+     * luminosidad (mismo tono y croma, solo cambia L). Con 0,26 todos los
+     * colores de la paleta y los propios superan 4,5:1 sobre su mosaico.
+     */
+    --project-tile-ink-l: 0.26;
+  }
+
+  [data-project-color='rojo'] { --project-color: var(--project-rojo); }
+  [data-project-color='naranja'] { --project-color: var(--project-naranja); }
+  [data-project-color='ambar'] { --project-color: var(--project-ambar); }
+  [data-project-color='verde'] { --project-color: var(--project-verde); }
+  [data-project-color='azul'] { --project-color: var(--project-azul); }
+  [data-project-color='violeta'] { --project-color: var(--project-violeta); }
+  [data-project-color='rosa'] { --project-color: var(--project-rosa); }
+
+  :root {
     /* ---------- Tipografía ---------- */
     --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
@@ -73,7 +149,7 @@
     --font-weight-medium: 500;
     --font-weight-bold: 650;
     --line-height: 1.5;
-    --line-height-tight: 1.25;
+    --line-height-tight: 1.15;
 
     /* ---------- Espaciado (densidad comfortable por defecto) ---------- */
     --space-1: 0.25rem;
@@ -83,6 +159,8 @@
     --space-5: 1.5rem;
     --space-6: 2rem;
     --control-height: 2.5rem;
+    /* Relleno lateral de todos los botones con texto */
+    --button-padding-inline: 1.25rem;
     --row-height: 3.25rem;
 
     /* Área táctil mínima independiente de la densidad */
@@ -93,6 +171,10 @@
     --radius-md: 0.625rem;
     --radius-lg: 0.875rem;
     --radius-full: 999px;
+    /* Botones y controles: siempre en forma de píldora */
+    --radius-control: var(--radius-full);
+    /* Campos en forma de píldora: medio alto de control, también si crecen */
+    --radius-field: calc(var(--control-height) / 2);
     --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.08);
     --shadow-md: 0 4px 12px oklch(0% 0 0 / 0.12), 0 1px 3px oklch(0% 0 0 / 0.08);
     --shadow-lg: 0 12px 32px oklch(0% 0 0 / 0.18), 0 2px 6px oklch(0% 0 0 / 0.1);
@@ -111,6 +193,17 @@
     /* ---------- Layout ---------- */
     --sidebar-width: 14rem;
     --content-width: 44rem;
+    /*
+     * Margen lateral de las vistas: títulos, botones, campos, tarjetas y
+     * separadores empiezan y terminan en este borde.
+     */
+    --page-gutter: 1.5rem;
+    /*
+     * Las filas de tareas sobresalen este tanto del margen para que su fondo al
+     * pasar el ratón respire, mientras el círculo y la fecha quedan alineados
+     * con el resto del contenido.
+     */
+    --row-inset: 0.75rem;
     --bottom-nav-height: 4rem;
     --drawer-width: 26rem;
 

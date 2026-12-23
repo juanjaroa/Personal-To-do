@@ -47,6 +47,7 @@ const route = useRoute()
   align-items: center;
   gap: var(--space-3);
   padding-inline: var(--space-3);
+  color: var(--color-heading);
   font-weight: var(--font-weight-bold);
   font-size: var(--font-size-lg);
 }

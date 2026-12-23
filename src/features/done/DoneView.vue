@@ -82,9 +82,8 @@ const days = computed(() => {
   display: flex;
   gap: var(--space-1);
   justify-self: start;
-  margin-inline: var(--space-3);
   padding: var(--space-1);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-control);
   background-color: var(--color-surface-hover);
 
   & a {
@@ -92,7 +91,7 @@ const days = computed(() => {
     place-items: center;
     min-block-size: 2.25rem;
     padding-inline: var(--space-4);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-control);
     color: var(--color-text-muted);
     font-size: var(--font-size-sm);
     font-weight: var(--font-weight-medium);

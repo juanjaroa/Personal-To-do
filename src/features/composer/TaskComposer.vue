@@ -1,13 +1,15 @@
 <script setup lang="ts">
 /** Captura de tareas: basta con el título; fecha, prioridad y proyecto son opcionales. */
 import { computed, ref, useId, useTemplateRef, watch } from 'vue'
-import { TASK_PRIORITIES, ValidationError } from '@/domain'
+import { ValidationError } from '@/domain'
 import { projectRepository, taskRepository, useLiveQuery } from '@/data'
+import AppIcon from '@/shared/components/AppIcon.vue'
 import LineField from '@/shared/components/LineField.vue'
 import DateMenu from '@/shared/components/DateMenu.vue'
 import { useToday } from '@/shared/composables/useToday'
 import { formatRelativeDay } from '@/shared/format'
-import { PRIORITY_LABELS } from '@/shared/labels'
+import ProjectMenu from '@/features/projects/ProjectMenu.vue'
+import PriorityMenu from '@/features/tasks/PriorityMenu.vue'
 import { useTaskDraft } from './useTaskDraft'
 
 const props = defineProps<{
@@ -50,7 +52,13 @@ function onFocusOut(event: FocusEvent) {
   errorMessage.value = ''
 }
 
-const save = () => pendingSave.run(addTask)
+/** Sin título no hay nada que añadir: el botón se ve desactivado y Enter no hace nada */
+const canAdd = computed(() => progress.value === 'idle' && draft.title.trim() !== '')
+
+function save() {
+  if (!draft.title.trim()) return
+  pendingSave.run(addTask)
+}
 
 async function addTask() {
   errorMessage.value = ''
@@ -97,7 +105,8 @@ async function addTask() {
         :aria-describedby="errorMessage ? `${id}-error` : undefined"
       />
       <!-- aria-disabled y no disabled: el botón conserva el foco y no se cierran las opciones -->
-      <button type="submit" class="btn btn-primary" :aria-disabled="progress !== 'idle'">
+      <button type="submit" class="add-button" :aria-disabled="!canAdd">
+        <AppIcon name="plus" />
         {{ progress === 'idle' ? 'Añadir' : 'Guardando…' }}
       </button>
     </div>
@@ -110,15 +119,13 @@ async function addTask() {
 
     <div v-show="showOptions" class="options">
       <DateMenu v-model="draft.dueDate" context="la tarea nueva" placeholder="Fecha" variant="chip" />
-      <select v-model="draft.priority" class="chip-select" aria-label="Prioridad">
-        <option v-for="p in TASK_PRIORITIES" :key="p" :value="p">
-          {{ p === 'none' ? 'Prioridad' : PRIORITY_LABELS[p] }}
-        </option>
-      </select>
-      <select v-if="projects.length" v-model="projectId" class="chip-select" aria-label="Proyecto">
-        <option value="">Sin proyecto</option>
-        <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
-      </select>
+      <PriorityMenu v-model="draft.priority" variant="chip" />
+      <ProjectMenu
+        v-if="projects.length"
+        :model-value="projectId || null"
+        :projects="projects"
+        @update:model-value="projectId = $event ?? ''"
+      />
     </div>
     <p role="status" class="status">{{ statusMessage }}</p>
   </form>
@@ -131,32 +138,30 @@ async function addTask() {
   gap: var(--space-2);
 }
 
+/*
+ * Campo y botón como dos bloques unidos, igual que la tarjeta de proyecto y sus
+ * acciones: mismo material, separados por un hueco fino, esquinas exteriores
+ * redondeadas e interiores casi rectas.
+ */
 .main-line {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface);
-
-  &:has(.title-input:focus) {
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 1px var(--color-accent);
-  }
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1);
 }
 
-.title-input {
-  flex: 1;
-  min-inline-size: 0;
-  --line-field-height: 2.75rem;
-  padding-inline: var(--space-3);
-  border: 0;
-  background: transparent;
+.title-input,
+.add-button {
+  background-color: var(--color-field);
+}
 
-  /* El foco se indica en el contenedor */
+/* Mismo alto y radio exterior que los demás campos (.input) */
+.title-input {
+  padding-inline: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-field) var(--radius-sm) var(--radius-sm) var(--radius-field);
+
   &:focus-visible {
-    outline: none;
+    outline-offset: 0;
   }
 
   &::placeholder {
@@ -165,25 +170,41 @@ async function addTask() {
   }
 }
 
+.add-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--button-padding-inline);
+  border: 0;
+  border-radius: var(--radius-sm) var(--radius-field) var(--radius-field) var(--radius-sm);
+  color: var(--color-accent-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  transition: background-color var(--duration-fast) var(--ease-out);
+
+  & .icon {
+    stroke-width: 2.75;
+  }
+
+  &:hover:not([aria-disabled='true']) {
+    background-color: var(--color-surface-hover);
+  }
+
+  &:focus-visible {
+    outline-offset: 0;
+  }
+
+  &[aria-disabled='true'] {
+    color: var(--color-text-muted);
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
 .options {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-}
-
-.chip-select {
-  min-block-size: 2.25rem;
-  max-inline-size: 12rem;
-  padding-inline: var(--space-2);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-  background-color: var(--color-surface);
-  font-size: var(--font-size-sm);
-  text-overflow: ellipsis;
-
-  &:hover {
-    background-color: var(--color-surface-hover);
-  }
 }
 
 .status {

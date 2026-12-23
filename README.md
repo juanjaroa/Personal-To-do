@@ -7,7 +7,7 @@ Antes de cambiar la interfaz, consulta la [dirección del producto](docs/direcci
 
 ## Estado
 
-**v0.3.0**: aplicación local-first. Los datos se guardan en el dispositivo
+**v0.4.0**: aplicación local-first. Los datos se guardan en el dispositivo
 (IndexedDB) y la aplicación funciona sin conexión. La autenticación y la
 sincronización entre dispositivos llegarán en versiones posteriores.
 Consulta el [CHANGELOG](CHANGELOG.md) para el detalle de cada versión.
@@ -17,6 +17,7 @@ Consulta el [CHANGELOG](CHANGELOG.md) para el detalle de cada versión.
 - Vue 3 (Composition API) + Vite + TypeScript
 - CSS moderno nativo (custom properties, nesting, cascade layers)
 - Dexie.js sobre IndexedDB
+- Lucide (`@lucide/vue`) para los iconos de proyecto
 - vite-plugin-pwa (Workbox)
 - Vitest
 - Cloudflare Pages (hosting)
@@ -34,6 +35,12 @@ pnpm build        # build de producción en dist/
 pnpm preview      # sirve el build (útil para probar la PWA y el modo offline)
 ```
 
+Con `pnpm dev` aparece la pestaña **Tema**, que no existe en el build de
+producción. Tiene un panel para cargar y quitar **datos de prueba**: proyectos
+con cada color e icono y tareas con todos los estados, prioridades y tipos de
+fecha, también hechas y archivadas. Se añaden junto a los datos reales y se
+quitan sin tocarlos.
+
 ## Estructura
 
 ```
@@ -42,6 +49,7 @@ src/
   app/        # punto de entrada, router, layout y navegación
   domain/     # modelo y reglas de negocio (funciones puras)
   data/       # base de datos local (Dexie) y repositorios
+  dev/        # herramientas solo para desarrollo (datos de prueba)
   features/   # vistas y componentes por funcionalidad
   shared/     # componentes, composables y utilidades comunes
   styles/     # design tokens y estilos globales

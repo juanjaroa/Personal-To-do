@@ -66,7 +66,9 @@ summary {
   gap: var(--space-2);
   inline-size: fit-content;
   min-block-size: var(--tap-target-min);
-  padding-inline: var(--space-3);
+  /* Sobresale como las filas para que el texto quede en el margen */
+  margin-inline-start: calc(-1 * var(--row-inset));
+  padding-inline: var(--row-inset);
   border-radius: var(--radius-md);
   color: var(--color-text-muted);
   font-weight: var(--font-weight-medium);

@@ -42,8 +42,27 @@
 
     accent-color: var(--color-accent);
     scrollbar-color: var(--color-border-strong) transparent;
+    /*
+     * Hueco de la barra de desplazamiento siempre reservado: el contenido no se
+     * mueve al aparecer la barra y los drawers quedan igual en todas las vistas.
+     */
+    scrollbar-gutter: stable;
     -webkit-text-size-adjust: none;
     text-size-adjust: none;
+  }
+
+  /*
+   * Con un drawer abierto y el teclado visible, Chrome en Android (con la barra
+   * de herramientas inferior) deja un hueco entre el final de la página y el
+   * teclado del alto de esa barra. Ese hueco muestra el fondo del documento,
+   * que sin esto es el de <body> y queda como una franja más oscura bajo el
+   * drawer. Con el fondo del drawer en <html>, el hueco se funde con él; <body>
+   * sigue pintando su propio fondo.
+   */
+  :root:has(dialog.drawer[open]) {
+    background-color: var(--color-surface-raised);
+    /* La página de detrás no se desplaza mientras el drawer está abierto */
+    overflow: hidden;
   }
 
   body {
@@ -56,7 +75,9 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Títulos en verde oscuro de marca en claro (--color-heading) */
   :where(h1, h2, h3, h4) {
+    color: var(--color-heading);
     line-height: var(--line-height-tight);
     font-weight: var(--font-weight-bold);
     text-wrap: balance;
@@ -82,9 +103,9 @@
     background-color: color-mix(in oklch, var(--color-accent) 30%, transparent);
   }
 
-  /* Foco visible solo con teclado; funciona también en Forced Colors */
+  /* Foco visible solo con teclado; en Forced Colors el sistema da color a la línea */
   :focus-visible {
-    outline: 2px solid var(--color-focus);
+    outline: var(--focus-ring);
     outline-offset: 2px;
   }
 

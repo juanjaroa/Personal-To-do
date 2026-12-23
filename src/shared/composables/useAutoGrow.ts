@@ -33,6 +33,12 @@ export function useAutoGrow(
     const el = textarea.value
     if (!el || userResized || el.offsetParent === null) return
     const { min, max } = bounds(el)
+    // Vacío: el texto de ejemplo (placeholder) no debe hacer crecer el campo
+    if (el.value === '') {
+      el.style.blockSize = `${min}px`
+      autoHeight = el.offsetHeight
+      return
+    }
     el.style.blockSize = 'auto'
     // scrollHeight incluye el padding; se suman los bordes (box-sizing: border-box)
     const content = el.scrollHeight + (el.offsetHeight - el.clientHeight)

@@ -13,7 +13,9 @@ import { type DateKey, isActive, isOverdue, type Project, type Task } from '@/do
 import AppIcon from '@/shared/components/AppIcon.vue'
 import DateMenu from '@/shared/components/DateMenu.vue'
 import { useToday } from '@/shared/composables/useToday'
-import { PRIORITY_LABELS } from '@/shared/labels'
+import { projectColorAttrs } from '@/features/projects/projectColors'
+import ProjectLabel from '@/features/projects/ProjectLabel.vue'
+import PriorityBadge from './PriorityBadge.vue'
 import { useTaskDetail } from '@/features/task-detail/useTaskDetail'
 import { useTaskActions } from './useTaskActions'
 
@@ -68,7 +70,7 @@ async function onDueDate(dueDate: DateKey | null) {
 </script>
 
 <template>
-  <li ref="row" class="row" :data-status="task.status">
+  <li ref="row" class="row" :data-status="task.status" v-bind="projectColorAttrs(project?.color)">
     <button
       v-if="active"
       type="button"
@@ -88,19 +90,10 @@ async function onDueDate(dueDate: DateKey | null) {
       <span class="title">{{ task.title }}</span>
       <span v-if="hasMeta" class="meta">
         <span v-if="inProgress" class="in-progress">En curso</span>
-        <span v-if="task.priority !== 'none'" class="priority" :data-priority="task.priority">
-          <span class="visually-hidden">Prioridad</span>
-          {{ PRIORITY_LABELS[task.priority] }}
-        </span>
+        <PriorityBadge v-if="task.priority !== 'none'" :priority="task.priority" sr-prefix />
         <span v-if="project" class="project">
-          <span
-            v-if="project.color"
-            class="project-color"
-            :style="{ backgroundColor: project.color }"
-            aria-hidden="true"
-          ></span>
           <span class="visually-hidden">Proyecto</span>
-          <span class="project-name">{{ project.name }}</span>
+          <ProjectLabel :project="project" />
         </span>
       </span>
     </button>
@@ -213,62 +206,46 @@ button.check {
   font-weight: var(--font-weight-medium);
 }
 
-.priority {
-  font-weight: var(--font-weight-medium);
-
-  &[data-priority='critical'] {
-    color: var(--color-priority-critical);
-  }
-
-  &[data-priority='high'] {
-    color: var(--color-priority-high);
-  }
-
-  &[data-priority='medium'] {
-    color: var(--color-priority-medium);
-  }
-}
-
+/* Proyecto: icono en su color y nombre en texto secundario (ProjectLabel) */
 .project {
   display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
+  min-inline-size: 0;
   max-inline-size: 100%;
-}
-
-.project-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.project-color {
-  inline-size: 0.5rem;
-  block-size: 0.5rem;
-  flex-shrink: 0;
-  border-radius: var(--radius-full);
 }
 
 .date {
   display: grid;
   align-items: center;
   block-size: var(--row-height);
-  padding-inline-end: var(--space-1);
+  /* El texto de la fecha termina en el margen de la vista (ver --row-inset) */
+  padding-inline-end: calc(var(--row-inset) - var(--space-2));
   color: var(--color-text-muted);
 
   &.overdue {
-    color: var(--color-danger);
+    color: var(--overdue-fg);
     font-weight: var(--font-weight-medium);
+
+    /* Etiqueta vinotinto de vencida (tokens en src/styles/tokens.css) */
+    /* Solo el texto lleva la píldora: más baja que el botón, que conserva su área táctil */
+    & :deep(.date-button) {
+      color: var(--overdue-fg);
+    }
+
+    & :deep(.date-label) {
+      padding-inline: var(--overdue-pad);
+      border-radius: var(--radius-full);
+      background-color: var(--overdue-bg);
+      line-height: 1.4;
+    }
   }
 }
 
 .reactivate {
   align-self: center;
   min-block-size: 2.25rem;
-  margin-inline-end: var(--space-1);
-  padding-inline: var(--space-3);
+  padding-inline: var(--row-inset);
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--color-accent-text);
   font-size: var(--font-size-sm);

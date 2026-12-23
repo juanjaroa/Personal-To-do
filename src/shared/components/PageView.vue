@@ -8,7 +8,11 @@ defineProps<{ title: string; subtitle?: string }>()
     <header class="page-header">
       <div class="heading">
         <slot name="before-title" />
-        <h1 id="page-title">{{ title }}</h1>
+        <div v-if="$slots['title-icon']" class="title-row">
+          <slot name="title-icon" />
+          <h1 id="page-title">{{ title }}</h1>
+        </div>
+        <h1 v-else id="page-title">{{ title }}</h1>
         <p v-if="subtitle" class="subtitle">{{ subtitle }}</p>
       </div>
       <slot name="actions" />
@@ -21,7 +25,7 @@ defineProps<{ title: string; subtitle?: string }>()
 .page {
   display: grid;
   gap: var(--space-6);
-  padding: var(--space-5) var(--space-3);
+  padding: var(--space-5) var(--page-gutter);
   /* Espacio para que el botón flotante no tape el final del contenido */
   padding-block-end: calc(var(--space-6) + 4.5rem);
   max-inline-size: var(--content-width);
@@ -34,7 +38,6 @@ defineProps<{ title: string; subtitle?: string }>()
   align-items: end;
   justify-content: space-between;
   gap: var(--space-3);
-  padding-inline: var(--space-3);
 }
 
 .heading {
@@ -47,6 +50,13 @@ defineProps<{ title: string; subtitle?: string }>()
     letter-spacing: -0.02em;
     overflow-wrap: anywhere;
   }
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
 }
 
 .subtitle {

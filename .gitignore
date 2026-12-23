@@ -30,3 +30,11 @@ pnpm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Imágenes y vídeos de referencia en la raíz: nunca se suben
+/*.jpeg
+/*.gif
+/*.webp
+/*.mp4
+/*.mov
+/*.webm

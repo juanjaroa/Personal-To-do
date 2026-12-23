@@ -96,7 +96,7 @@ function onDateChange() {
     :style="{ anchorName }"
   >
     <AppIcon v-if="!modelValue || variant === 'chip'" name="calendar" />
-    <span v-if="label">{{ variant === 'chip' ? capitalize(label) : label }}</span>
+    <span v-if="label" class="date-label">{{ variant === 'chip' ? capitalize(label) : label }}</span>
   </button>
 
   <div
@@ -145,7 +145,7 @@ function onDateChange() {
   min-inline-size: 2.25rem;
   padding-inline: var(--space-2);
   border: 1px solid transparent;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   background: transparent;
   color: inherit;
   font-size: var(--font-size-sm);
@@ -159,10 +159,11 @@ function onDateChange() {
     color: var(--color-text-muted);
   }
 
+  /* Igual que los chips de SelectMenu: sin borde, fondo de campo, mismo alto */
   &.chip {
-    padding-inline: var(--space-3);
-    border-color: var(--color-border-strong);
-    background-color: var(--color-surface);
+    min-block-size: var(--control-height);
+    padding-inline: var(--space-4);
+    background-color: var(--color-field);
 
     &:hover {
       background-color: var(--color-surface-hover);
@@ -200,7 +201,7 @@ function onDateChange() {
   min-block-size: 2.5rem;
   padding-inline: var(--space-3);
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   background: transparent;
   text-align: start;
 

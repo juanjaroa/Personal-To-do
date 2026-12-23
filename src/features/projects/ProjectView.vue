@@ -11,6 +11,8 @@ import TaskComposer from '@/features/composer/TaskComposer.vue'
 import TaskList from '@/features/tasks/TaskList.vue'
 import ProjectDeleteDialog from './ProjectDeleteDialog.vue'
 import ProjectFormDrawer from './ProjectFormDrawer.vue'
+import ProjectIcon from './ProjectIcon.vue'
+import { projectColorAttrs } from './projectColors'
 
 const props = defineProps<{ id: string }>()
 
@@ -54,7 +56,15 @@ async function remove(mode: ProjectDeletionMode) {
 </script>
 
 <template>
-  <PageView v-if="project" :title="project.name">
+  <PageView
+    v-if="project"
+    class="project-page"
+    :title="project.name"
+    v-bind="projectColorAttrs(project.color)"
+  >
+    <template #title-icon>
+      <ProjectIcon :icon="project.icon" tile size="md" />
+    </template>
     <template #before-title>
       <RouterLink :to="{ name: 'projects' }" class="back">
         <span aria-hidden="true">←</span> Proyectos
@@ -114,19 +124,38 @@ async function remove(mode: ProjectDeletionMode) {
 </template>
 
 <style scoped>
+/* Mosaico de la cabecera mayor que en las tarjetas: 60 px (el mosaico mide 2,2em) */
+.project-page :deep(.title-row .project-icon) {
+  font-size: calc(3.75rem / 2.2);
+}
+
+/* Título del proyecto más contenido que el de las secciones: 24 px en móvil, 28 en escritorio */
+.project-page :deep(h1) {
+  /* En claro, el tono del icono del mosaico (ver --project-tile-ink-l) */
+  color: light-dark(
+    oklch(from var(--project-color, var(--color-heading)) var(--project-tile-ink-l) c h),
+    var(--color-heading)
+  );
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+
+  @media (width >= 48rem) {
+    font-size: 1.75rem;
+  }
+}
+
 .back {
   justify-self: start;
   font-size: var(--font-size-sm);
 }
 
 .description {
-  padding-inline: var(--space-3);
   color: var(--color-text-muted);
   white-space: pre-line;
 }
 
 .completed-count {
-  padding-inline: var(--space-3);
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
 }

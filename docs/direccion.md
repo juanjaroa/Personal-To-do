@@ -22,19 +22,103 @@ generan a partir de él.
 
 ## Color
 
-El verde `#15803d` es el color de la marca y de toda la interfaz: botones,
-enlaces, foco y selección. Los grises llevan un matiz verde muy sutil. Rojo,
-naranja y amarillo se reservan para vencidas y prioridades; los colores de los
-proyectos los elige el usuario.
+Paleta de marca, decidida el 22 de diciembre de 2026, de oscuro a claro:
+`#063B00` (P1), `#266210` (P2), `#90B800` (P3) y `#E1E100` (P4). Tema de
+**oscuro por canal con acento amarillo** y **claro «papel»**.
 
-El tono exacto y el dibujo de la «V» están en exploración. Al decidirlos hay que
-actualizar:
+Oscuro:
 
-- `src/styles/tokens.css`: `--brand-600` (tema claro) y `--brand-400` (oscuro).
-- `public/favicon.svg` y los cuatro PNG de `public/`.
-- `vite.config.ts`: `theme_color`.
-- Si cambian los grises del fondo: `background_color` en `vite.config.ts` y los
-  dos `theme-color` de `index.html`.
+- **Fondo**: P1. Superficies, campos y bordes mantienen el tono y el croma del
+  fondo y solo cambian la luminosidad (L de OKLCH, con colores relativos
+  `oklch(from …)`).
+- **Texto**: P3 llevado casi a blanco; el secundario, P3 más claro.
+- **Acento**: P4 en botones principales, enlaces y foco, con texto P1 encima.
+  P3 queda para los bordes marcados.
+- Rojo, naranja y amarillo son tonos claros (`oklch(88% …)`): sobre fondos verdes
+  oscuros, un rojo intenso como texto no llega a 4,5:1 y se lee como salmón. Para
+  un rojo de verdad hay que usar una etiqueta (fondo rojo y texto claro).
+
+**Campos y controles**: los campos no tienen borde; se distinguen por un relleno
+más oscuro que el fondo. Botones y controles van en forma de píldora
+(`--radius-field`, `--radius-control`). En el composer, el campo y «Añadir» son
+dos bloques unidos con esquinas exteriores redondeadas, como las tarjetas de
+proyecto y sus acciones. Los desplegables son un menú propio (`SelectMenu`) para
+que todos se vean igual.
+
+**Alineación** (decidido el 22 de diciembre de 2026): un único margen lateral,
+`--page-gutter`, en vistas y drawers. Títulos, botones, iconos, campos, tarjetas
+y separadores empiezan y terminan en ese borde. Las filas de tareas sobresalen
+`--row-inset` para que su fondo respire, con el círculo y la fecha en el borde.
+Los botones discretos alinean su texto, no su caja.
+
+Claro «papel» (decidido el 22 de diciembre de 2026, elegido entre cuatro
+variantes: Blanco, Verde claro, Canal P3 y Papel):
+
+- **Fondo** neutro cálido, **tarjetas blancas**, campos un poco más oscuros que
+  el fondo y texto casi negro con un matiz verde.
+- **Títulos en verde oscuro P1** (`--color-heading`): nombre de la app, títulos
+  de vista y de grupo (Hoy, Próximas, Sin fecha…), títulos de drawers y de
+  estados vacíos. En oscuro van como el texto.
+- **Títulos de proyecto** (tarjetas y cabecera; en prueba desde el 22 de
+  diciembre de 2026): en claro, el mismo tono oscuro que el icono del mosaico;
+  en oscuro, como los demás títulos.
+- **Acciones en verde P2** con texto claro. El amarillo, que sobre blanco apenas
+  se distingue, queda para el oscuro.
+- El color de un proyecto como texto o icono se oscurece en vez de aclararse
+  (`--project-ink-light-l`).
+
+**Botones y campos** (decidido el 22 de diciembre de 2026): botones, chips y
+campos comparten alto (`--control-height`, y `--tap-target-min` en pantallas
+táctiles) y radio (`--radius-field`). Los botones con texto usan
+`--button-padding-inline`. Un botón sin nada que hacer se ve desactivado, como
+«Añadir» sin texto. El texto de ejemplo de un campo ocupa una sola línea.
+
+**Componentes compartidos**: un proyecto en línea se muestra siempre con
+`ProjectLabel`, se elige con `ProjectMenu`; una prioridad, con `PriorityBadge`
+y `PriorityMenu`; cualquier otro desplegable, con `SelectMenu`.
+
+**Foco** (decidido el 22 de diciembre de 2026): una línea de 1 px del color del
+texto al 22 % (`--focus-ring`), en todos los elementos. Es deliberadamente más
+discreta de lo que recomienda WCAG para el indicador de foco.
+
+**Vencidas y prioridades** (decidido el 22 de diciembre de 2026): la fecha
+vencida y el título «Vencidas» van en una **etiqueta vinotinto** con texto claro.
+Las prioridades van en **etiquetas**: crítica roja con texto claro, alta naranja
+y media amarilla con texto oscuro, baja en gris pizarra (antes verde: se
+confundía con el tema).
+
+**Proyectos** (decidido el 22 de diciembre de 2026): cada proyecto tiene **color e
+icono**. La paleta sigue la referencia `color-icons.png`: rojo, naranja, ámbar,
+verde, azul, violeta y rosa, más «Sin color», el círculo oscuro (actualizado el 22
+de diciembre de 2026; sustituye a la paleta «vivos» y quita el turquesa, que se
+sigue viendo en los proyectos que ya lo tenían). Mosaicos y textos aclaran el
+color hasta llegar a 4,5:1 (mosaico con luminosidad 0,76 o más; texto en oscuro
+0,85 o más). Los iconos son
+30 del set Lucide (`@lucide/vue`, licencia ISC), elegidos en el formulario con una
+rejilla, junto a los círculos de color. Sin icono elegido se muestra la carpeta.
+
+- **Mosaico**: cuadrado redondeado del color del proyecto con el icono encima
+  en el mismo color oscurecido (mismo tono y croma, luminosidad 0,26). Va en las tarjetas de Proyectos, la cabecera del proyecto y el selector.
+- **Tarjetas de Proyectos**: mosaico, nombre y descripción o pendientes; debajo,
+  dos acciones separadas, **Añadir tarea** y **Editar**, en el color del proyecto.
+- **Filas de tareas y selector de proyecto**: icono pequeño en el color del
+  proyecto junto a su nombre. El selector es un menú propio, porque un `<select>`
+  no muestra iconos.
+- Como texto o icono suelto, el color del proyecto se aclara sin cambiar de tono
+  (`oklch(from … max(l, …) …)`) para llegar a 4,5:1 sobre ambos fondos; con
+  colores propios oscuros, el mosaico también se aclara.
+
+Los proyectos guardan el color original de `PROJECT_COLORS`; la paleta lo traduce
+por nombre (`data-project-color`), así que cambiar de paleta no toca los datos.
+
+**Herramientas de desarrollo**: con `pnpm dev` hay una pestaña **Tema** con datos
+de prueba y la vista previa del tema en claro y oscuro con el contraste medido. No
+existe en el build de producción.
+
+Los tonos están en `src/styles/tokens.css` (`--p1` a `--p4`). Si cambian, hay que
+actualizar también `theme_color` y `background_color` en `vite.config.ts` y los
+dos `theme-color` de `index.html`. El icono sigue en el verde anterior
+(`#15803d`); al cambiarlo hay que regenerar los cuatro PNG de `public/`.
 
 El texto debe mantener un contraste mínimo de 4,5:1 en ambos temas.
 

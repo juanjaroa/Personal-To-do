@@ -19,11 +19,19 @@ const titleId = useId()
 function sync(open: boolean) {
   const el = dialog.value
   if (!el) return
-  if (open && !el.open) el.showModal()
-  else if (!open && el.open) el.close()
+  if (open && !el.open) {
+    el.showModal()
+    /*
+     * Sin un campo con autofocus, el navegador enfocaría el botón de cerrar y
+     * mostraría su aro de foco nada más abrir. Se enfoca el propio panel: el
+     * lector de pantalla anuncia el título y Tab lleva al primer control.
+     */
+    if (!el.querySelector('[autofocus]')) el.focus()
+  } else if (!open && el.open) el.close()
 }
 
-watch(() => props.open, sync)
+// Después de renderizar: el contenido (y su campo con autofocus) ya existe al abrir.
+watch(() => props.open, sync, { flush: 'post' })
 onMounted(() => sync(props.open))
 
 function onCancel(event: Event) {
@@ -40,6 +48,7 @@ function onClose() {
   <dialog
     ref="dialog"
     class="drawer"
+    tabindex="-1"
     :aria-labelledby="titleId"
     @cancel="onCancel"
     @close="onClose"
@@ -65,6 +74,12 @@ function onClose() {
   inline-size: 100%;
   max-inline-size: none;
   max-block-size: 85dvb;
+  /*
+   * Desplaza el drawer entero (con la cabecera fija) y no solo el cuerpo: así
+   * la barra de desplazamiento, donde ocupa espacio, no estrecha el cuerpo
+   * respecto a la cabecera y ambos comparten el mismo borde derecho.
+   */
+  overflow-y: auto;
   margin: 0;
   padding: 0 0 env(safe-area-inset-bottom);
   border: 0;
@@ -73,6 +88,11 @@ function onClose() {
   color: var(--color-text);
   box-shadow: var(--shadow-lg);
   overscroll-behavior: contain;
+
+  /* El panel recibe el foco al abrirse; su contenido ya lo indica */
+  &:focus {
+    outline: none;
+  }
 
   transition-property: translate, opacity, display, overlay;
   transition-duration: var(--duration-normal);
@@ -147,7 +167,11 @@ function onClose() {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-4) var(--space-4) var(--space-2);
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  padding: var(--space-4) var(--page-gutter) var(--space-2);
+  background-color: var(--color-surface-raised);
 }
 
 .drawer-title {
@@ -155,6 +179,8 @@ function onClose() {
 }
 
 .close-button {
+  /* El icono, no el área táctil, se alinea con el borde del contenido */
+  margin-inline-end: calc((var(--tap-target-min) - 1.25em) / -2);
   display: grid;
   place-items: center;
   inline-size: var(--tap-target-min);
@@ -172,7 +198,6 @@ function onClose() {
 }
 
 .drawer-body {
-  overflow-y: auto;
-  padding: var(--space-2) var(--space-4) var(--space-5);
+  padding: var(--space-2) var(--page-gutter) var(--space-5);
 }
 </style>

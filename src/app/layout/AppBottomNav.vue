@@ -36,7 +36,9 @@ const route = useRoute()
 
 .bar {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  /* Una columna por sección, sean 4 o 5 (Tema solo existe en desarrollo) */
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
   block-size: var(--bottom-nav-height);
 }
 

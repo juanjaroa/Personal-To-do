@@ -102,7 +102,7 @@ function runAction(id: number, action: ToastAction) {
 .dismiss {
   min-block-size: 2.5rem;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   background: transparent;
   color: inherit;
 
@@ -111,8 +111,8 @@ function runAction(id: number, action: ToastAction) {
   }
 
   &:focus-visible {
-    outline-color: currentColor;
-    outline-offset: -2px;
+    outline-color: color-mix(in oklch, currentColor 30%, transparent);
+    outline-offset: -1px;
   }
 }
 

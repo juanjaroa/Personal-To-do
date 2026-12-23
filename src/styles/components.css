@@ -14,13 +14,23 @@
   .input {
     inline-size: 100%;
     min-block-size: var(--control-height);
-    padding-inline: var(--space-3);
-    border: 1px solid var(--color-border-strong);
-    border-radius: var(--radius-md);
-    background-color: var(--color-surface);
+    padding-inline: var(--space-4);
+    border: 0;
+    border-radius: var(--radius-field);
+    background-color: var(--color-field);
+
+    &::placeholder {
+      color: var(--color-text-muted);
+      opacity: 1;
+    }
+
+    /* Sin borde: el foco es la misma línea sutil, pegada al campo */
+    &:focus-visible {
+      outline-offset: 0;
+    }
 
     &[aria-invalid='true'] {
-      border-color: var(--color-danger);
+      box-shadow: 0 0 0 2px var(--color-danger);
     }
   }
 
@@ -41,9 +51,9 @@
     justify-content: center;
     gap: var(--space-2);
     min-block-size: var(--control-height);
-    padding-inline: var(--space-4);
+    padding-inline: var(--button-padding-inline);
     border: 1px solid var(--color-border-strong);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-control);
     background-color: var(--color-surface);
     font-weight: var(--font-weight-medium);
     text-decoration: none;
@@ -54,6 +64,7 @@
 
     &:is(:disabled, [aria-disabled='true']) {
       opacity: 0.6;
+      cursor: not-allowed;
     }
   }
 
@@ -67,14 +78,20 @@
     }
   }
 
-  .btn-danger {
-    border-color: var(--color-danger);
-    color: var(--color-danger);
+  /* Destructivas (Eliminar, Descartar): rojo intenso de relleno, también en .btn-quiet */
+  .btn-danger,
+  .btn-quiet.btn-danger {
+    border-color: var(--color-danger-solid);
+    background-color: var(--color-danger-solid);
+    color: var(--color-on-danger);
+
+    &:hover:not(:disabled) {
+      background-color: color-mix(in oklch, var(--color-danger-solid) 85%, black);
+    }
   }
 
   /* Acción secundaria: sin borde hasta interactuar */
   .btn-quiet {
-    padding-inline: var(--space-3);
     border-color: transparent;
     background-color: transparent;
   }
@@ -90,11 +107,11 @@
   .empty-state {
     display: grid;
     gap: var(--space-1);
-    padding: var(--space-5) var(--space-3);
+    padding-block: var(--space-5);
     color: var(--color-text-muted);
 
     & .empty-title {
-      color: var(--color-text);
+      color: var(--color-heading);
       font-size: var(--font-size-lg);
       font-weight: var(--font-weight-medium);
     }

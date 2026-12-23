@@ -17,4 +17,8 @@ export const navItems: NavItem[] = [
   { name: 'projects', path: '/proyectos', label: 'Proyectos', icon: 'projects' },
   { name: 'done', path: '/hechas', label: 'Hechas', icon: 'done' },
   { name: 'search', path: '/buscar', label: 'Buscar', icon: 'search' },
+  // Solo en desarrollo (ver routes.ts)
+  ...(import.meta.env.DEV
+    ? [{ name: 'theme', path: '/tema', label: 'Tema', icon: 'palette' as const }]
+    : []),
 ]

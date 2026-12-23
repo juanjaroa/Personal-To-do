@@ -1,21 +1,23 @@
 <script setup lang="ts">
 /** Drawer para crear o editar un proyecto. */
 import { computed, reactive, ref, watch } from 'vue'
-import { type Project, ValidationError } from '@/domain'
+import { type Project, type ProjectIcon as ProjectIconKey, ValidationError } from '@/domain'
 import { projectRepository } from '@/data'
 import AppDrawer from '@/shared/components/AppDrawer.vue'
 import InlineConfirm from '@/shared/components/InlineConfirm.vue'
 import LineField from '@/shared/components/LineField.vue'
 import { usePendingSave } from '@/shared/composables/usePendingSave'
 import { useToast } from '@/shared/composables/useToast'
-import { PROJECT_COLORS } from './projectColors'
+import ProjectIcon from './ProjectIcon.vue'
+import { PROJECT_COLORS, projectColorAttrs } from './projectColors'
+import { PROJECT_ICON_OPTIONS } from './projectIcons'
 
 const props = defineProps<{ open: boolean; project?: Project | null }>()
 const emit = defineEmits<{ close: []; saved: [project: Project] }>()
 
 const toast = useToast()
 const { progress, run } = usePendingSave()
-const form = reactive({ name: '', description: '', color: '' })
+const form = reactive({ name: '', description: '', color: '', icon: null as ProjectIconKey | null })
 const errorMessage = ref('')
 const confirmingDiscard = ref(false)
 
@@ -25,13 +27,15 @@ const initial = computed(() => ({
   name: props.project?.name ?? '',
   description: props.project?.description ?? '',
   color: props.project?.color ?? '',
+  icon: props.project?.icon ?? null,
 }))
 
 const isDirty = computed(
   () =>
     form.name !== initial.value.name ||
     form.description !== initial.value.description ||
-    form.color !== initial.value.color,
+    form.color !== initial.value.color ||
+    form.icon !== initial.value.icon,
 )
 
 watch(
@@ -60,7 +64,12 @@ function requestClose() {
 const save = () => run(saveProject)
 
 async function saveProject() {
-  const input = { name: form.name, description: form.description, color: form.color || null }
+  const input = {
+    name: form.name,
+    description: form.description,
+    color: form.color || null,
+    icon: form.icon,
+  }
   try {
     const saved = props.project
       ? await projectRepository.update(props.project.id, input)
@@ -83,6 +92,12 @@ async function saveProject() {
     @closed="emit('close')"
   >
     <form class="project-form" novalidate @submit.prevent="save">
+      <!-- Vista previa: así se verá el proyecto con el color y el icono elegidos -->
+      <div class="preview" v-bind="projectColorAttrs(form.color || null)" aria-hidden="true">
+        <ProjectIcon :icon="form.icon" tile size="lg" />
+        <span class="preview-name">{{ form.name.trim() || 'Nuevo proyecto' }}</span>
+      </div>
+
       <div class="field">
         <label for="project-name">Nombre</label>
         <LineField
@@ -106,17 +121,37 @@ async function saveProject() {
         ></textarea>
       </div>
 
-      <fieldset class="colors">
+      <fieldset class="choices colors">
         <legend>Color</legend>
-        <label class="swatch">
+        <label class="swatch" title="Sin color">
           <input v-model="form.color" type="radio" name="project-color" value="" />
           <span class="swatch-color none" aria-hidden="true"></span>
-          <span>Sin color</span>
+          <span class="visually-hidden">Sin color</span>
         </label>
-        <label v-for="c in PROJECT_COLORS" :key="c.value" class="swatch">
+        <label v-for="c in PROJECT_COLORS" :key="c.value" class="swatch" :title="c.name">
           <input v-model="form.color" type="radio" name="project-color" :value="c.value" />
-          <span class="swatch-color" :style="{ backgroundColor: c.value }" aria-hidden="true"></span>
-          <span>{{ c.name }}</span>
+          <span class="swatch-color" :data-project-color="c.key" aria-hidden="true"></span>
+          <span class="visually-hidden">{{ c.name }}</span>
+        </label>
+      </fieldset>
+
+      <fieldset class="choices icons" v-bind="projectColorAttrs(form.color || null)">
+        <legend>Icono</legend>
+        <label
+          v-for="option in PROJECT_ICON_OPTIONS"
+          :key="option.key"
+          class="icon-choice"
+          :title="option.name"
+        >
+          <input
+            type="radio"
+            name="project-icon"
+            :value="option.key"
+            :checked="(form.icon ?? 'carpeta') === option.key"
+            @change="form.icon = option.key"
+          />
+          <component :is="option.component" class="glyph" aria-hidden="true" />
+          <span class="visually-hidden">{{ option.name }}</span>
         </label>
       </fieldset>
 
@@ -151,10 +186,31 @@ async function saveProject() {
   gap: var(--space-4);
 }
 
-.colors {
+.preview {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.preview-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+/*
+ * Rejillas de color e icono: la primera columna empieza en el borde izquierdo
+ * del contenido y la última termina en el derecho, como los campos y botones.
+ */
+.choices {
+  --choice-size: 2.75rem;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
-  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fill, var(--choice-size));
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-1);
   margin: 0;
   padding: 0;
   border: 0;
@@ -165,44 +221,72 @@ async function saveProject() {
     font-weight: var(--font-weight-medium);
     color: var(--color-text-muted);
   }
-}
-
-.swatch {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-block-size: var(--control-height);
-  padding-inline: var(--space-2);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  font-size: var(--font-size-sm);
-
-  &:has(:checked) {
-    border-color: var(--color-accent);
-    box-shadow: inset 0 0 0 1px var(--color-accent);
-    font-weight: var(--font-weight-medium);
-  }
-
-  &:has(:focus-visible) {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
-  }
 
   & input {
     position: absolute;
     opacity: 0;
     pointer-events: none;
   }
+
+  & label:has(:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Círculos de color: el elegido lleva un anillo del color de acento */
+/* «Sin color» y los 7 colores caben en una fila en un móvil */
+.colors {
+  --choice-size: 2.5rem;
+}
+
+.swatch {
+  display: grid;
+  place-items: center;
+  inline-size: var(--choice-size);
+  block-size: var(--choice-size);
+  border-radius: var(--radius-full);
+
+  &:has(:checked) {
+    box-shadow: 0 0 0 2px var(--color-accent);
+  }
 }
 
 .swatch-color {
-  inline-size: 1rem;
-  block-size: 1rem;
-  flex-shrink: 0;
+  inline-size: 2rem;
+  block-size: 2rem;
   border-radius: var(--radius-full);
+  background-color: var(--project-color);
 
+  /* «Sin color»: círculo neutro oscuro, como el negro de la referencia */
   &.none {
-    border: 1px dashed var(--color-border-strong);
+    background-color: oklch(18% 0 0);
+    box-shadow: inset 0 0 0 1px var(--color-border-strong);
+  }
+}
+
+/* Rejilla de iconos: el elegido, en un mosaico del color del proyecto */
+.icon-choice {
+  display: grid;
+  place-items: center;
+  inline-size: var(--choice-size);
+  block-size: var(--choice-size);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+
+  &:hover {
+    background-color: var(--color-surface-hover);
+  }
+
+  &:has(:checked) {
+    /* Igual que el mosaico de ProjectIcon */
+    background-color: oklch(from var(--project-color, var(--color-text-muted)) max(l, 0.76) c h);
+    color: oklch(from var(--project-color, var(--color-text-muted)) var(--project-tile-ink-l) c h);
+  }
+
+  & .glyph {
+    inline-size: 1.375rem;
+    block-size: 1.375rem;
   }
 }
 </style>
