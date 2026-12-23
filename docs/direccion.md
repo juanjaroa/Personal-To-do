@@ -57,8 +57,11 @@ variantes: Blanco, Verde claro, Canal P3 y Papel):
 - **Fondo** neutro cálido, **tarjetas blancas**, campos un poco más oscuros que
   el fondo y texto casi negro con un matiz verde.
 - **Títulos en verde oscuro P1** (`--color-heading`): nombre de la app, títulos
-  de vista y de grupo (Hoy, Próximas, Sin fecha…), nombres de proyecto en las
-  tarjetas, títulos de drawers y de estados vacíos. En oscuro van como el texto.
+  de vista y de grupo (Hoy, Próximas, Sin fecha…), títulos de drawers y de
+  estados vacíos. En oscuro van como el texto.
+- **Títulos de proyecto** (tarjetas y cabecera; en prueba desde el 22 de
+  diciembre de 2026): en claro, el mismo tono oscuro que el icono del mosaico;
+  en oscuro, como los demás títulos.
 - **Acciones en verde P2** con texto claro. El amarillo, que sobre blanco apenas
   se distingue, queda para el oscuro.
 - El color de un proyecto como texto o icono se oscurece en vez de aclararse
