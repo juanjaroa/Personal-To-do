@@ -132,12 +132,13 @@ async function remove(mode: ProjectDeletionMode) {
 /* Título del proyecto más contenido que el de las secciones: 24 px en móvil, 28 en escritorio */
 .project-page :deep(h1) {
   /*
-   * Color del proyecto: en claro, oscurecido por luminosidad como el icono del
-   * mosaico (--project-tile-ink-l); en oscuro, el color exacto.
+   * En claro, el color del icono del mosaico (oscurecido, --project-tile-ink-l);
+   * en oscuro, el color que se ve en el mosaico (luminosidad 0,76 o más, como
+   * en ProjectIcon.vue).
    */
   color: light-dark(
     oklch(from var(--project-color, var(--color-heading)) var(--project-tile-ink-l) c h),
-    var(--project-color, var(--color-heading))
+    oklch(from var(--project-color, var(--color-heading)) max(l, 0.76) c h)
   );
   font-size: 1.5rem;
   line-height: 1;

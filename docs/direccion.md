@@ -63,9 +63,8 @@ variantes: Blanco, Verde claro, Canal P3 y Papel):
   estados vacíos. En oscuro van como el texto.
 - **Títulos de proyecto** (tarjetas y cabecera, decidido el 22 de diciembre de
   2026): en claro, el color del proyecto oscurecido por luminosidad, como el
-  icono del mosaico; en oscuro, el color exacto del proyecto. Decisión
-  consciente: en oscuro varios colores quedan entre 3,5 y 4,5:1, por debajo de
-  WCAG para texto normal.
+  icono del mosaico; en oscuro, el color del proyecto tal como se ve en el fondo
+  del mosaico (luminosidad 0,76 o más), entre 5,6 y 7,9:1.
 - **Acciones en verde P2** con texto claro. El amarillo, que sobre blanco apenas
   se distingue, queda para el oscuro.
 - El color de un proyecto como texto o icono se oscurece en vez de aclararse
