@@ -3,7 +3,7 @@
  * Iconos SVG en línea, decorativos por defecto (aria-hidden).
  * Heredan el color del texto (currentColor) y escalan con la fuente (1em).
  */
-export type IconName = 'today' | 'projects' | 'done' | 'search' | 'palette' | 'calendar' | 'plus' | 'close' | 'chevron' | 'check' | 'edit' | 'settings' | 'sun' | 'moon' | 'monitor'
+export type IconName = 'today' | 'projects' | 'done' | 'search' | 'palette' | 'calendar' | 'plus' | 'close' | 'chevron' | 'check' | 'edit' | 'settings' | 'sun' | 'moon' | 'monitor' | 'download' | 'upload'
 
 defineProps<{ name: IconName }>()
 
@@ -25,6 +25,8 @@ const paths: Record<IconName, string> = {
   sun: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41',
   moon: 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z',
   monitor: 'M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 21h8M12 17v4',
+  download: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3',
+  upload: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12',
 }
 </script>
 

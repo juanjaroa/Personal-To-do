@@ -1,0 +1,109 @@
+<script setup lang="ts">
+/**
+ * Copia de seguridad: exportar todos los datos a un archivo JSON e importarlo
+ * en este u otro dispositivo. Importar combina: añade lo que falta, conserva lo
+ * más reciente y nunca borra, así que no pide confirmación.
+ */
+import { ref, useTemplateRef } from 'vue'
+import { backupRepository, type ImportResult } from '@/data'
+import { BackupError, backupFileName, parseBackup } from '@/domain'
+import AppIcon from '@/shared/components/AppIcon.vue'
+import { useToast } from '@/shared/composables/useToast'
+
+const toast = useToast()
+const fileInput = useTemplateRef<HTMLInputElement>('fileInput')
+const busy = ref(false)
+const error = ref('')
+
+async function exportData() {
+  error.value = ''
+  busy.value = true
+  try {
+    const backup = await backupRepository.export()
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = backupFileName()
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(url), 0)
+    toast.show('Copia exportada')
+  } catch {
+    error.value = 'No se pudo exportar la copia. Inténtalo de nuevo.'
+  } finally {
+    busy.value = false
+  }
+}
+
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`
+
+function summary({ tasks, projects }: ImportResult): string {
+  const parts = [
+    tasks.added && plural(tasks.added, 'tarea nueva', 'tareas nuevas'),
+    tasks.updated && plural(tasks.updated, 'tarea actualizada', 'tareas actualizadas'),
+    projects.added && plural(projects.added, 'proyecto nuevo', 'proyectos nuevos'),
+    projects.updated && plural(projects.updated, 'proyecto actualizado', 'proyectos actualizados'),
+  ].filter(Boolean)
+  return parts.length ? `Copia importada: ${parts.join(', ')}` : 'Copia importada: ya tenías todo al día'
+}
+
+async function importData(event: Event) {
+  const input = event.target as HTMLInputElement
+  const file = input.files?.[0]
+  input.value = '' // permite volver a elegir el mismo archivo
+  if (!file) return
+  error.value = ''
+  busy.value = true
+  try {
+    const result = await backupRepository.import(parseBackup(await file.text()))
+    toast.show(summary(result))
+  } catch (e) {
+    error.value = e instanceof BackupError ? e.message : 'No se pudo importar la copia. Inténtalo de nuevo.'
+  } finally {
+    busy.value = false
+  }
+}
+</script>
+
+<template>
+  <section class="group" aria-labelledby="settings-data">
+    <h2 id="settings-data">Datos</h2>
+    <div class="setting">
+      <p class="help">
+        Tus tareas solo se guardan en este dispositivo. Exporta una copia de vez en cuando y guárdala
+        en un lugar seguro; al importarla se añade lo que falte y se conserva lo más reciente, sin
+        borrar nada.
+      </p>
+      <div class="button-row">
+        <button type="button" class="btn" :aria-disabled="busy" @click="!busy && exportData()">
+          <AppIcon name="download" />
+          Exportar copia
+        </button>
+        <button type="button" class="btn" :aria-disabled="busy" @click="!busy && fileInput?.click()">
+          <AppIcon name="upload" />
+          Importar copia
+        </button>
+        <input
+          ref="fileInput"
+          type="file"
+          accept="application/json,.json"
+          hidden
+          @change="importData"
+        />
+      </div>
+      <p v-if="error" class="error" role="alert">{{ error }}</p>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+/* Alineados con el texto, no a la derecha como en los formularios */
+.button-row {
+  justify-content: flex-start;
+}
+
+.error {
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+}
+</style>

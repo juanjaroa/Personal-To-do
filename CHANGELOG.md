@@ -7,6 +7,12 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+### Añadido
+
+- **Copia de los datos**: en Ajustes se puede exportar una copia de tareas y
+  proyectos a un archivo e importarla en este u otro dispositivo. Al importar se
+  añade lo que falta y se conserva lo más reciente, sin borrar nada.
+
 ## [0.4.3] - 2026-12-22
 
 Acciones de las tarjetas de proyecto en el tono del proyecto. No cambia el

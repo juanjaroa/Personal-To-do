@@ -1,3 +1,4 @@
+export { backupRepository, type ImportResult } from './backup'
 export { db } from './db'
 export { EntityNotFoundError } from './errors'
 export { projectRepository } from './projects'
