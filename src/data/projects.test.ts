@@ -28,6 +28,15 @@ describe('projectRepository', () => {
     expect(projects[1]).toMatchObject({ color: '#ff0000', version: 2 })
   })
 
+  it('ordena como en español: tildes, mayúsculas y números', async () => {
+    for (const name of ['Zeta', 'Álgebra', 'agua', 'Bici', 'Proyecto 10', 'Proyecto 2']) {
+      await projectRepository.add({ name })
+    }
+
+    const names = (await projectRepository.all()).map((p) => p.name)
+    expect(names).toEqual(['agua', 'Álgebra', 'Bici', 'Proyecto 2', 'Proyecto 10', 'Zeta'])
+  })
+
   it('al eliminar conservando tareas, las deja sin proyecto', async () => {
     const project = await projectRepository.add({ name: 'Casa' })
     const task = await taskRepository.add({ title: 'x', projectId: project.id })

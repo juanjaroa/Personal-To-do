@@ -11,6 +11,13 @@ describe('isSectionActive', () => {
     expect(isSectionActive(projects, '/proyectos/abc')).toBe(true)
   })
 
+  it('Ajustes está en la navegación y solo se activa en /ajustes', () => {
+    const settings = navItems.find((item) => item.name === 'settings')!
+    expect(settings).toMatchObject({ path: '/ajustes', label: 'Ajustes' })
+    expect(isSectionActive(settings, '/ajustes')).toBe(true)
+    expect(isSectionActive(settings, '/hoy')).toBe(false)
+  })
+
   it('no confunde secciones con prefijos parecidos', () => {
     expect(isSectionActive(projects, '/proyectosx')).toBe(false)
     expect(isSectionActive(projects, '/hoy')).toBe(false)
@@ -25,7 +32,8 @@ describe('rutas', () => {
     ['/', '/hoy'],
     ['/overview', '/hoy'],
     ['/inbox', '/hoy'],
-    ['/settings', '/hoy'],
+    ['/settings', '/ajustes'],
+    ['/ajustes', '/ajustes'],
     ['/completed', '/hechas'],
     ['/archived', '/hechas?ver=archivadas'],
     ['/projects', '/proyectos'],
