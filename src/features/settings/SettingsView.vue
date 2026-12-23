@@ -48,7 +48,8 @@ const densities = [
           @update:model-value="setDensity"
         />
         <p id="settings-density-help" class="help">
-          Compacta muestra más tareas a la vez, con menos espacio entre elementos.
+          Compacta muestra más tareas a la vez, con menos espacio entre elementos. Se guarda solo
+          en este dispositivo.
         </p>
       </div>
     </section>

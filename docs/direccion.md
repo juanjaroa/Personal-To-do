@@ -159,9 +159,11 @@ El texto debe mantener un contraste mínimo de 4,5:1 en ambos temas.
   el camino recomendado es guardar la copia en Drive o Archivos e importarla.
 - **Densidad** (23 de diciembre de 2026, spec §10.1), en Ajustes > Apariencia:
   Cómoda (por defecto) o Compacta, que reduce espacios, altura de controles y de
-  filas. En pantallas táctiles los controles y las filas no bajan de 44 px. Se
-  guarda en el dispositivo (la spec pide conservarla entre dispositivos: llegará
-  con la sincronización).
+  filas. En pantallas táctiles los controles y las filas no bajan de 44 px.
+  **Es individual por dispositivo** (decisión del usuario, 23 de diciembre de
+  2026): cada dispositivo guarda la suya y la sincronización no debe compartirla,
+  aunque la especificación (§10.1) pedía conservarla entre dispositivos. Lo mismo
+  vale para el tema.
 - **Papelera** (23 de diciembre de 2026), en Ajustes > Datos (`/ajustes/papelera`,
   sin sección propia en la navegación). Lo eliminado se puede restaurar durante 30
   días; pasado ese plazo se borra definitivamente al abrir la app (retención que
