@@ -8,8 +8,11 @@ import SelectMenu from '@/shared/components/SelectMenu.vue'
 import SampleDataPanel from '@/dev/SampleDataPanel.vue'
 import ThemePreview from './ThemePreview.vue'
 import { type ColorMode, useAppearance } from './useAppearance'
+import { LIGHT_VARIANTS, useLightVariant } from '@/dev/lightVariant'
 
 const { mode, setMode } = useAppearance()
+const { variant, setVariant } = useLightVariant()
+const variantOptions = LIGHT_VARIANTS.map(({ value, label }) => ({ value, label }))
 
 
 const modes: { value: ColorMode; label: string }[] = [
@@ -50,6 +53,35 @@ const modes: { value: ColorMode; label: string }[] = [
         <div>
           <p class="mode-label">Oscuro</p>
           <ThemePreview scheme="dark" />
+        </div>
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="theme-light-variants">
+      <header class="group-header">
+        <div>
+          <h2 id="theme-light-variants">Variantes del tema claro</h2>
+          <p class="description">
+            El oscuro no cambia. Aplica una variante a la app y pon el modo en Claro para probarla
+            con tus datos.
+          </p>
+        </div>
+        <div class="field">
+          <label for="light-variant">Tema claro de la app</label>
+          <SelectMenu
+            id="light-variant"
+            :model-value="variant"
+            :options="variantOptions"
+            label="Tema claro de la app"
+            @update:model-value="setVariant"
+          />
+        </div>
+      </header>
+      <div class="previews variants">
+        <div v-for="v in LIGHT_VARIANTS" :key="v.value">
+          <p class="mode-label">{{ v.label }}<template v-if="v.value === variant"> · en uso</template></p>
+          <p class="variant-description">{{ v.description }}</p>
+          <ThemePreview scheme="light" :variant="v.value" />
         </div>
       </div>
     </section>
@@ -98,6 +130,18 @@ const modes: { value: ColorMode; label: string }[] = [
   font-weight: var(--font-weight-medium);
   text-transform: uppercase;
   letter-spacing: 0.04em;
+}
+
+.variant-description {
+  margin-block-end: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+@media (width >= 64rem) {
+  .previews.variants {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (width >= 40rem) {

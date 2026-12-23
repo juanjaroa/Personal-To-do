@@ -10,7 +10,11 @@ import { PROJECT_COLORS, projectColorAttrs } from '@/features/projects/projectCo
 import ProjectIcon from '@/features/projects/ProjectIcon.vue'
 import TaskList from '@/features/tasks/TaskList.vue'
 
-const props = defineProps<{ scheme: 'light' | 'dark' }>()
+const props = defineProps<{
+  scheme: 'light' | 'dark'
+  /** Variante del tema claro (solo desarrollo, src/dev/lightVariants.css) */
+  variant?: string
+}>()
 
 const today = toDateKey(new Date())
 const color = (key: string) => PROJECT_COLORS.find((c) => c.key === key)!.value
@@ -49,7 +53,7 @@ function measure() {
     textOn('Botón', '.probe-button'),
     textOn('Campo', '.probe-field'),
     textOn('Añadir', '.probe-add'),
-    textOn('Vencida', '.date.overdue .date-button'),
+    textOn('Vencida', '.date.overdue .date-label'),
     textOn('Crítica', '.priority[data-priority="critical"]'),
     textOn('Alta', '.priority[data-priority="high"]'),
     textOn('Media', '.priority[data-priority="medium"]'),
@@ -67,7 +71,13 @@ onMounted(async () => {
 
 <template>
   <div class="preview-wrap">
-    <div ref="root" class="preview" :style="{ colorScheme: props.scheme }" inert>
+    <div
+      ref="root"
+      class="preview"
+      :style="{ colorScheme: props.scheme }"
+      :data-light-variant="variant"
+      inert
+    >
       <p class="title probe-text">Hoy</p>
       <p class="subtitle probe-muted">Martes, 22 de diciembre</p>
       <div class="composer">
@@ -197,7 +207,7 @@ onMounted(async () => {
 
 .action {
   color: light-dark(
-    oklch(from var(--project-color) max(l, 0.95) min(c, 0.08) h),
+    oklch(from var(--project-color) var(--project-ink-light-l) var(--project-ink-light-c) h),
     oklch(from var(--project-color) max(l, 0.85) c h)
   );
   font-size: var(--font-size-xs);

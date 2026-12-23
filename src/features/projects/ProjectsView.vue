@@ -204,7 +204,7 @@ function openAdd(project: Project) {
 
   /* Color del proyecto aclarado (mismo tono) para que el texto se lea siempre */
   color: light-dark(
-    oklch(from var(--project-color, var(--color-accent-text)) max(l, 0.95) min(c, 0.08) h),
+    oklch(from var(--project-color, var(--color-accent-text)) var(--project-ink-light-l) var(--project-ink-light-c) h),
     oklch(from var(--project-color, var(--color-accent-text)) max(l, 0.85) c h)
   );
 
