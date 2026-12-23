@@ -14,46 +14,46 @@
     --p3: #90b800;
     --p4: #e1e100;
 
-    /* Claros a propósito: los fondos son verdes oscuros en ambos modos */
+    /* Claros a propósito: el fondo oscuro es verde oscuro */
     --red-400: oklch(88% 0.07 25);
     --orange-400: oklch(88% 0.09 60);
     --yellow-400: oklch(85% 0.14 90);
 
     /* ---------- Nivel 2: colores semánticos ---------- */
     /*
-     * Tonos por canal: fondo P2 en claro y P1 en oscuro; superficies, campos y
-     * bordes mantienen su tono y croma y solo cambian la luminosidad (L de OKLCH).
-     * Acento amarillo (P4) para botones, enlaces y foco.
+     * Oscuro, «por canal»: fondo P1; superficies, campos y bordes mantienen su
+     * tono y croma y solo cambian la luminosidad (L de OKLCH). Acento amarillo P4.
+     *
+     * Claro, «papel»: fondo neutro cálido, tarjetas blancas y texto casi negro
+     * con un matiz verde. El verde de marca va en las acciones (P2) y en los
+     * títulos (P1, --color-heading). El amarillo, que sobre blanco apenas se
+     * distingue, queda para el oscuro.
      */
-    --color-bg: light-dark(var(--p2), var(--p1));
-    --color-surface: light-dark(
-      oklch(from var(--p2) calc(l + 0.04) c h),
-      oklch(from var(--p1) calc(l + 0.04) c h)
-    );
+    --color-bg: light-dark(oklch(97% 0.006 95), var(--p1));
+    --color-surface: light-dark(oklch(100% 0 0), oklch(from var(--p1) calc(l + 0.04) c h));
     --color-surface-raised: var(--color-surface);
     --color-surface-hover: light-dark(
-      oklch(from var(--p2) calc(l + 0.09) c h),
+      oklch(94.5% 0.01 110),
       oklch(from var(--p1) calc(l + 0.09) c h)
     );
-    /* Campos de texto y selectores: más oscuros que el fondo y sin borde */
-    --color-field: light-dark(
-      oklch(from var(--p2) calc(l - 0.07) c h),
-      oklch(from var(--p1) calc(l - 0.07) c h)
-    );
-    --color-text: oklch(from var(--p3) 0.96 calc(c * 0.3) h);
+    /* Campos de texto y selectores: sin borde, más oscuros que el fondo en oscuro */
+    --color-field: light-dark(oklch(94% 0.008 95), oklch(from var(--p1) calc(l - 0.07) c h));
+    --color-text: light-dark(oklch(22% 0.035 140), oklch(from var(--p3) 0.96 calc(c * 0.3) h));
     --color-text-muted: light-dark(
-      oklch(from var(--p3) 0.88 calc(c * 0.6) h),
+      oklch(46% 0.03 130),
       oklch(from var(--p3) 0.84 calc(c * 0.6) h)
     );
-    --color-border: light-dark(
-      oklch(from var(--p2) calc(l + 0.14) c h),
-      oklch(from var(--p1) calc(l + 0.14) c h)
+    /* Títulos: verde oscuro de marca en claro; en oscuro, como el texto */
+    --color-heading: light-dark(var(--p1), var(--color-text));
+    --color-border: light-dark(oklch(90% 0.01 100), oklch(from var(--p1) calc(l + 0.14) c h));
+    --color-border-strong: light-dark(
+      oklch(76% 0.02 120),
+      oklch(from var(--p3) calc(l - 0.04) c h)
     );
-    --color-border-strong: oklch(from var(--p3) calc(l - 0.04) c h);
 
-    --color-accent: var(--p4);
-    --color-accent-text: var(--p4);
-    --color-on-accent: var(--p1);
+    --color-accent: light-dark(var(--p2), var(--p4));
+    --color-accent-text: light-dark(oklch(from var(--p2) 0.45 c h), var(--p4));
+    --color-on-accent: light-dark(oklch(99% 0.01 115), var(--p1));
     /*
      * Foco: una línea de 1 px casi transparente que apenas contrasta. Decisión de
      * diseño consciente: es más discreta de lo que pide WCAG (2.4.11/2.4.13).
@@ -61,13 +61,13 @@
     --color-focus: color-mix(in oklch, var(--color-text) 22%, transparent);
     --focus-ring: 1px solid var(--color-focus);
 
-    --color-danger: var(--red-400);
-    --color-success: var(--color-accent-text);
-    --color-warning: var(--yellow-400);
+    --color-danger: light-dark(oklch(50% 0.19 27), var(--red-400));
+    --color-success: light-dark(oklch(from var(--p2) 0.5 c h), var(--color-accent-text));
+    --color-warning: light-dark(oklch(52% 0.12 85), var(--yellow-400));
 
     /* Prioridades: siempre acompañadas de texto/icono, nunca solo color */
     --color-priority-critical: var(--color-danger);
-    --color-priority-high: var(--orange-400);
+    --color-priority-high: light-dark(oklch(52% 0.14 55), var(--orange-400));
     --color-priority-medium: var(--color-warning);
     --color-priority-low: var(--color-text-muted);
     --color-priority-none: var(--color-text-muted);
@@ -92,8 +92,9 @@
     --priority-high-bg: oklch(78% 0.15 60);
     --priority-medium-fg: var(--p1);
     --priority-medium-bg: oklch(90% 0.16 100);
-    --priority-low-fg: var(--color-text);
-    --priority-low-bg: var(--color-surface-hover);
+    /* Baja: gris pizarra neutro, para no confundirse con los verdes del tema */
+    --priority-low-fg: light-dark(oklch(36% 0.03 250), oklch(95% 0.01 250));
+    --priority-low-bg: light-dark(oklch(92.5% 0.012 250), oklch(42% 0.025 250));
     --priority-pad: 0.55em;
 
     /*
@@ -112,13 +113,12 @@
     --project-rosa: #cc528a;
 
     /*
-     * Cómo se aclara el color de un proyecto como texto o icono suelto en modo
-     * claro (luminosidad y croma de OKLCH, con l y c del color original). El
-     * fondo claro actual es verde medio, así que se aclara; un tema claro de
-     * fondo blanco lo oscurecería.
+     * Color de un proyecto como texto o icono suelto en modo claro (luminosidad
+     * y croma de OKLCH, con l y c del color original): sobre el fondo claro se
+     * oscurece lo necesario para leerse. En oscuro se aclara (ProjectIcon.vue).
      */
-    --project-ink-light-l: max(l, 0.95);
-    --project-ink-light-c: min(c, 0.08);
+    --project-ink-light-l: min(l, 0.5);
+    --project-ink-light-c: c;
     /* Icono sobre el mosaico de color */
     --project-tile-ink: var(--p1);
   }

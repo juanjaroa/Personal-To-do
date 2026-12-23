@@ -154,6 +154,7 @@ function openAdd(project: Project) {
   text-overflow: ellipsis;
   white-space: nowrap;
   align-self: end;
+  color: var(--color-heading);
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);

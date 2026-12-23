@@ -68,7 +68,9 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Títulos en verde oscuro de marca en claro (--color-heading) */
   :where(h1, h2, h3, h4) {
+    color: var(--color-heading);
     line-height: var(--line-height-tight);
     font-weight: var(--font-weight-bold);
     text-wrap: balance;
