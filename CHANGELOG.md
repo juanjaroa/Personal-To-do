@@ -29,6 +29,8 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - **Prioridades**: en etiquetas de color.
 - **Colores de proyecto**: paleta más luminosa, legible sobre los fondos verdes.
   Los proyectos conservan el color elegido.
+- **Colores de proyecto**: la paleta sigue la referencia de iconos y colores:
+  rojo, naranja, ámbar, verde, azul, violeta, rosa y «Sin color».
 - **Selector de proyecto**: muestra el icono y el color de cada proyecto, también
   en el filtro de Buscar.
 - **Selector de prioridad**: cada opción se ve como su etiqueta de color.

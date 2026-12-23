@@ -97,26 +97,25 @@
     --priority-pad: 0.55em;
 
     /*
-     * ---------- Colores de proyecto: paleta «vivos» ----------
-     * Luminosos para leerse sobre los fondos verdes oscuros; el verde es menta
-     * para no confundirse con el fondo. Los proyectos guardan el color original
-     * de PROJECT_COLORS y se traducen por nombre con [data-project-color].
+     * ---------- Colores de proyecto ----------
+     * Tomados de la referencia color-icons.png. Mosaicos y textos los aclaran
+     * lo necesario para el contraste (ProjectIcon.vue). Los proyectos guardan
+     * el color original de PROJECT_COLORS y se traducen por nombre con
+     * [data-project-color].
      */
-    --project-rojo: #ff6b6b;
-    --project-naranja: #ff922b;
-    --project-ambar: #ffd43b;
-    --project-verde: #63e6be;
-    --project-turquesa: #3bc9db;
-    --project-azul: #4dabf7;
-    --project-violeta: #b197fc;
-    --project-rosa: #f783ac;
+    --project-rojo: #fa423e;
+    --project-naranja: #c9551b;
+    --project-ambar: #997500;
+    --project-verde: #03933d;
+    --project-azul: #0285ff;
+    --project-violeta: #924ff7;
+    --project-rosa: #cc528a;
   }
 
   [data-project-color='rojo'] { --project-color: var(--project-rojo); }
   [data-project-color='naranja'] { --project-color: var(--project-naranja); }
   [data-project-color='ambar'] { --project-color: var(--project-ambar); }
   [data-project-color='verde'] { --project-color: var(--project-verde); }
-  [data-project-color='turquesa'] { --project-color: var(--project-turquesa); }
   [data-project-color='azul'] { --project-color: var(--project-azul); }
   [data-project-color='violeta'] { --project-color: var(--project-violeta); }
   [data-project-color='rosa'] { --project-color: var(--project-rosa); }

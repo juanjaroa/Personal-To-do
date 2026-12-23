@@ -198,7 +198,7 @@ onMounted(async () => {
 .action {
   color: light-dark(
     oklch(from var(--project-color) max(l, 0.95) min(c, 0.08) h),
-    oklch(from var(--project-color) max(l, 0.82) c h)
+    oklch(from var(--project-color) max(l, 0.85) c h)
   );
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
