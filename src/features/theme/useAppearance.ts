@@ -2,7 +2,10 @@ import { readonly, ref } from 'vue'
 
 /** Modo de color: el del sistema o uno forzado. Lo lee también index.html. */
 export type ColorMode = 'light dark' | 'light' | 'dark'
-/** Densidad (spec §10.1). También la aplica index.html antes del primer render. */
+/**
+ * Densidad (spec §10.1). Individual por dispositivo: no se sincroniza (ver
+ * docs/direccion.md). También la aplica index.html antes del primer render.
+ */
 export type Density = 'comfortable' | 'compact'
 
 const MODE_KEY = 'color-scheme'
