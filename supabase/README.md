@@ -33,7 +33,9 @@ una migración nueva.
 
 ## Configuración en el panel
 
-Estos pasos no se pueden hacer con una migración:
+Estos pasos no se pueden hacer con una migración. Están hechos y comprobados
+(22 de diciembre de 2026): la API expone `vinnie` y deniega el acceso sin
+sesión, y un registro sin invitación recibe un 403 del hook.
 
 - API settings > *Exposed schemas*: incluir `vinnie`.
 - Authentication > Hooks > *Before User Created*: función de Postgres
