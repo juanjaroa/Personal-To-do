@@ -11,7 +11,8 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 - **Tema oscuro «bosque»**: el verde de fondo es más profundo y menos saturado,
   con tarjetas más claras y títulos en lima suave.
-- **Títulos de proyecto**: en el tema oscuro, en el color exacto del proyecto.
+- **Títulos de proyecto**: en el tema oscuro, en el color del proyecto, el mismo
+  del mosaico del icono.
 
 ## [0.4.1] - 2026-12-22
 
