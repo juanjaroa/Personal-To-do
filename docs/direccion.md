@@ -49,6 +49,12 @@ y separadores empiezan y terminan en ese borde. Las filas de tareas sobresalen
 `--row-inset` para que su fondo respire, con el círculo y la fecha en el borde.
 Los botones discretos alinean su texto, no su caja.
 
+**Botones y campos** (decidido el 22 de diciembre de 2026): botones, chips y
+campos comparten alto (`--control-height`, y `--tap-target-min` en pantallas
+táctiles) y radio (`--radius-field`). Los botones con texto usan
+`--button-padding-inline`. Un botón sin nada que hacer se ve desactivado, como
+«Añadir» sin texto. El texto de ejemplo de un campo ocupa una sola línea.
+
 **Componentes compartidos**: un proyecto en línea se muestra siempre con
 `ProjectLabel`, se elige con `ProjectMenu`; una prioridad, con `PriorityBadge`
 y `PriorityMenu`; cualquier otro desplegable, con `SelectMenu`.

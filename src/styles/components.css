@@ -19,6 +19,11 @@
     border-radius: var(--radius-field);
     background-color: var(--color-field);
 
+    &::placeholder {
+      color: var(--color-text-muted);
+      opacity: 1;
+    }
+
     /* Sin borde: el foco es la misma línea sutil, pegada al campo */
     &:focus-visible {
       outline-offset: 0;
@@ -46,7 +51,7 @@
     justify-content: center;
     gap: var(--space-2);
     min-block-size: var(--control-height);
-    padding-inline: var(--space-4);
+    padding-inline: var(--button-padding-inline);
     border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-control);
     background-color: var(--color-surface);
@@ -59,6 +64,7 @@
 
     &:is(:disabled, [aria-disabled='true']) {
       opacity: 0.6;
+      cursor: not-allowed;
     }
   }
 
@@ -86,7 +92,6 @@
 
   /* Acción secundaria: sin borde hasta interactuar */
   .btn-quiet {
-    padding-inline: var(--space-3);
     border-color: transparent;
     background-color: transparent;
   }

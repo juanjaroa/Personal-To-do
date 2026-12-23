@@ -159,10 +159,11 @@ function onDateChange() {
     color: var(--color-text-muted);
   }
 
+  /* Igual que los chips de SelectMenu: sin borde, fondo de campo, mismo alto */
   &.chip {
-    padding-inline: var(--space-3);
-    border-color: var(--color-border-strong);
-    background-color: var(--color-surface);
+    min-block-size: var(--control-height);
+    padding-inline: var(--space-4);
+    background-color: var(--color-field);
 
     &:hover {
       background-color: var(--color-surface-hover);

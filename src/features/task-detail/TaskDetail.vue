@@ -283,7 +283,7 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', onHidden)
   justify-content: space-between;
   gap: var(--space-2);
   /* «Archivar» es discreto: su texto, no su caja, se alinea con el contenido */
-  margin-inline-start: calc(-1 * var(--space-3));
+  margin-inline-start: calc(-1 * var(--button-padding-inline));
 }
 
 .meta {
