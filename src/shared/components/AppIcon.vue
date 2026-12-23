@@ -3,7 +3,7 @@
  * Iconos SVG en línea, decorativos por defecto (aria-hidden).
  * Heredan el color del texto (currentColor) y escalan con la fuente (1em).
  */
-export type IconName = 'today' | 'projects' | 'done' | 'search' | 'palette' | 'calendar' | 'plus' | 'close' | 'chevron' | 'check' | 'edit' | 'settings' | 'sun' | 'moon' | 'monitor' | 'download' | 'upload' | 'refresh'
+export type IconName = 'today' | 'projects' | 'done' | 'search' | 'palette' | 'calendar' | 'plus' | 'close' | 'chevron' | 'check' | 'edit' | 'settings' | 'sun' | 'moon' | 'monitor' | 'download' | 'upload' | 'refresh' | 'trash'
 
 defineProps<{ name: IconName }>()
 
@@ -27,6 +27,7 @@ const paths: Record<IconName, string> = {
   monitor: 'M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 21h8M12 17v4',
   download: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3',
   refresh: 'M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5',
+  trash: 'M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6',
   upload: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12',
 }
 </script>

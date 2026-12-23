@@ -7,6 +7,16 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-23
+
+Papelera para restaurar lo eliminado. No cambia el esquema de la base de datos.
+
+### Añadido
+
+- **Papelera** en Ajustes > Datos: las tareas y los proyectos eliminados se
+  pueden restaurar durante 30 días, eliminar definitivamente o vaciar de una vez.
+  Pasados 30 días se borran solos.
+
 ## [0.5.3] - 2026-12-23
 
 Ajustes sin el botón flotante «Nueva tarea». No cambia el esquema de la base de
@@ -317,6 +327,7 @@ en el dispositivo (IndexedDB) y la aplicación funciona sin conexión.
 - Autenticación con Supabase y sincronización entre dispositivos (v0.3–v0.4).
 - Notificaciones y recordatorios (v0.5).
 
+[0.6.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.6.0
 [0.5.3]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.5.3
 [0.5.2]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.5.2
 [0.5.1]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.5.1
