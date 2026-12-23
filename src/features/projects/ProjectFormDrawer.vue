@@ -235,7 +235,7 @@ async function saveProject() {
 }
 
 /* Círculos de color: el elegido lleva un anillo del color de acento */
-/* Los 9 colores caben en una fila en un móvil */
+/* «Sin color» y los 7 colores caben en una fila en un móvil */
 .colors {
   --choice-size: 2.5rem;
 }
@@ -258,8 +258,10 @@ async function saveProject() {
   border-radius: var(--radius-full);
   background-color: var(--project-color);
 
+  /* «Sin color»: círculo neutro oscuro, como el negro de la referencia */
   &.none {
-    border: 2px dashed var(--color-border-strong);
+    background-color: oklch(18% 0 0);
+    box-shadow: inset 0 0 0 1px var(--color-border-strong);
   }
 }
 
@@ -278,7 +280,7 @@ async function saveProject() {
 
   &:has(:checked) {
     /* Igual que el mosaico de ProjectIcon */
-    background-color: oklch(from var(--project-color, var(--color-text-muted)) max(l, 0.72) c h);
+    background-color: oklch(from var(--project-color, var(--color-text-muted)) max(l, 0.76) c h);
     color: var(--color-on-accent);
   }
 

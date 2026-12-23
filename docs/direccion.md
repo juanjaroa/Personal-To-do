@@ -69,8 +69,12 @@ Las prioridades van en **etiquetas**: crítica roja con texto claro, alta naranj
 y media amarilla con texto oscuro, baja neutra.
 
 **Proyectos** (decidido el 22 de diciembre de 2026): cada proyecto tiene **color e
-icono**. La paleta es la de colores **vivos**, luminosos para leerse sobre los
-verdes oscuros; el verde es menta para no confundirse con el fondo. Los iconos son
+icono**. La paleta sigue la referencia `color-icons.png`: rojo, naranja, ámbar,
+verde, azul, violeta y rosa, más «Sin color», el círculo oscuro (actualizado el 22
+de diciembre de 2026; sustituye a la paleta «vivos» y quita el turquesa, que se
+sigue viendo en los proyectos que ya lo tenían). Mosaicos y textos aclaran el
+color hasta llegar a 4,5:1 (mosaico con luminosidad 0,76 o más; texto en oscuro
+0,85 o más). Los iconos son
 30 del set Lucide (`@lucide/vue`, licencia ISC), elegidos en el formulario con una
 rejilla, junto a los círculos de color. Sin icono elegido se muestra la carpeta.
 

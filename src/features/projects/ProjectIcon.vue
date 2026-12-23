@@ -33,7 +33,7 @@ withDefaults(defineProps<{ icon: ProjectIcon | null; tile?: boolean; size?: 'sm'
    */
   color: light-dark(
     oklch(from var(--project-color, var(--color-text-muted)) max(l, 0.95) min(c, 0.08) h),
-    oklch(from var(--project-color, var(--color-text-muted)) max(l, 0.82) c h)
+    oklch(from var(--project-color, var(--color-text-muted)) max(l, 0.85) c h)
   );
 
   & .glyph {
@@ -62,7 +62,7 @@ withDefaults(defineProps<{ icon: ProjectIcon | null; tile?: boolean; size?: 'sm'
      * icono oscuro se lea también con colores propios oscuros. Sin color: verde
      * claro neutro.
      */
-    background-color: oklch(from var(--project-color, var(--color-text-muted)) max(l, 0.72) c h);
+    background-color: oklch(from var(--project-color, var(--color-text-muted)) max(l, 0.76) c h);
     color: var(--color-on-accent);
   }
 }
