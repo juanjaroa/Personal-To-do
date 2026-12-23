@@ -1,5 +1,6 @@
 <script setup lang="ts">
-/** Ajustes del dispositivo: el tema de la app y la copia de los datos. */
+/** Ajustes del dispositivo: el tema, la copia de los datos y la versión de la app. */
+import AboutSettings from './AboutSettings.vue'
 import DataSettings from './DataSettings.vue'
 import PageView from '@/shared/components/PageView.vue'
 import SegmentedControl from '@/shared/components/SegmentedControl.vue'
@@ -35,6 +36,8 @@ const themes = [
     </section>
 
     <DataSettings />
+
+    <AboutSettings />
   </PageView>
 </template>
 

@@ -5,10 +5,10 @@
  * - "nueva versión disponible" cuando hay una actualización (el usuario decide).
  */
 import { watch } from 'vue'
-import { useRegisterSW } from 'virtual:pwa-register/vue'
 import { useToast } from '@/shared/composables/useToast'
+import { usePwaUpdate } from './pwaUpdate'
 
-const { needRefresh, offlineReady, updateServiceWorker } = useRegisterSW()
+const { needRefresh, offlineReady, updateServiceWorker } = usePwaUpdate()
 const toast = useToast()
 
 watch(offlineReady, (ready) => {

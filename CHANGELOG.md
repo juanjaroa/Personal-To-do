@@ -7,6 +7,16 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+### Añadido
+
+- **Acerca de** en Ajustes: muestra la versión de la app y permite buscar
+  actualizaciones y aplicarlas desde allí.
+
+### Cambiado
+
+- **Copia de los datos**: la ayuda recomienda guardar la copia en Drive o
+  Archivos para pasarla a otro dispositivo.
+
 ## [0.5.1] - 2026-12-23
 
 Corrige la copia de los datos en Android. No cambia el esquema de la base de
