@@ -211,10 +211,10 @@ function openAdd(project: Project) {
     stroke-width: 2.75;
   }
 
-  /* Color del proyecto aclarado (mismo tono) para que el texto se lea siempre */
+  /* Como el título: en claro, el tono del icono; en oscuro, el del mosaico */
   color: light-dark(
-    oklch(from var(--project-color, var(--color-accent-text)) var(--project-ink-light-l) var(--project-ink-light-c) h),
-    oklch(from var(--project-color, var(--color-accent-text)) max(l, 0.85) c h)
+    oklch(from var(--project-color, var(--color-accent-text)) var(--project-tile-ink-l) c h),
+    oklch(from var(--project-color, var(--color-accent-text)) max(l, 0.76) c h)
   );
 
   &:first-child {
