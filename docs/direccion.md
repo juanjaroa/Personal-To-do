@@ -141,7 +141,11 @@ El texto debe mantener un contraste mínimo de 4,5:1 en ambos temas.
 - Las tareas nuevas aparecen al momento en Hoy, sin pasos intermedios.
 - Cinco secciones: Hoy, Proyectos, Hechas (que incluye las archivadas), Buscar
   y Ajustes. Ajustes (22 de diciembre de 2026) guarda preferencias del
-  dispositivo; por ahora, el tema: Claro, Oscuro o Sistema.
+  dispositivo: el tema (Claro, Oscuro o Sistema) y, desde el 22 de diciembre
+  de 2026, la copia de los datos: exportar a un archivo JSON e importarlo. Importar
+  combina: añade lo que falta, conserva lo más reciente (más versión o, a igualdad,
+  modificado después) y nunca borra, por eso no pide confirmación. La copia incluye
+  lo eliminado lógicamente y no incluye los datos de prueba.
 - Buscar es una pantalla propia, decidida el 18 de diciembre de 2026,
   para no añadir controles a las demás vistas: busca por título y notas sin
   distinguir tildes, en todas las tareas, con filtros por estado y proyecto y

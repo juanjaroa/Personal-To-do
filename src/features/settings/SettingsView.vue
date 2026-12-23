@@ -1,5 +1,6 @@
 <script setup lang="ts">
-/** Ajustes del dispositivo. Por ahora, el tema de la app. */
+/** Ajustes del dispositivo: el tema de la app y la copia de los datos. */
+import DataSettings from './DataSettings.vue'
 import PageView from '@/shared/components/PageView.vue'
 import SegmentedControl from '@/shared/components/SegmentedControl.vue'
 import { type ColorMode, useAppearance } from '@/features/theme/useAppearance'
@@ -32,11 +33,14 @@ const themes = [
         </p>
       </div>
     </section>
+
+    <DataSettings />
   </PageView>
 </template>
 
 <style scoped>
-.group {
+/* :deep para que DataSettings.vue use los mismos estilos */
+:deep(.group) {
   display: grid;
   gap: var(--space-3);
 
@@ -47,17 +51,17 @@ const themes = [
   }
 }
 
-.setting {
+:deep(.setting) {
   display: grid;
   justify-items: start;
   gap: var(--space-2);
 }
 
-.setting-label {
+:deep(.setting-label) {
   font-weight: var(--font-weight-medium);
 }
 
-.help {
+:deep(.help) {
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
 }
