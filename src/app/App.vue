@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { nextTick, useTemplateRef, watch } from 'vue'
+import { nextTick, onMounted, useTemplateRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { trashRepository } from '@/data'
 import QuickAdd from '@/features/composer/QuickAdd.vue'
 import TaskDetail from '@/features/task-detail/TaskDetail.vue'
 import ToastHost from '@/shared/components/ToastHost.vue'
@@ -21,6 +22,11 @@ watch(
     main.value?.focus({ preventScroll: true })
   },
 )
+
+// Borra lo que lleva más de 30 días en la papelera, sin avisar.
+onMounted(() => {
+  trashRepository.purgeExpired().catch(() => {})
+})
 </script>
 
 <template>

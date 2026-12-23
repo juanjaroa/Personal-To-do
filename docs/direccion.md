@@ -153,6 +153,15 @@ El texto debe mantener un contraste mínimo de 4,5:1 en ambos temas.
   desde WhatsApp, que no deja guardar el archivo en Descargas). En la práctica,
   compartir desde WhatsApp hacia Vinnie aún falla («no es una copia de Vinnie»);
   el camino recomendado es guardar la copia en Drive o Archivos e importarla.
+- **Papelera** (23 de diciembre de 2026), en Ajustes > Datos (`/ajustes/papelera`,
+  sin sección propia en la navegación). Lo eliminado se puede restaurar durante 30
+  días; pasado ese plazo se borra definitivamente al abrir la app (retención que
+  la especificación dejaba pendiente, §8.6). También se puede eliminar
+  definitivamente un elemento o vaciar la papelera, con confirmación. Un proyecto
+  se restaura y se borra junto con las tareas que se eliminaron con él; una tarea
+  restaurada cuyo proyecto sigue eliminado queda sin proyecto. El borrado
+  definitivo es real (no deja rastro): cuando llegue la sincronización hará falta
+  conservar una marca de lo borrado para que otro dispositivo no lo recupere.
 - **Sin «Nueva tarea» en Ajustes** (23 de diciembre de 2026): el botón flotante no
   aparece en Ajustes porque tapaba contenido y ahí no se trabaja con tareas.
   Excepción consciente a la especificación (§5.2), que lo pide en todas las

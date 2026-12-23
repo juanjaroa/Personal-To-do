@@ -49,6 +49,13 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/features/settings/SettingsView.vue'),
     meta: { title: 'Ajustes', hideQuickAdd: true },
   },
+  {
+    // Bajo /ajustes para que la sección Ajustes siga marcada en la navegación
+    path: '/ajustes/papelera',
+    name: 'trash',
+    component: () => import('@/features/settings/TrashView.vue'),
+    meta: { title: 'Papelera', hideQuickAdd: true },
+  },
   // Solo en desarrollo: datos de prueba y vista previa del tema. En el build
   // de producción esta rama desaparece, y con ella la vista.
   ...(import.meta.env.DEV
