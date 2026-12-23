@@ -7,6 +7,11 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-22
+
+Tema oscuro «bosque» y títulos de proyecto en su color. No cambia el esquema de
+la base de datos.
+
 ### Cambiado
 
 - **Tema oscuro «bosque»**: el verde de fondo es más profundo y menos saturado,
@@ -250,6 +255,7 @@ en el dispositivo (IndexedDB) y la aplicación funciona sin conexión.
 - Autenticación con Supabase y sincronización entre dispositivos (v0.3–v0.4).
 - Notificaciones y recordatorios (v0.5).
 
+[0.4.2]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.4.2
 [0.4.1]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.4.1
 [0.4.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.4.0
 [0.3.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.3.0
