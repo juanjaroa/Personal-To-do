@@ -7,6 +7,18 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-23
+
+Resumen del día en Hoy y densidad cómoda o compacta. No cambia el esquema de la
+base de datos.
+
+### Añadido
+
+- **Resumen del día** en Hoy: bajo la fecha, cuántas tareas has hecho hoy y
+  cuántas están vencidas; cada cifra lleva a su lista.
+- **Densidad** en Ajustes > Apariencia: Cómoda o Compacta, que muestra más
+  tareas a la vez. Se guarda en cada dispositivo por separado.
+
 ## [0.6.0] - 2026-12-23
 
 Papelera para restaurar lo eliminado. No cambia el esquema de la base de datos.
@@ -327,6 +339,7 @@ en el dispositivo (IndexedDB) y la aplicación funciona sin conexión.
 - Autenticación con Supabase y sincronización entre dispositivos (v0.3–v0.4).
 - Notificaciones y recordatorios (v0.5).
 
+[0.7.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.7.0
 [0.6.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.6.0
 [0.5.3]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.5.3
 [0.5.2]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.5.2

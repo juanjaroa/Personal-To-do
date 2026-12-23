@@ -4,15 +4,20 @@ import AboutSettings from './AboutSettings.vue'
 import DataSettings from './DataSettings.vue'
 import PageView from '@/shared/components/PageView.vue'
 import SegmentedControl from '@/shared/components/SegmentedControl.vue'
-import { type ColorMode, useAppearance } from '@/features/theme/useAppearance'
+import { type ColorMode, type Density, useAppearance } from '@/features/theme/useAppearance'
 
-const { mode, setMode } = useAppearance()
+const { mode, setMode, density, setDensity } = useAppearance()
 
 const themes = [
   { value: 'light', label: 'Claro', icon: 'sun' },
   { value: 'dark', label: 'Oscuro', icon: 'moon' },
   { value: 'light dark', label: 'Sistema', icon: 'monitor' },
 ] as const satisfies readonly { value: ColorMode; label: string; icon: string }[]
+
+const densities = [
+  { value: 'comfortable', label: 'Cómoda' },
+  { value: 'compact', label: 'Compacta' },
+] as const satisfies readonly { value: Density; label: string }[]
 </script>
 
 <template>
@@ -31,6 +36,20 @@ const themes = [
         />
         <p id="settings-theme-help" class="help">
           Sistema sigue la configuración del dispositivo. Se guarda solo en este dispositivo.
+        </p>
+      </div>
+      <div class="setting">
+        <p class="setting-label" aria-hidden="true">Densidad</p>
+        <SegmentedControl
+          legend="Densidad"
+          aria-describedby="settings-density-help"
+          :model-value="density"
+          :options="densities"
+          @update:model-value="setDensity"
+        />
+        <p id="settings-density-help" class="help">
+          Compacta muestra más tareas a la vez, con menos espacio entre elementos. Se guarda solo
+          en este dispositivo.
         </p>
       </div>
     </section>
@@ -58,6 +77,11 @@ const themes = [
   display: grid;
   justify-items: start;
   gap: var(--space-2);
+}
+
+/* Más aire entre ajustes de un mismo grupo que dentro de cada ajuste */
+:deep(.setting + .setting) {
+  margin-block-start: var(--space-3);
 }
 
 :deep(.setting-label) {

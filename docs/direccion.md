@@ -139,6 +139,10 @@ El texto debe mantener un contraste mínimo de 4,5:1 en ambos temas.
 - Pantalla principal por fecha: Vencidas, Hoy, Próximas y Sin fecha. Los grupos
   vacíos no se muestran.
 - Las tareas nuevas aparecen al momento en Hoy, sin pasos intermedios.
+- **Resumen del día** (23 de diciembre de 2026, spec §3.8): en Hoy, bajo la fecha,
+  una línea «N hechas hoy · N vencidas»; cada cifra lleva a su lista (despliega
+  Hechas hoy o salta a Vencidas). Se oculta si las dos son 0. Los resúmenes de
+  las 8:00 y las 20:00 por notificación esperan al servidor.
 - Cinco secciones: Hoy, Proyectos, Hechas (que incluye las archivadas), Buscar
   y Ajustes. Ajustes (22 de diciembre de 2026) guarda preferencias del
   dispositivo: el tema (Claro, Oscuro o Sistema) y, desde el 22 de diciembre
@@ -153,6 +157,13 @@ El texto debe mantener un contraste mínimo de 4,5:1 en ambos temas.
   desde WhatsApp, que no deja guardar el archivo en Descargas). En la práctica,
   compartir desde WhatsApp hacia Vinnie aún falla («no es una copia de Vinnie»);
   el camino recomendado es guardar la copia en Drive o Archivos e importarla.
+- **Densidad** (23 de diciembre de 2026, spec §10.1), en Ajustes > Apariencia:
+  Cómoda (por defecto) o Compacta, que reduce espacios, altura de controles y de
+  filas. En pantallas táctiles los controles y las filas no bajan de 44 px.
+  **Es individual por dispositivo** (decisión del usuario, 23 de diciembre de
+  2026): cada dispositivo guarda la suya y la sincronización no debe compartirla,
+  aunque la especificación (§10.1) pedía conservarla entre dispositivos. Lo mismo
+  vale para el tema.
 - **Papelera** (23 de diciembre de 2026), en Ajustes > Datos (`/ajustes/papelera`,
   sin sección propia en la navegación). Lo eliminado se puede restaurar durante 30
   días; pasado ese plazo se borra definitivamente al abrir la app (retención que
