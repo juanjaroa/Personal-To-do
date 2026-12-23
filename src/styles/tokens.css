@@ -214,7 +214,11 @@
     }
   }
 
-  /* Densidad compacta: más información visible, menos separación */
+  /*
+   * Densidad compacta (Ajustes > Apariencia): más información visible, menos
+   * separación. En pantallas táctiles los controles y las filas no bajan del
+   * área táctil mínima; solo se reducen los espacios.
+   */
   :root[data-density='compact'] {
     --space-3: 0.5rem;
     --space-4: 0.75rem;
@@ -222,5 +226,10 @@
     --space-6: 1.5rem;
     --control-height: 2rem;
     --row-height: 2.5rem;
+
+    @media (pointer: coarse) {
+      --control-height: var(--tap-target-min);
+      --row-height: var(--tap-target-min);
+    }
   }
 }

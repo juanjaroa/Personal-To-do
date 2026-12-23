@@ -11,6 +11,8 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 - **Resumen del día** en Hoy: bajo la fecha, cuántas tareas has hecho hoy y
   cuántas están vencidas; cada cifra lleva a su lista.
+- **Densidad** en Ajustes > Apariencia: Cómoda o Compacta, que muestra más
+  tareas a la vez.
 
 ## [0.6.0] - 2026-12-23
 
