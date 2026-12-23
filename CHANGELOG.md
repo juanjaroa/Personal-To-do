@@ -13,6 +13,13 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
   con tarjetas más claras y títulos en lima suave.
 - **Títulos de proyecto**: en el tema oscuro, en el color del proyecto, el mismo
   del mosaico del icono.
+- **Formulario de proyecto**: la vista previa muestra el nombre en el color
+  elegido, como el título del proyecto.
+
+### Corregido
+
+- **Formulario de proyecto**: el título «Editar proyecto» ya no toma el color ni
+  el tamaño del título del proyecto.
 
 ## [0.4.1] - 2026-12-22
 

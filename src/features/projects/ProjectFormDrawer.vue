@@ -194,6 +194,11 @@ async function saveProject() {
 }
 
 .preview-name {
+  /* Como el título del proyecto en las tarjetas y en su página */
+  color: light-dark(
+    oklch(from var(--project-color, var(--color-heading)) var(--project-tile-ink-l) c h),
+    oklch(from var(--project-color, var(--color-heading)) max(l, 0.76) c h)
+  );
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
