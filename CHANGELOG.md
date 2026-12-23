@@ -53,6 +53,13 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - **Eliminar y Descartar**: en rojo intenso.
 - **Títulos**: interlineado más corto; etiquetas de fecha vencida más bajas.
 
+### Corregido
+
+- **Drawers**: al abrirse ya no muestran el aro de foco en el botón de cerrar;
+  «Añadir tarea» desde un proyecto pone el cursor en el campo. El panel y su
+  botón de cerrar quedan en la misma posición en todas las vistas, y la página
+  de detrás no se desplaza mientras está abierto.
+
 ## [0.3.0] - 2026-12-18
 
 Búsqueda de tareas. No cambia el esquema de la base de datos.
