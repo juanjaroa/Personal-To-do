@@ -1,16 +1,15 @@
 <script setup lang="ts">
 /** Captura de tareas: basta con el título; fecha, prioridad y proyecto son opcionales. */
 import { computed, ref, useId, useTemplateRef, watch } from 'vue'
-import { TASK_PRIORITIES, ValidationError } from '@/domain'
+import { ValidationError } from '@/domain'
 import { projectRepository, taskRepository, useLiveQuery } from '@/data'
 import AppIcon from '@/shared/components/AppIcon.vue'
 import LineField from '@/shared/components/LineField.vue'
 import DateMenu from '@/shared/components/DateMenu.vue'
 import { useToday } from '@/shared/composables/useToday'
 import { formatRelativeDay } from '@/shared/format'
-import { PRIORITY_LABELS } from '@/shared/labels'
 import ProjectMenu from '@/features/projects/ProjectMenu.vue'
-import SelectMenu from '@/shared/components/SelectMenu.vue'
+import PriorityMenu from '@/features/tasks/PriorityMenu.vue'
 import { useTaskDraft } from './useTaskDraft'
 
 const props = defineProps<{
@@ -30,8 +29,6 @@ const titleInput = useTemplateRef<InstanceType<typeof LineField>>('titleInput')
 const focusWithin = ref(false)
 const errorMessage = ref('')
 const statusMessage = ref('')
-
-const priorityOptions = TASK_PRIORITIES.map((p) => ({ value: p, label: PRIORITY_LABELS[p] }))
 
 const showOptions = computed(() => props.expanded || focusWithin.value || hasDraft.value)
 const projectId = computed({
@@ -116,14 +113,7 @@ async function addTask() {
 
     <div v-show="showOptions" class="options">
       <DateMenu v-model="draft.dueDate" context="la tarea nueva" placeholder="Fecha" variant="chip" />
-      <SelectMenu
-        v-model="draft.priority"
-        :options="priorityOptions"
-        label="Prioridad"
-        variant="chip"
-        placeholder="Prioridad"
-        placeholder-value="none"
-      />
+      <PriorityMenu v-model="draft.priority" variant="chip" />
       <ProjectMenu
         v-if="projects.length"
         :model-value="projectId || null"

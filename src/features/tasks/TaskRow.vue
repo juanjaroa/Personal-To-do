@@ -13,9 +13,9 @@ import { type DateKey, isActive, isOverdue, type Project, type Task } from '@/do
 import AppIcon from '@/shared/components/AppIcon.vue'
 import DateMenu from '@/shared/components/DateMenu.vue'
 import { useToday } from '@/shared/composables/useToday'
-import { PRIORITY_LABELS } from '@/shared/labels'
 import { projectColorAttrs } from '@/features/projects/projectColors'
-import ProjectIcon from '@/features/projects/ProjectIcon.vue'
+import ProjectLabel from '@/features/projects/ProjectLabel.vue'
+import PriorityBadge from './PriorityBadge.vue'
 import { useTaskDetail } from '@/features/task-detail/useTaskDetail'
 import { useTaskActions } from './useTaskActions'
 
@@ -90,14 +90,10 @@ async function onDueDate(dueDate: DateKey | null) {
       <span class="title">{{ task.title }}</span>
       <span v-if="hasMeta" class="meta">
         <span v-if="inProgress" class="in-progress">En curso</span>
-        <span v-if="task.priority !== 'none'" class="priority" :data-priority="task.priority">
-          <span class="visually-hidden">Prioridad</span>
-          {{ PRIORITY_LABELS[task.priority] }}
-        </span>
+        <PriorityBadge v-if="task.priority !== 'none'" :priority="task.priority" sr-prefix />
         <span v-if="project" class="project">
-          <ProjectIcon :icon="project.icon" size="sm" />
           <span class="visually-hidden">Proyecto</span>
-          <span class="project-name">{{ project.name }}</span>
+          <ProjectLabel :project="project" />
         </span>
       </span>
     </button>
@@ -210,53 +206,19 @@ button.check {
   font-weight: var(--font-weight-medium);
 }
 
-/* Prioridades como etiquetas (tokens en src/styles/tokens.css) */
-.priority {
-  padding-inline: var(--priority-pad);
-  border-radius: var(--radius-full);
-  font-weight: var(--font-weight-medium);
-
-  &[data-priority='critical'] {
-    background-color: var(--priority-critical-bg);
-    color: var(--priority-critical-fg);
-  }
-
-  &[data-priority='high'] {
-    background-color: var(--priority-high-bg);
-    color: var(--priority-high-fg);
-  }
-
-  &[data-priority='medium'] {
-    background-color: var(--priority-medium-bg);
-    color: var(--priority-medium-fg);
-  }
-
-  &[data-priority='low'] {
-    background-color: var(--priority-low-bg);
-    color: var(--priority-low-fg);
-  }
-}
-
-/* Proyecto: icono en su color y nombre en texto secundario */
+/* Proyecto: icono en su color y nombre en texto secundario (ProjectLabel) */
 .project {
   display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
+  min-inline-size: 0;
   max-inline-size: 100%;
 }
-
-.project-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 
 .date {
   display: grid;
   align-items: center;
   block-size: var(--row-height);
-  padding-inline-end: var(--space-1);
+  /* El texto de la fecha termina en el margen de la vista (ver --row-inset) */
+  padding-inline-end: calc(var(--row-inset) - var(--space-2));
   color: var(--color-text-muted);
 
   &.overdue {
@@ -281,8 +243,7 @@ button.check {
 .reactivate {
   align-self: center;
   min-block-size: 2.25rem;
-  margin-inline-end: var(--space-1);
-  padding-inline: var(--space-3);
+  padding-inline: var(--row-inset);
   border: 0;
   border-radius: var(--radius-control);
   background: transparent;
