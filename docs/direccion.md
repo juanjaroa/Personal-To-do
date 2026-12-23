@@ -150,7 +150,12 @@ El texto debe mantener un contraste mínimo de 4,5:1 en ambos temas.
   archivos .json, así que ahí va como .txt con el mismo contenido; si no se puede
   compartir, se descarga); y con la app instalada en Android,
   Vinnie aparece como destino de Compartir para recibir una copia (por ejemplo,
-  desde WhatsApp, que no deja guardar el archivo en Descargas).
+  desde WhatsApp, que no deja guardar el archivo en Descargas). En la práctica,
+  compartir desde WhatsApp hacia Vinnie aún falla («no es una copia de Vinnie»);
+  el camino recomendado es guardar la copia en Drive o Archivos e importarla.
+- **Acerca de** (23 de diciembre de 2026): muestra la versión instalada y un botón
+  «Buscar actualizaciones» que pregunta al servidor sin esperar al navegador; si
+  hay una versión nueva, «Actualizar» la aplica y recarga.
 - Buscar es una pantalla propia, decidida el 18 de diciembre de 2026,
   para no añadir controles a las demás vistas: busca por título y notas sin
   distinguir tildes, en todas las tareas, con filtros por estado y proyecto y
