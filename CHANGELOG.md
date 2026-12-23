@@ -7,6 +7,12 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-22
+
+Nueva identidad visual, iconos de proyecto y una interfaz más coherente. No
+cambia el esquema de la base de datos: los proyectos existentes conservan su
+color y, sin icono, muestran una carpeta.
+
 ### Añadido
 
 - **Iconos de proyecto**: cada proyecto puede tener uno de 30 iconos, que se
@@ -14,51 +20,52 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
   del proyecto, en las tareas y en el selector de proyecto.
 - **Tarjetas de proyecto con acciones**: Añadir tarea y Editar, directamente
   desde la lista de proyectos.
+- **Icono de la app** con la paleta nueva: la V que es un check, en amarillo
+  sobre verde oscuro.
 
 ### Cambiado
 
-- **Colores**: nueva paleta (#063B00, #266210, #90B800 y #E1E100). En oscuro, fondo verde
-  oscuro, tonos derivados por luminosidad y acento amarillo.
-  Todos los textos mantienen un contraste mínimo de 4,5:1.
-- **Campos**: sin borde y en un verde más oscuro que el fondo.
-- **Foco**: una línea de 1 px casi transparente en todos los elementos.
-- **Añadir tarea**: el campo y el botón forman dos bloques unidos, como las
-  tarjetas de proyecto y sus acciones.
-- **Botones y controles**: en forma de píldora.
-- **Vencidas**: en una etiqueta vinotinto.
-- **Tema claro «papel»**: fondo neutro cálido, tarjetas blancas, títulos en
-  verde oscuro y acciones en verde.
-- **Prioridades**: en etiquetas de color; la baja, en gris pizarra para no
-  confundirse con los verdes del tema.
-- **Colores de proyecto**: paleta más luminosa, legible sobre los fondos verdes.
-  Los proyectos conservan el color elegido.
-- **Colores de proyecto**: la paleta sigue la referencia de iconos y colores:
-  rojo, naranja, ámbar, verde, azul, violeta, rosa y «Sin color».
-- **Selector de proyecto**: muestra el icono y el color de cada proyecto, también
-  en el filtro de Buscar.
-- **Selector de prioridad**: cada opción se ve como su etiqueta de color.
-- **Botones y campos**: todos los botones, chips y campos miden lo mismo y los
-  botones tienen más relleno lateral. El campo de tarea nueva usa el mismo radio
-  que los demás, y «Añadir» se ve desactivado mientras no hay texto.
-- **Buscar**: el texto de ejemplo ya no se parte en dos líneas en el móvil.
-- **Alineación**: todas las vistas y drawers comparten el mismo margen lateral;
-  títulos, botones, iconos, campos, tarjetas y separadores empiezan y terminan
-  en el mismo borde.
+- **Colores**: nueva paleta (#063B00, #266210, #90B800 y #E1E100). Tema oscuro
+  en verde oscuro con acento amarillo; tema claro «papel», con fondo neutro
+  cálido, tarjetas blancas, títulos en verde oscuro y acciones en verde. Todos
+  los textos mantienen un contraste mínimo de 4,5:1.
+- **Proyectos**: paleta de rojo, naranja, ámbar, verde, azul, violeta, rosa y
+  «Sin color» (el turquesa anterior se conserva en los proyectos que lo tenían).
+  El icono del mosaico va en el color del proyecto oscurecido y, en el tema
+  claro, el título del proyecto también.
 - **Tarjetas de proyecto**: todas de la misma altura; el nombre ocupa una línea
   y la descripción, como máximo dos.
-- **Selectores**: todos con la misma estética, también al desplegarse (menú
-  propio en lugar del nativo, con teclado: flechas, Inicio, Fin, Enter y Escape).
-- **Drawer con el teclado abierto**: sin la franja oscura que Chrome en Android
-  dejaba entre el drawer y el teclado.
-- **Eliminar y Descartar**: en rojo intenso.
-- **Títulos**: interlineado más corto; etiquetas de fecha vencida más bajas.
+- **Cabecera del proyecto**: mosaico más grande y título más contenido.
+- **Vencidas y prioridades**: en etiquetas de color (vencidas en vinotinto; la
+  prioridad baja, en gris pizarra para no confundirse con los verdes).
+- **Selectores**: todos con un menú propio y la misma estética, con teclado
+  (flechas, Inicio, Fin, Enter y Escape). El de proyecto muestra el icono y el
+  color de cada uno, también en Buscar; el de prioridad, cada opción como su
+  etiqueta.
+- **Botones, campos y chips**: misma altura y forma de píldora, botones con más
+  relleno lateral y campos sin borde. «Eliminar» y «Descartar» en rojo intenso.
+- **Añadir tarea**: el campo y el botón forman dos bloques unidos, y «Añadir»
+  se ve desactivado mientras no hay texto.
+- **Alineación**: todas las vistas y drawers comparten el mismo margen lateral.
+- **Foco**: una línea de 1 px casi transparente en todos los elementos.
 
 ### Corregido
 
 - **Drawers**: al abrirse ya no muestran el aro de foco en el botón de cerrar;
-  «Añadir tarea» desde un proyecto pone el cursor en el campo. El panel y su
-  botón de cerrar quedan en la misma posición en todas las vistas, y la página
-  de detrás no se desplaza mientras está abierto.
+  «Añadir tarea» desde un proyecto pone el cursor en el campo. El panel queda en
+  la misma posición en todas las vistas y la página de detrás no se desplaza.
+- **Drawer con el teclado abierto**: sin la franja oscura que Chrome en Android
+  dejaba entre el drawer y el teclado.
+- **Buscar**: el texto de ejemplo ya no se parte en dos líneas en el móvil.
+- **Crear tareas y proyectos** al abrir la app desde la red local (sin HTTPS):
+  los identificadores se generan también fuera de un contexto seguro.
+
+### Pendiente para próximas versiones
+
+- Papelera y pantalla de ajustes.
+- Drag and drop.
+- Autenticación con Supabase y sincronización entre dispositivos.
+- Notificaciones y recordatorios.
 
 ## [0.3.0] - 2026-12-18
 
@@ -213,6 +220,7 @@ en el dispositivo (IndexedDB) y la aplicación funciona sin conexión.
 - Autenticación con Supabase y sincronización entre dispositivos (v0.3–v0.4).
 - Notificaciones y recordatorios (v0.5).
 
+[0.4.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.4.0
 [0.3.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.3.0
 [0.2.1]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.2.1
 [0.2.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.2.0
