@@ -4,6 +4,8 @@ Aplicación PWA de productividad personal para gestionar tareas y proyectos,
 con funcionamiento offline. Cada tarea cumplida es una pequeña victoria.
 
 Antes de cambiar la interfaz, consulta la [dirección del producto](docs/direccion.md).
+El [diseño técnico del servidor](docs/diseno-tecnico.md) describe cómo llegarán
+las cuentas, la sincronización y las notificaciones.
 
 ## Estado
 
@@ -44,7 +46,7 @@ quitan sin tocarlos.
 ## Estructura
 
 ```
-docs/        # dirección del producto
+docs/        # dirección del producto y diseño técnico del servidor
 src/
   app/        # punto de entrada, router, layout y navegación
   domain/     # modelo y reglas de negocio (funciones puras)
