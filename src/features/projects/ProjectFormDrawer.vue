@@ -281,7 +281,7 @@ async function saveProject() {
   &:has(:checked) {
     /* Igual que el mosaico de ProjectIcon */
     background-color: oklch(from var(--project-color, var(--color-text-muted)) max(l, 0.76) c h);
-    color: var(--color-on-accent);
+    color: var(--project-tile-ink);
   }
 
   & .glyph {

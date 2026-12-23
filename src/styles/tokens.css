@@ -110,6 +110,17 @@
     --project-azul: #0285ff;
     --project-violeta: #924ff7;
     --project-rosa: #cc528a;
+
+    /*
+     * Cómo se aclara el color de un proyecto como texto o icono suelto en modo
+     * claro (luminosidad y croma de OKLCH, con l y c del color original). El
+     * fondo claro actual es verde medio, así que se aclara; un tema claro de
+     * fondo blanco lo oscurecería.
+     */
+    --project-ink-light-l: max(l, 0.95);
+    --project-ink-light-c: min(c, 0.08);
+    /* Icono sobre el mosaico de color */
+    --project-tile-ink: var(--p1);
   }
 
   [data-project-color='rojo'] { --project-color: var(--project-rojo); }

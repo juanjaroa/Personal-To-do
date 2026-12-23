@@ -32,7 +32,7 @@ withDefaults(defineProps<{ icon: ProjectIcon | null; tile?: boolean; size?: 'sm'
    * toda la paleta y con colores propios.
    */
   color: light-dark(
-    oklch(from var(--project-color, var(--color-text-muted)) max(l, 0.95) min(c, 0.08) h),
+    oklch(from var(--project-color, var(--color-text-muted)) var(--project-ink-light-l) var(--project-ink-light-c) h),
     oklch(from var(--project-color, var(--color-text-muted)) max(l, 0.85) c h)
   );
 
@@ -63,7 +63,7 @@ withDefaults(defineProps<{ icon: ProjectIcon | null; tile?: boolean; size?: 'sm'
      * claro neutro.
      */
     background-color: oklch(from var(--project-color, var(--color-text-muted)) max(l, 0.76) c h);
-    color: var(--color-on-accent);
+    color: var(--project-tile-ink);
   }
 }
 </style>
