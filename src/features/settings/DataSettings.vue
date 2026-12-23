@@ -9,7 +9,7 @@
  */
 import { onMounted, ref, useTemplateRef } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { backupRepository, type ImportResult, takeSharedBackup } from '@/data'
+import { backupRepository, type ImportResult, takeSharedBackup, trashRepository, useLiveQuery } from '@/data'
 import { BackupError, backupFileName, parseBackup } from '@/domain'
 import AppIcon from '@/shared/components/AppIcon.vue'
 import { useToast } from '@/shared/composables/useToast'
@@ -17,6 +17,7 @@ import { useToast } from '@/shared/composables/useToast'
 const toast = useToast()
 const route = useRoute()
 const router = useRouter()
+const { data: trashCount } = useLiveQuery(() => trashRepository.count(), 0)
 const fileInput = useTemplateRef<HTMLInputElement>('fileInput')
 const busy = ref(false)
 const error = ref('')
@@ -134,6 +135,14 @@ onMounted(async () => {
       </div>
       <p v-if="error" class="error" role="alert">{{ error }}</p>
     </div>
+    <div class="setting">
+      <RouterLink :to="{ name: 'trash' }" class="trash-link">
+        <AppIcon name="trash" />
+        Papelera<span v-if="trashCount" class="count">{{ trashCount }}</span>
+        <AppIcon name="chevron" class="chevron" />
+      </RouterLink>
+      <p class="help">Lo eliminado se puede restaurar durante 30 días.</p>
+    </div>
   </section>
 </template>
 
@@ -141,6 +150,24 @@ onMounted(async () => {
 /* Alineados con el texto, no a la derecha como en los formularios */
 .button-row {
   justify-content: flex-start;
+}
+
+.trash-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: var(--tap-target-min);
+  font-weight: var(--font-weight-medium);
+
+  & .count {
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-normal);
+  }
+
+  /* La flecha del desplegable, girada: «abre otra página» */
+  & .chevron {
+    rotate: -90deg;
+  }
 }
 
 .error {

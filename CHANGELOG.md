@@ -7,6 +7,12 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+### Añadido
+
+- **Papelera** en Ajustes > Datos: las tareas y los proyectos eliminados se
+  pueden restaurar durante 30 días, eliminar definitivamente o vaciar de una vez.
+  Pasados 30 días se borran solos.
+
 ## [0.5.3] - 2026-12-23
 
 Ajustes sin el botón flotante «Nueva tarea». No cambia el esquema de la base de
