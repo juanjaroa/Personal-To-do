@@ -21,6 +21,7 @@ watch(
 
 <template>
   <button
+    v-if="!route.meta.hideQuickAdd"
     type="button"
     class="fab"
     :class="{ 'mobile-only': route.meta.inlineComposer }"
