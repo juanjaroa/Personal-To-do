@@ -146,7 +146,9 @@ El texto debe mantener un contraste mínimo de 4,5:1 en ambos temas.
   combina: añade lo que falta, conserva lo más reciente (más versión o, a igualdad,
   modificado después) y nunca borra, por eso no pide confirmación. La copia incluye
   lo eliminado lógicamente y no incluye los datos de prueba. En pantallas táctiles,
-  exportar abre el menú Compartir del sistema; y con la app instalada en Android,
+  exportar abre el menú Compartir del sistema (Chrome para Android no comparte
+  archivos .json, así que ahí va como .txt con el mismo contenido; si no se puede
+  compartir, se descarga); y con la app instalada en Android,
   Vinnie aparece como destino de Compartir para recibir una copia (por ejemplo,
   desde WhatsApp, que no deja guardar el archivo en Descargas).
 - Buscar es una pantalla propia, decidida el 18 de diciembre de 2026,
