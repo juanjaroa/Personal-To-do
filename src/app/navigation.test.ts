@@ -18,6 +18,12 @@ describe('isSectionActive', () => {
     expect(isSectionActive(settings, '/hoy')).toBe(false)
   })
 
+  it('Ajustes no muestra el botón Nueva tarea; Hoy sí', () => {
+    const meta = (name: string) => routes.find((r) => r.name === name)?.meta
+    expect(meta('settings')?.hideQuickAdd).toBe(true)
+    expect(meta('today')?.hideQuickAdd).toBeUndefined()
+  })
+
   it('no confunde secciones con prefijos parecidos', () => {
     expect(isSectionActive(projects, '/proyectosx')).toBe(false)
     expect(isSectionActive(projects, '/hoy')).toBe(false)

@@ -5,6 +5,8 @@ declare module 'vue-router' {
     title?: string
     /** La vista incluye su propio campo de captura en escritorio. */
     inlineComposer?: boolean
+    /** Sin el botón flotante «Nueva tarea»: la vista no trata de tareas. */
+    hideQuickAdd?: boolean
   }
 }
 
@@ -45,7 +47,7 @@ export const routes: RouteRecordRaw[] = [
     path: '/ajustes',
     name: 'settings',
     component: () => import('@/features/settings/SettingsView.vue'),
-    meta: { title: 'Ajustes' },
+    meta: { title: 'Ajustes', hideQuickAdd: true },
   },
   // Solo en desarrollo: datos de prueba y vista previa del tema. En el build
   // de producción esta rama desaparece, y con ella la vista.

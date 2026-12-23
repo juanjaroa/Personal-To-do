@@ -7,6 +7,10 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+### Cambiado
+
+- **Ajustes**: ya no muestra el botón flotante «Nueva tarea».
+
 ## [0.5.2] - 2026-12-23
 
 Versión de la app y búsqueda de actualizaciones en Ajustes. No cambia el
