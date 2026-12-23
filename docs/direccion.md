@@ -43,6 +43,16 @@ dos bloques unidos con esquinas exteriores redondeadas, como las tarjetas de
 proyecto y sus acciones. Los desplegables son un menú propio (`SelectMenu`) para
 que todos se vean igual.
 
+**Alineación** (decidido el 22 de diciembre de 2026): un único margen lateral,
+`--page-gutter`, en vistas y drawers. Títulos, botones, iconos, campos, tarjetas
+y separadores empiezan y terminan en ese borde. Las filas de tareas sobresalen
+`--row-inset` para que su fondo respire, con el círculo y la fecha en el borde.
+Los botones discretos alinean su texto, no su caja.
+
+**Componentes compartidos**: un proyecto en línea se muestra siempre con
+`ProjectLabel`, se elige con `ProjectMenu`; una prioridad, con `PriorityBadge`
+y `PriorityMenu`; cualquier otro desplegable, con `SelectMenu`.
+
 **Foco** (decidido el 22 de diciembre de 2026): una línea de 1 px del color del
 texto al 22 % (`--focus-ring`), en todos los elementos. Es deliberadamente más
 discreta de lo que recomienda WCAG para el indicador de foco.

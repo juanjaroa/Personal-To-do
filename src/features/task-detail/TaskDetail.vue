@@ -4,7 +4,7 @@
  * cerrar, y el resto de campos en cuanto cambian.
  */
 import { computed, onBeforeUnmount, onMounted, reactive, ref, shallowRef, useTemplateRef, watch } from 'vue'
-import { isActive, TASK_PRIORITIES, type Task, type TaskChanges } from '@/domain'
+import { isActive, type Task, type TaskChanges } from '@/domain'
 import { projectRepository, taskRepository, useLiveQuery } from '@/data'
 import AppDrawer from '@/shared/components/AppDrawer.vue'
 import AppIcon from '@/shared/components/AppIcon.vue'
@@ -12,9 +12,8 @@ import DateMenu from '@/shared/components/DateMenu.vue'
 import LineField from '@/shared/components/LineField.vue'
 import { useAutoGrow } from '@/shared/composables/useAutoGrow'
 import { formatDateTime } from '@/shared/format'
-import { PRIORITY_LABELS } from '@/shared/labels'
 import ProjectMenu from '@/features/projects/ProjectMenu.vue'
-import SelectMenu from '@/shared/components/SelectMenu.vue'
+import PriorityMenu from '@/features/tasks/PriorityMenu.vue'
 import { useTaskActions } from '@/features/tasks/useTaskActions'
 import { useTaskDetail } from './useTaskDetail'
 
@@ -22,7 +21,6 @@ const { openTaskId, closeTask } = useTaskDetail()
 const { complete, reactivate, archive, remove } = useTaskActions()
 
 const { data: projects } = useLiveQuery(() => projectRepository.all(), [])
-const priorityOptions = TASK_PRIORITIES.map((p) => ({ value: p, label: PRIORITY_LABELS[p] }))
 const { data: liveTask, loading } = useLiveQuery(
   () => (openTaskId.value ? taskRepository.get(openTaskId.value) : undefined),
   undefined,
@@ -179,11 +177,9 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', onHidden)
         />
 
         <label for="task-priority">Prioridad</label>
-        <SelectMenu
+        <PriorityMenu
           id="task-priority"
           :model-value="task.priority"
-          :options="priorityOptions"
-          label="Prioridad"
           @update:model-value="update({ priority: $event })"
         />
 
@@ -286,7 +282,8 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', onHidden)
   display: flex;
   justify-content: space-between;
   gap: var(--space-2);
-  margin-inline: calc(-1 * var(--space-3));
+  /* «Archivar» es discreto: su texto, no su caja, se alinea con el contenido */
+  margin-inline-start: calc(-1 * var(--space-3));
 }
 
 .meta {

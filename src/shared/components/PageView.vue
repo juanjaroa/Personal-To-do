@@ -25,7 +25,7 @@ defineProps<{ title: string; subtitle?: string }>()
 .page {
   display: grid;
   gap: var(--space-6);
-  padding: var(--space-5) var(--space-3);
+  padding: var(--space-5) var(--page-gutter);
   /* Espacio para que el botón flotante no tape el final del contenido */
   padding-block-end: calc(var(--space-6) + 4.5rem);
   max-inline-size: var(--content-width);
@@ -38,7 +38,6 @@ defineProps<{ title: string; subtitle?: string }>()
   align-items: end;
   justify-content: space-between;
   gap: var(--space-3);
-  padding-inline: var(--space-3);
 }
 
 .heading {

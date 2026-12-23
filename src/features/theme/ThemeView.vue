@@ -65,7 +65,6 @@ const modes: { value: ColorMode; label: string }[] = [
 .group {
   display: grid;
   gap: var(--space-4);
-  padding-inline: var(--space-3);
 
   & h2 {
     font-size: var(--font-size-xl);

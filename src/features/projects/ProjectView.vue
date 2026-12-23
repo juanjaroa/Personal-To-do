@@ -129,13 +129,11 @@ async function remove(mode: ProjectDeletionMode) {
 }
 
 .description {
-  padding-inline: var(--space-3);
   color: var(--color-text-muted);
   white-space: pre-line;
 }
 
 .completed-count {
-  padding-inline: var(--space-3);
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
 }

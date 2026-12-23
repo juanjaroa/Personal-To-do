@@ -19,6 +19,7 @@ import AppIcon from '@/shared/components/AppIcon.vue'
 import LineField from '@/shared/components/LineField.vue'
 import PageView from '@/shared/components/PageView.vue'
 import SelectMenu from '@/shared/components/SelectMenu.vue'
+import ProjectMenu from '@/features/projects/ProjectMenu.vue'
 import { SORT_ORDER_LABELS, STATUS_FILTER_LABELS } from '@/shared/labels'
 import TaskList from '@/features/tasks/TaskList.vue'
 
@@ -80,11 +81,6 @@ const order = computed<SortOrder>({
 /** Valor del selector: '' = todos, 'sin-proyecto' o el id de un proyecto. */
 const statusOptions = STATUS_FILTERS.map((s) => ({ value: s, label: STATUS_FILTER_LABELS[s] }))
 const orderOptions = SORT_ORDERS.map((o) => ({ value: o, label: SORT_ORDER_LABELS[o] }))
-const projectOptions = computed(() => [
-  { value: ANY_PROJECT, label: 'Todos' },
-  { value: NO_PROJECT, label: 'Sin proyecto' },
-  ...projects.value.map((p) => ({ value: p.id, label: p.name })),
-])
 
 const project = computed<string>({
   get: () => param('proyecto') ?? ANY_PROJECT,
@@ -163,7 +159,15 @@ onMounted(async () => {
       </div>
       <div class="field">
         <label for="search-project">Proyecto</label>
-        <SelectMenu id="search-project" v-model="project" :options="projectOptions" label="Proyecto" />
+        <ProjectMenu
+          id="search-project"
+          variant="field"
+          :model-value="project"
+          :projects="projects"
+          :none-value="NO_PROJECT"
+          :any-option="{ value: ANY_PROJECT, label: 'Todos' }"
+          @update:model-value="project = $event ?? ANY_PROJECT"
+        />
       </div>
       <div class="field">
         <label for="search-order">Ordenar por</label>
@@ -191,7 +195,6 @@ onMounted(async () => {
 <style scoped>
 .search {
   position: relative;
-  margin-inline: var(--space-3);
 }
 
 .search-icon {
@@ -229,6 +232,5 @@ onMounted(async () => {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
   gap: var(--space-3);
-  margin-inline: var(--space-3);
 }
 </style>

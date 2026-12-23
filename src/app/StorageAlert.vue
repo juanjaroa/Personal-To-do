@@ -54,7 +54,7 @@ function retry() {
   background-color: var(--color-surface);
 
   @media (width < 48rem) {
-    margin-inline: var(--space-3);
+    margin-inline: var(--page-gutter);
   }
 
   & h2 {

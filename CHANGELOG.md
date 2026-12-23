@@ -29,7 +29,12 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - **Prioridades**: en etiquetas de color.
 - **Colores de proyecto**: paleta más luminosa, legible sobre los fondos verdes.
   Los proyectos conservan el color elegido.
-- **Selector de proyecto**: muestra el icono y el color de cada proyecto.
+- **Selector de proyecto**: muestra el icono y el color de cada proyecto, también
+  en el filtro de Buscar.
+- **Selector de prioridad**: cada opción se ve como su etiqueta de color.
+- **Alineación**: todas las vistas y drawers comparten el mismo margen lateral;
+  títulos, botones, iconos, campos, tarjetas y separadores empiezan y terminan
+  en el mismo borde.
 - **Tarjetas de proyecto**: todas de la misma altura; el nombre ocupa una línea
   y la descripción, como máximo dos.
 - **Selectores**: todos con la misma estética, también al desplegarse (menú

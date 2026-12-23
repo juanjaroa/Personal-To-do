@@ -46,7 +46,7 @@ function projectOf(task: Task) {
   display: flex;
   align-items: baseline;
   gap: var(--space-2);
-  padding: 0 var(--space-3) var(--space-2);
+  padding-block-end: var(--space-2);
   border-block-end: 1px solid var(--color-border);
   font-size: var(--font-size-md);
 
@@ -66,6 +66,7 @@ function projectOf(task: Task) {
 }
 
 .rows {
+  margin-inline: calc(-1 * var(--row-inset));
   padding-block-start: var(--space-1);
 }
 </style>
