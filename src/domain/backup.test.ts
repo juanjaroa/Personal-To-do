@@ -24,6 +24,15 @@ describe('copia de seguridad', () => {
     expect(parsed.projects[0]!.icon).toBeNull()
   })
 
+  it('lee copias con marca BOM o espacios alrededor', () => {
+    const backup = sample()
+    expect(parseBackup('\uFEFF' + JSON.stringify(backup) + '\n')).toEqual(backup)
+  })
+
+  it('avisa si el archivo está vacío', () => {
+    expect(() => parseBackup('  ')).toThrow('vacío')
+  })
+
   it('rechaza archivos que no son copias de Vinnie', () => {
     expect(() => parseBackup('no es json')).toThrow(BackupError)
     expect(() => parseBackup('{"app":"otra","format":1}')).toThrow('no es una copia de Vinnie')

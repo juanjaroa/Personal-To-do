@@ -27,17 +27,7 @@ async function exportData() {
   try {
     const backup = await backupRepository.export()
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' })
-    const file = new File([blob], backupFileName(), { type: 'application/json' })
-    // En pantallas táctiles, el menú Compartir lleva la copia directo a WhatsApp, Drive…
-    if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
-      try {
-        await navigator.share({ files: [file], title: 'Copia de Vinnie' })
-      } catch (e) {
-        if (e instanceof DOMException && e.name === 'AbortError') return // cancelado
-        throw e
-      }
-      return
-    }
+    if (matchMedia('(pointer: coarse)').matches && (await shareBackup(blob))) return
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
@@ -49,6 +39,28 @@ async function exportData() {
     error.value = 'No se pudo exportar la copia. Inténtalo de nuevo.'
   } finally {
     busy.value = false
+  }
+}
+
+/**
+ * En pantallas táctiles, el menú Compartir lleva la copia directo a WhatsApp,
+ * Drive… Chrome para Android no deja compartir archivos .json, así que se
+ * prueba también como texto (.txt, con el mismo contenido; la importación lo
+ * acepta). Devuelve false si no se pudo compartir: entonces se descarga.
+ */
+async function shareBackup(blob: Blob): Promise<boolean> {
+  const name = backupFileName()
+  const candidates = [
+    new File([blob], name, { type: 'application/json' }),
+    new File([blob], name.replace(/\.json$/, '.txt'), { type: 'text/plain' }),
+  ]
+  const file = candidates.find((f) => navigator.canShare?.({ files: [f] }))
+  if (!file) return false
+  try {
+    await navigator.share({ files: [file], title: 'Copia de Vinnie' })
+    return true
+  } catch (e) {
+    return e instanceof DOMException && e.name === 'AbortError' // cancelado: no descargar
   }
 }
 
@@ -115,7 +127,7 @@ onMounted(async () => {
         <input
           ref="fileInput"
           type="file"
-          accept="application/json,.json,application/octet-stream,text/plain"
+          accept="application/json,.json,application/octet-stream,text/plain,.txt"
           hidden
           @change="importFile"
         />

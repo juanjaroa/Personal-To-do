@@ -99,11 +99,14 @@ const INVALID = 'El archivo no es una copia de Vinnie.'
 
 /** Lee y valida el contenido de un archivo de copia. */
 export function parseBackup(text: string): Backup {
+  // Algunas apps añaden una marca BOM o espacios al pasar el archivo
+  const content = text.replace(/^\uFEFF/, '').trim()
+  if (content === '') throw new BackupError('El archivo está vacío.')
   let data: unknown
   try {
-    data = JSON.parse(text)
+    data = JSON.parse(content)
   } catch {
-    throw new BackupError(INVALID)
+    throw new BackupError('El archivo no es una copia de Vinnie: su contenido no se puede leer.')
   }
   if (!isObject(data) || data.app !== 'vinnie' || !Number.isInteger(data.format)) {
     throw new BackupError(INVALID)
