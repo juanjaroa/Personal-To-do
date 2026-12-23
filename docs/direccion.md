@@ -94,8 +94,8 @@ color hasta llegar a 4,5:1 (mosaico con luminosidad 0,76 o más; texto en oscuro
 30 del set Lucide (`@lucide/vue`, licencia ISC), elegidos en el formulario con una
 rejilla, junto a los círculos de color. Sin icono elegido se muestra la carpeta.
 
-- **Mosaico**: cuadrado redondeado del color del proyecto con el icono oscuro
-  encima. Va en las tarjetas de Proyectos, la cabecera del proyecto y el selector.
+- **Mosaico**: cuadrado redondeado del color del proyecto con el icono encima
+  en el mismo color oscurecido (mismo tono y croma, luminosidad 0,26). Va en las tarjetas de Proyectos, la cabecera del proyecto y el selector.
 - **Tarjetas de Proyectos**: mosaico, nombre y descripción o pendientes; debajo,
   dos acciones separadas, **Añadir tarea** y **Editar**, en el color del proyecto.
 - **Filas de tareas y selector de proyecto**: icono pequeño en el color del

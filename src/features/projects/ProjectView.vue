@@ -124,14 +124,14 @@ async function remove(mode: ProjectDeletionMode) {
 </template>
 
 <style scoped>
-/* Título del proyecto más contenido que el de las secciones: 20 px en móvil, 24 en escritorio */
+/* Título del proyecto más contenido que el de las secciones: 24 px en móvil, 28 en escritorio */
 .project-page :deep(h1) {
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   line-height: 1;
   letter-spacing: -0.01em;
 
   @media (width >= 48rem) {
-    font-size: var(--font-size-xl);
+    font-size: 1.75rem;
   }
 }
 

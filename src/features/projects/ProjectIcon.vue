@@ -63,7 +63,7 @@ withDefaults(defineProps<{ icon: ProjectIcon | null; tile?: boolean; size?: 'sm'
      * claro neutro.
      */
     background-color: oklch(from var(--project-color, var(--color-text-muted)) max(l, 0.76) c h);
-    color: var(--project-tile-ink);
+    color: oklch(from var(--project-color, var(--color-text-muted)) var(--project-tile-ink-l) c h);
   }
 }
 </style>

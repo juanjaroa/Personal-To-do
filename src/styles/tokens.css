@@ -119,8 +119,12 @@
      */
     --project-ink-light-l: min(l, 0.5);
     --project-ink-light-c: c;
-    /* Icono sobre el mosaico de color */
-    --project-tile-ink: var(--p1);
+    /*
+     * Icono sobre el mosaico: el mismo color del proyecto, oscurecido a esta
+     * luminosidad (mismo tono y croma, solo cambia L). Con 0,26 todos los
+     * colores de la paleta y los propios superan 4,5:1 sobre su mosaico.
+     */
+    --project-tile-ink-l: 0.26;
   }
 
   [data-project-color='rojo'] { --project-color: var(--project-rojo); }
