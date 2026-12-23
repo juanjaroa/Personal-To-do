@@ -7,6 +7,20 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-23
+
+Corrige la copia de los datos en Android. No cambia el esquema de la base de
+datos.
+
+### Corregido
+
+- **Exportar en Android**: ya no falla. Chrome para Android no comparte archivos
+  .json, así que la copia se comparte como .txt (con el mismo contenido) y, si no
+  se puede compartir, se descarga.
+- **Importar una copia recibida por WhatsApp**: se aceptan los archivos que llegan
+  con caracteres invisibles al principio, y los errores indican si el archivo está
+  vacío o no se puede leer.
+
 ## [0.5.0] - 2026-12-22
 
 Copia de los datos: exportar e importar, también compartiéndola desde y hacia
@@ -279,6 +293,7 @@ en el dispositivo (IndexedDB) y la aplicación funciona sin conexión.
 - Autenticación con Supabase y sincronización entre dispositivos (v0.3–v0.4).
 - Notificaciones y recordatorios (v0.5).
 
+[0.5.1]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.5.1
 [0.5.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.5.0
 [0.4.3]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.4.3
 [0.4.2]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.4.2
