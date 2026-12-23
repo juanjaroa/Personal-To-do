@@ -101,9 +101,15 @@ Principios:
 | `push_subscriptions` | Suscripción Web Push de cada dispositivo |
 | `notifications` | Historial de avisos: tipo, tareas incluidas, fecha prevista, `created_at`, `read_at`, `delivered_at`. Se conserva **90 días** |
 
+- **Dónde está**: schema `vinnie`, más `vinnie_private` para las funciones
+  internas (hook, triggers), que no se expone. Migraciones en
+  [`supabase/migrations/`](../supabase/migrations/); resumen en
+  [`supabase/README.md`](../supabase/README.md).
 - **`seq`** es un contador del servidor que aumenta con cada cambio. Permite
   pedir «todo lo que cambió desde la última vez» sin depender de los relojes de
-  los dispositivos.
+  los dispositivos. Toda escritura de un usuario en las tablas sincronizables
+  toma un candado por usuario (`pg_advisory_xact_lock`), para que esa consulta
+  no se salte cambios de transacciones aún abiertas.
 - **Administración**: el usuario administrador se marca en la propia cuenta.
   Solo él puede crear y revocar invitaciones.
 
@@ -314,7 +320,7 @@ Cada fase se puede publicar y probar por separado:
 
 | Fase | Contenido | Versión orientativa |
 |---|---|---|
-| 0 | Proyecto en Supabase y Resend, esquema, reglas por fila y entornos de prueba y producción | (sin cambios visibles) |
+| 0 | **Hecha** (22 de diciembre de 2026): schema, tablas, reglas por fila, invitaciones y hook. Resend pasa a la fase 1 | (sin cambios visibles) |
 | 1 | Cuentas: invitaciones, los tres métodos, inicio y cierre de sesión, subida de los datos locales | 0.8 |
 | 2 | Sincronización básica: Dexie v2, cola, envío y recepción, indicadores | 0.9 |
 | 3 | Conflictos por campo, papelera sincronizada y borrado definitivo en el servidor | 0.10 |
