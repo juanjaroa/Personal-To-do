@@ -7,6 +7,11 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+### Añadido
+
+- **Resumen del día** en Hoy: bajo la fecha, cuántas tareas has hecho hoy y
+  cuántas están vencidas; cada cifra lleva a su lista.
+
 ## [0.6.0] - 2026-12-23
 
 Papelera para restaurar lo eliminado. No cambia el esquema de la base de datos.
