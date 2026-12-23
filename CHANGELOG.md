@@ -7,6 +7,20 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-22
+
+Copia de los datos: exportar e importar, también compartiéndola desde y hacia
+otras apps como WhatsApp. No cambia el esquema de la base de datos.
+
+### Añadido
+
+- **Copia de los datos**: en Ajustes se puede exportar una copia de tareas y
+  proyectos a un archivo e importarla en este u otro dispositivo. Al importar se
+  añade lo que falta y se conserva lo más reciente, sin borrar nada.
+- **Compartir la copia**: en el móvil, exportar abre el menú Compartir para
+  enviarla por WhatsApp, correo o Drive. En Android, con la app instalada, una
+  copia recibida se importa compartiéndola con Vinnie.
+
 ## [0.4.3] - 2026-12-22
 
 Acciones de las tarjetas de proyecto en el tono del proyecto. No cambia el
@@ -265,6 +279,7 @@ en el dispositivo (IndexedDB) y la aplicación funciona sin conexión.
 - Autenticación con Supabase y sincronización entre dispositivos (v0.3–v0.4).
 - Notificaciones y recordatorios (v0.5).
 
+[0.5.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.5.0
 [0.4.3]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.4.3
 [0.4.2]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.4.2
 [0.4.1]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.4.1

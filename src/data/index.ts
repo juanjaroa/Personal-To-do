@@ -1,4 +1,6 @@
+export { backupRepository, type ImportResult } from './backup'
 export { db } from './db'
+export { takeSharedBackup } from './sharedBackup'
 export { EntityNotFoundError } from './errors'
 export { projectRepository } from './projects'
 export { type CompletedTask, taskRepository } from './tasks'
