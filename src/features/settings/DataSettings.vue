@@ -112,8 +112,8 @@ onMounted(async () => {
       <p class="help">
         Tus tareas solo se guardan en este dispositivo. Exporta una copia de vez en cuando y guárdala
         en un lugar seguro; al importarla se añade lo que falte y se conserva lo más reciente, sin
-        borrar nada. En Android, con Vinnie instalada, también puedes compartir el archivo desde
-        WhatsApp u otra app y elegir Vinnie.
+        borrar nada. Para pasarla a otro dispositivo, guárdala en Drive o en Archivos e impórtala
+        desde allí.
       </p>
       <div class="button-row">
         <button type="button" class="btn" :aria-disabled="busy" @click="!busy && exportData()">

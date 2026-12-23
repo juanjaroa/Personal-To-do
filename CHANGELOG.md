@@ -7,6 +7,21 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-23
+
+Versión de la app y búsqueda de actualizaciones en Ajustes. No cambia el
+esquema de la base de datos.
+
+### Añadido
+
+- **Acerca de** en Ajustes: muestra la versión de la app y permite buscar
+  actualizaciones y aplicarlas desde allí.
+
+### Cambiado
+
+- **Copia de los datos**: la ayuda recomienda guardar la copia en Drive o
+  Archivos para pasarla a otro dispositivo.
+
 ## [0.5.1] - 2026-12-23
 
 Corrige la copia de los datos en Android. No cambia el esquema de la base de
@@ -293,6 +308,7 @@ en el dispositivo (IndexedDB) y la aplicación funciona sin conexión.
 - Autenticación con Supabase y sincronización entre dispositivos (v0.3–v0.4).
 - Notificaciones y recordatorios (v0.5).
 
+[0.5.2]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.5.2
 [0.5.1]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.5.1
 [0.5.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.5.0
 [0.4.3]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.4.3
