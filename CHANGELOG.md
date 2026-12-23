@@ -7,6 +7,11 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-22
+
+Acciones de las tarjetas de proyecto en el tono del proyecto. No cambia el
+esquema de la base de datos.
+
 ### Cambiado
 
 - **Tarjetas de proyecto**: «Añadir tarea» y «Editar» usan el mismo tono que el
@@ -260,6 +265,7 @@ en el dispositivo (IndexedDB) y la aplicación funciona sin conexión.
 - Autenticación con Supabase y sincronización entre dispositivos (v0.3–v0.4).
 - Notificaciones y recordatorios (v0.5).
 
+[0.4.3]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.4.3
 [0.4.2]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.4.2
 [0.4.1]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.4.1
 [0.4.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.4.0
