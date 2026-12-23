@@ -201,10 +201,16 @@ async function saveProject() {
   font-weight: var(--font-weight-bold);
 }
 
+/*
+ * Rejillas de color e icono: la primera columna empieza en el borde izquierdo
+ * del contenido y la última termina en el derecho, como los campos y botones.
+ */
 .choices {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+  --choice-size: 2.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--choice-size));
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-1);
   margin: 0;
   padding: 0;
   border: 0;
@@ -229,11 +235,16 @@ async function saveProject() {
 }
 
 /* Círculos de color: el elegido lleva un anillo del color de acento */
+/* Los 9 colores caben en una fila en un móvil */
+.colors {
+  --choice-size: 2.5rem;
+}
+
 .swatch {
   display: grid;
   place-items: center;
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
+  inline-size: var(--choice-size);
+  block-size: var(--choice-size);
   border-radius: var(--radius-full);
 
   &:has(:checked) {
@@ -256,8 +267,8 @@ async function saveProject() {
 .icon-choice {
   display: grid;
   place-items: center;
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
+  inline-size: var(--choice-size);
+  block-size: var(--choice-size);
   border-radius: var(--radius-md);
   color: var(--color-text);
 

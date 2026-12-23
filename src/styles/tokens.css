@@ -177,6 +177,17 @@
     /* ---------- Layout ---------- */
     --sidebar-width: 14rem;
     --content-width: 44rem;
+    /*
+     * Margen lateral de las vistas: títulos, botones, campos, tarjetas y
+     * separadores empiezan y terminan en este borde.
+     */
+    --page-gutter: 1.5rem;
+    /*
+     * Las filas de tareas sobresalen este tanto del margen para que su fondo al
+     * pasar el ratón respire, mientras el círculo y la fecha quedan alineados
+     * con el resto del contenido.
+     */
+    --row-inset: 0.75rem;
     --bottom-nav-height: 4rem;
     --drawer-width: 26rem;
 

@@ -65,6 +65,12 @@ function onClose() {
   inline-size: 100%;
   max-inline-size: none;
   max-block-size: 85dvb;
+  /*
+   * Desplaza el drawer entero (con la cabecera fija) y no solo el cuerpo: así
+   * la barra de desplazamiento, donde ocupa espacio, no estrecha el cuerpo
+   * respecto a la cabecera y ambos comparten el mismo borde derecho.
+   */
+  overflow-y: auto;
   margin: 0;
   padding: 0 0 env(safe-area-inset-bottom);
   border: 0;
@@ -147,7 +153,11 @@ function onClose() {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-4) var(--space-4) var(--space-2);
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  padding: var(--space-4) var(--page-gutter) var(--space-2);
+  background-color: var(--color-surface-raised);
 }
 
 .drawer-title {
@@ -155,6 +165,8 @@ function onClose() {
 }
 
 .close-button {
+  /* El icono, no el área táctil, se alinea con el borde del contenido */
+  margin-inline-end: calc((var(--tap-target-min) - 1.25em) / -2);
   display: grid;
   place-items: center;
   inline-size: var(--tap-target-min);
@@ -172,7 +184,6 @@ function onClose() {
 }
 
 .drawer-body {
-  overflow-y: auto;
-  padding: var(--space-2) var(--space-4) var(--space-5);
+  padding: var(--space-2) var(--page-gutter) var(--space-5);
 }
 </style>

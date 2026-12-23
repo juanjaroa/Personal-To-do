@@ -70,7 +70,6 @@ onMounted(refresh)
 .panel {
   display: grid;
   gap: var(--space-3);
-  margin-inline: var(--space-3);
   padding: var(--space-4);
   border: 1px dashed var(--color-border-strong);
   border-radius: var(--radius-lg);

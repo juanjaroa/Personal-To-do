@@ -82,7 +82,6 @@ const days = computed(() => {
   display: flex;
   gap: var(--space-1);
   justify-self: start;
-  margin-inline: var(--space-3);
   padding: var(--space-1);
   border-radius: var(--radius-control);
   background-color: var(--color-surface-hover);
