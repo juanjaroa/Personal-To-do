@@ -41,6 +41,12 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/features/search/SearchView.vue'),
     meta: { title: 'Buscar' },
   },
+  {
+    path: '/ajustes',
+    name: 'settings',
+    component: () => import('@/features/settings/SettingsView.vue'),
+    meta: { title: 'Ajustes' },
+  },
   // Solo en desarrollo: datos de prueba y vista previa del tema. En el build
   // de producción esta rama desaparece, y con ella la vista.
   ...(import.meta.env.DEV
@@ -58,6 +64,7 @@ export const routes: RouteRecordRaw[] = [
   { path: '/completed', redirect: { name: 'done' } },
   { path: '/archived', redirect: { name: 'done', query: { ver: 'archivadas' } } },
   { path: '/projects', redirect: { name: 'projects' } },
+  { path: '/settings', redirect: { name: 'settings' } },
   { path: '/projects/:id', redirect: (to) => ({ name: 'project', params: { id: to.params.id } }) },
   { path: '/:pathMatch(.*)*', redirect: { name: 'today' } },
 ]

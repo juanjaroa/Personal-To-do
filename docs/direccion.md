@@ -16,8 +16,8 @@ renombra**: las tareas guardadas dejarían de estar accesibles.
 
 ## Icono
 
-Una «V» que también es un check: un solo trazo blanco, con el brazo derecho más
-largo, sobre verde. El original es `public/favicon.svg`; los PNG de `public/` se
+Una «V» que también es un check: un solo trazo amarillo P4, con el brazo derecho
+más largo, sobre verde P1 (desde la v0.4.0). El original es `public/favicon.svg`; los PNG de `public/` se
 generan a partir de él.
 
 ## Color
@@ -75,7 +75,9 @@ táctiles) y radio (`--radius-field`). Los botones con texto usan
 
 **Componentes compartidos**: un proyecto en línea se muestra siempre con
 `ProjectLabel`, se elige con `ProjectMenu`; una prioridad, con `PriorityBadge`
-y `PriorityMenu`; cualquier otro desplegable, con `SelectMenu`.
+y `PriorityMenu`; cualquier otro desplegable, con `SelectMenu`. Para elegir
+entre pocas opciones a la vista (como el tema), `SegmentedControl`: radios
+reales con el aspecto de las pestañas de Hechas.
 
 **Foco** (decidido el 22 de diciembre de 2026): una línea de 1 px del color del
 texto al 22 % (`--focus-ring`), en todos los elementos. Es deliberadamente más
@@ -134,11 +136,15 @@ El texto debe mantener un contraste mínimo de 4,5:1 en ambos temas.
 - Pantalla principal por fecha: Vencidas, Hoy, Próximas y Sin fecha. Los grupos
   vacíos no se muestran.
 - Las tareas nuevas aparecen al momento en Hoy, sin pasos intermedios.
-- Cuatro secciones: Hoy, Proyectos, Hechas (que incluye las archivadas) y
-  Buscar. Buscar es una pantalla propia, decidida el 18 de diciembre de 2026,
+- Cinco secciones: Hoy, Proyectos, Hechas (que incluye las archivadas), Buscar
+  y Ajustes. Ajustes (22 de diciembre de 2026) guarda preferencias del
+  dispositivo; por ahora, el tema: Claro, Oscuro o Sistema.
+- Buscar es una pantalla propia, decidida el 18 de diciembre de 2026,
   para no añadir controles a las demás vistas: busca por título y notas sin
   distinguir tildes, en todas las tareas, con filtros por estado y proyecto y
   orden por fecha, prioridad o modificación.
+- Los proyectos se ordenan alfabéticamente en español: las letras con tilde van
+  con su letra y los números por su valor.
 - Listas de una columna: círculo para completar, texto para abrir el detalle y
   fecha para cambiarla.
 - El detalle se guarda solo y el borrador de una tarea nueva se conserva.
