@@ -32,6 +32,10 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - **Selector de proyecto**: muestra el icono y el color de cada proyecto, también
   en el filtro de Buscar.
 - **Selector de prioridad**: cada opción se ve como su etiqueta de color.
+- **Botones y campos**: todos los botones, chips y campos miden lo mismo y los
+  botones tienen más relleno lateral. El campo de tarea nueva usa el mismo radio
+  que los demás, y «Añadir» se ve desactivado mientras no hay texto.
+- **Buscar**: el texto de ejemplo ya no se parte en dos líneas en el móvil.
 - **Alineación**: todas las vistas y drawers comparten el mismo margen lateral;
   títulos, botones, iconos, campos, tarjetas y separadores empiezan y terminan
   en el mismo borde.

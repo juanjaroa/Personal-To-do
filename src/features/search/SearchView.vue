@@ -138,7 +138,7 @@ onMounted(async () => {
         ref="field"
         v-model="query"
         class="input search-input"
-        placeholder="Buscar en títulos y notas"
+        placeholder="Buscar tareas"
         enterkeyhint="search"
       />
       <button

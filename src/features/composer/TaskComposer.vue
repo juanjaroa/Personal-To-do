@@ -52,7 +52,13 @@ function onFocusOut(event: FocusEvent) {
   errorMessage.value = ''
 }
 
-const save = () => pendingSave.run(addTask)
+/** Sin título no hay nada que añadir: el botón se ve desactivado y Enter no hace nada */
+const canAdd = computed(() => progress.value === 'idle' && draft.title.trim() !== '')
+
+function save() {
+  if (!draft.title.trim()) return
+  pendingSave.run(addTask)
+}
 
 async function addTask() {
   errorMessage.value = ''
@@ -99,7 +105,7 @@ async function addTask() {
         :aria-describedby="errorMessage ? `${id}-error` : undefined"
       />
       <!-- aria-disabled y no disabled: el botón conserva el foco y no se cierran las opciones -->
-      <button type="submit" class="add-button" :aria-disabled="progress !== 'idle'">
+      <button type="submit" class="add-button" :aria-disabled="!canAdd">
         <AppIcon name="plus" />
         {{ progress === 'idle' ? 'Añadir' : 'Guardando…' }}
       </button>
@@ -148,11 +154,11 @@ async function addTask() {
   background-color: var(--color-field);
 }
 
+/* Mismo alto y radio exterior que los demás campos (.input) */
 .title-input {
-  --line-field-height: 2.75rem;
   padding-inline: var(--space-4);
   border: 0;
-  border-radius: var(--radius-lg) var(--radius-sm) var(--radius-sm) var(--radius-lg);
+  border-radius: var(--radius-field) var(--radius-sm) var(--radius-sm) var(--radius-field);
 
   &:focus-visible {
     outline-offset: 0;
@@ -168,9 +174,9 @@ async function addTask() {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding-inline: var(--space-4);
+  padding-inline: var(--button-padding-inline);
   border: 0;
-  border-radius: var(--radius-sm) var(--radius-lg) var(--radius-lg) var(--radius-sm);
+  border-radius: var(--radius-sm) var(--radius-field) var(--radius-field) var(--radius-sm);
   color: var(--color-accent-text);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
@@ -189,7 +195,9 @@ async function addTask() {
   }
 
   &[aria-disabled='true'] {
+    color: var(--color-text-muted);
     opacity: 0.6;
+    cursor: not-allowed;
   }
 }
 

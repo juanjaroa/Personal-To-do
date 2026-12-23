@@ -145,6 +145,8 @@
     --space-5: 1.5rem;
     --space-6: 2rem;
     --control-height: 2.5rem;
+    /* Relleno lateral de todos los botones con texto */
+    --button-padding-inline: 1.25rem;
     --row-height: 3.25rem;
 
     /* Área táctil mínima independiente de la densidad */

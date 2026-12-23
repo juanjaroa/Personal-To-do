@@ -55,5 +55,17 @@ defineExpose({ focus: () => field.value?.focus() })
   padding-block: calc((var(--line-field-height) - 1lh) / 2 - 1px);
   line-height: var(--line-height);
   resize: none;
+
+  /* En pantallas táctiles, el mismo alto que los demás campos y botones */
+  @media (pointer: coarse) {
+    --line-field-height: var(--tap-target-min);
+  }
+
+  /* El texto de ejemplo ocupa una sola línea, con puntos suspensivos si no cabe */
+  &::placeholder {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 </style>

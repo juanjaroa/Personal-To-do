@@ -144,10 +144,11 @@ function onKeydown(event: KeyboardEvent) {
     color: var(--color-text-muted);
   }
 
+  /* Chips del composer: mismo alto que campos y botones */
   &.chip {
-    min-block-size: 2.25rem;
+    min-block-size: var(--control-height);
     max-inline-size: 12rem;
-    padding-inline: var(--space-3);
+    padding-inline: var(--space-4);
     border-radius: var(--radius-control);
     font-size: var(--font-size-sm);
   }
