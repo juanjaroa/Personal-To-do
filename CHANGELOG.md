@@ -7,6 +7,17 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+### Añadido
+
+- **Ajustes**: nueva sección con el tema de la app (Claro, Oscuro o Sistema),
+  que se guarda en el dispositivo.
+
+### Corregido
+
+- **Orden de proyectos**: los nombres que empiezan por una letra con tilde ya
+  no aparecen después de la Z; mayúsculas, minúsculas y números se ordenan como
+  se espera.
+
 ## [0.4.0] - 2026-12-22
 
 Nueva identidad visual, iconos de proyecto y una interfaz más coherente. No
