@@ -24,7 +24,6 @@ const name = useId()
       <input
         v-model="model"
         type="radio"
-        class="visually-hidden"
         :name="name"
         :value="option.value"
       />
@@ -49,6 +48,7 @@ const name = useId()
 }
 
 .segment {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -63,6 +63,16 @@ const name = useId()
 
   &:hover {
     color: var(--color-text);
+  }
+
+  /*
+   * Radio oculto pero enfocable. No se usa .visually-hidden: deja de ocultar
+   * con el foco (pensada para enlaces de salto) y el radio aparecería al elegir.
+   */
+  & input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
   }
 
   &:has(:checked) {
