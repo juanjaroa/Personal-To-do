@@ -17,8 +17,8 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ### Cambiado
 
-- **Colores**: nueva paleta (#063B00, #266210, #90B800 y #E1E100). Fondo verde
-  oscuro en ambos modos, tonos derivados por luminosidad y acento amarillo.
+- **Colores**: nueva paleta (#063B00, #266210, #90B800 y #E1E100). En oscuro, fondo verde
+  oscuro, tonos derivados por luminosidad y acento amarillo.
   Todos los textos mantienen un contraste mínimo de 4,5:1.
 - **Campos**: sin borde y en un verde más oscuro que el fondo.
 - **Foco**: una línea de 1 px casi transparente en todos los elementos.
@@ -26,7 +26,10 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
   tarjetas de proyecto y sus acciones.
 - **Botones y controles**: en forma de píldora.
 - **Vencidas**: en una etiqueta vinotinto.
-- **Prioridades**: en etiquetas de color.
+- **Tema claro «papel»**: fondo neutro cálido, tarjetas blancas, títulos en
+  verde oscuro y acciones en verde.
+- **Prioridades**: en etiquetas de color; la baja, en gris pizarra para no
+  confundirse con los verdes del tema.
 - **Colores de proyecto**: paleta más luminosa, legible sobre los fondos verdes.
   Los proyectos conservan el color elegido.
 - **Colores de proyecto**: la paleta sigue la referencia de iconos y colores:

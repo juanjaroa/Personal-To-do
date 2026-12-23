@@ -111,7 +111,7 @@
     color: var(--color-text-muted);
 
     & .empty-title {
-      color: var(--color-text);
+      color: var(--color-heading);
       font-size: var(--font-size-lg);
       font-weight: var(--font-weight-medium);
     }

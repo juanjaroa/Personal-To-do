@@ -24,11 +24,13 @@ generan a partir de él.
 
 Paleta de marca, decidida el 22 de diciembre de 2026, de oscuro a claro:
 `#063B00` (P1), `#266210` (P2), `#90B800` (P3) y `#E1E100` (P4). Tema de
-**tonos por canal con acento amarillo**:
+**oscuro por canal con acento amarillo** y **claro «papel»**.
 
-- **Fondo**: P2 en claro y P1 en oscuro. Superficies, campos y bordes mantienen
-  el tono y el croma del fondo y solo cambian la luminosidad (L de OKLCH, con
-  colores relativos `oklch(from …)`).
+Oscuro:
+
+- **Fondo**: P1. Superficies, campos y bordes mantienen el tono y el croma del
+  fondo y solo cambian la luminosidad (L de OKLCH, con colores relativos
+  `oklch(from …)`).
 - **Texto**: P3 llevado casi a blanco; el secundario, P3 más claro.
 - **Acento**: P4 en botones principales, enlaces y foco, con texto P1 encima.
   P3 queda para los bordes marcados.
@@ -49,11 +51,18 @@ y separadores empiezan y terminan en ese borde. Las filas de tareas sobresalen
 `--row-inset` para que su fondo respire, con el círculo y la fecha en el borde.
 Los botones discretos alinean su texto, no su caja.
 
-**Tema claro, en exploración** (22 de diciembre de 2026): el oscuro está decidido;
-el claro no convence. La pestaña Tema compara cuatro variantes y permite aplicar
-una a la app (solo en desarrollo, `src/dev/lightVariants.css`): Blanco, Verde
-claro, Canal P3 y Papel. En un fondo claro el color del proyecto se oscurece en
-vez de aclararse (`--project-ink-light-l`). La elegida pasará a `tokens.css`.
+Claro «papel» (decidido el 22 de diciembre de 2026, elegido entre cuatro
+variantes: Blanco, Verde claro, Canal P3 y Papel):
+
+- **Fondo** neutro cálido, **tarjetas blancas**, campos un poco más oscuros que
+  el fondo y texto casi negro con un matiz verde.
+- **Títulos en verde oscuro P1** (`--color-heading`): nombre de la app, títulos
+  de vista y de grupo (Hoy, Próximas, Sin fecha…), nombres de proyecto en las
+  tarjetas, títulos de drawers y de estados vacíos. En oscuro van como el texto.
+- **Acciones en verde P2** con texto claro. El amarillo, que sobre blanco apenas
+  se distingue, queda para el oscuro.
+- El color de un proyecto como texto o icono se oscurece en vez de aclararse
+  (`--project-ink-light-l`).
 
 **Botones y campos** (decidido el 22 de diciembre de 2026): botones, chips y
 campos comparten alto (`--control-height`, y `--tap-target-min` en pantallas
@@ -72,7 +81,8 @@ discreta de lo que recomienda WCAG para el indicador de foco.
 **Vencidas y prioridades** (decidido el 22 de diciembre de 2026): la fecha
 vencida y el título «Vencidas» van en una **etiqueta vinotinto** con texto claro.
 Las prioridades van en **etiquetas**: crítica roja con texto claro, alta naranja
-y media amarilla con texto oscuro, baja neutra.
+y media amarilla con texto oscuro, baja en gris pizarra (antes verde: se
+confundía con el tema).
 
 **Proyectos** (decidido el 22 de diciembre de 2026): cada proyecto tiene **color e
 icono**. La paleta sigue la referencia `color-icons.png`: rojo, naranja, ámbar,
