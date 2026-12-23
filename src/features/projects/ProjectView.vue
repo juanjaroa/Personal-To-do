@@ -131,10 +131,13 @@ async function remove(mode: ProjectDeletionMode) {
 
 /* Título del proyecto más contenido que el de las secciones: 24 px en móvil, 28 en escritorio */
 .project-page :deep(h1) {
-  /* En claro, el tono del icono del mosaico (ver --project-tile-ink-l) */
+  /*
+   * Color del proyecto: en claro, oscurecido por luminosidad como el icono del
+   * mosaico (--project-tile-ink-l); en oscuro, el color exacto.
+   */
   color: light-dark(
     oklch(from var(--project-color, var(--color-heading)) var(--project-tile-ink-l) c h),
-    var(--color-heading)
+    var(--project-color, var(--color-heading))
   );
   font-size: 1.5rem;
   line-height: 1;

@@ -10,11 +10,7 @@ import { PROJECT_COLORS, projectColorAttrs } from '@/features/projects/projectCo
 import ProjectIcon from '@/features/projects/ProjectIcon.vue'
 import TaskList from '@/features/tasks/TaskList.vue'
 
-const props = defineProps<{
-  scheme: 'light' | 'dark'
-  /** Variante del tema oscuro (solo desarrollo, src/dev/darkVariants.css) */
-  variant?: string
-}>()
+const props = defineProps<{ scheme: 'light' | 'dark' }>()
 
 const today = toDateKey(new Date())
 const color = (key: string) => PROJECT_COLORS.find((c) => c.key === key)!.value
@@ -75,7 +71,6 @@ onMounted(async () => {
       ref="root"
       class="preview"
       :style="{ colorScheme: props.scheme }"
-      :data-dark-variant="variant"
       inert
     >
       <p class="title probe-text">Hoy</p>

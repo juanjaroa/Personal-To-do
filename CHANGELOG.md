@@ -7,6 +7,12 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+### Cambiado
+
+- **Tema oscuro «bosque»**: el verde de fondo es más profundo y menos saturado,
+  con tarjetas más claras y títulos en lima suave.
+- **Títulos de proyecto**: en el tema oscuro, en el color exacto del proyecto.
+
 ## [0.4.1] - 2026-12-22
 
 Ajustes con el tema de la app y orden alfabético de proyectos corregido. No

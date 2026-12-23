@@ -21,34 +21,35 @@
 
     /* ---------- Nivel 2: colores semánticos ---------- */
     /*
-     * Oscuro, «por canal»: fondo P1; superficies, campos y bordes mantienen su
-     * tono y croma y solo cambian la luminosidad (L de OKLCH). Acento amarillo P4.
+     * Oscuro, «bosque»: todo sale del canal de P1 cambiando solo la luminosidad
+     * (L de OKLCH), más profundo y con menos croma que P1 (c × 0,55). Títulos en
+     * lima suave y acento amarillo P4.
      *
      * Claro, «papel»: fondo neutro cálido, tarjetas blancas y texto casi negro
      * con un matiz verde. El verde de marca va en las acciones (P2) y en los
      * títulos (P1, --color-heading). El amarillo, que sobre blanco apenas se
      * distingue, queda para el oscuro.
      */
-    --color-bg: light-dark(oklch(97% 0.006 95), var(--p1));
-    --color-surface: light-dark(oklch(100% 0 0), oklch(from var(--p1) calc(l + 0.04) c h));
+    --color-bg: light-dark(oklch(97% 0.006 95), oklch(from var(--p1) 0.2 calc(c * 0.55) h));
+    --color-surface: light-dark(oklch(100% 0 0), oklch(from var(--p1) 0.245 calc(c * 0.55) h));
     --color-surface-raised: var(--color-surface);
     --color-surface-hover: light-dark(
       oklch(94.5% 0.01 110),
-      oklch(from var(--p1) calc(l + 0.09) c h)
+      oklch(from var(--p1) 0.295 calc(c * 0.55) h)
     );
     /* Campos de texto y selectores: sin borde, más oscuros que el fondo en oscuro */
-    --color-field: light-dark(oklch(94% 0.008 95), oklch(from var(--p1) calc(l - 0.07) c h));
-    --color-text: light-dark(oklch(22% 0.035 140), oklch(from var(--p3) 0.96 calc(c * 0.3) h));
+    --color-field: light-dark(oklch(94% 0.008 95), oklch(from var(--p1) 0.165 calc(c * 0.55) h));
+    --color-text: light-dark(oklch(22% 0.035 140), oklch(from var(--p3) 0.96 calc(c * 0.25) h));
     --color-text-muted: light-dark(
       oklch(46% 0.03 130),
-      oklch(from var(--p3) 0.84 calc(c * 0.6) h)
+      oklch(from var(--p3) 0.8 calc(c * 0.45) h)
     );
-    /* Títulos: verde oscuro de marca en claro; en oscuro, como el texto */
-    --color-heading: light-dark(var(--p1), var(--color-text));
-    --color-border: light-dark(oklch(90% 0.01 100), oklch(from var(--p1) calc(l + 0.14) c h));
+    /* Títulos: verde oscuro de marca en claro; lima suave en oscuro */
+    --color-heading: light-dark(var(--p1), oklch(from var(--p3) 0.88 calc(c * 0.8) h));
+    --color-border: light-dark(oklch(90% 0.01 100), oklch(from var(--p1) 0.33 calc(c * 0.55) h));
     --color-border-strong: light-dark(
       oklch(76% 0.02 120),
-      oklch(from var(--p3) calc(l - 0.04) c h)
+      oklch(from var(--p3) 0.5 calc(c * 0.6) h)
     );
 
     --color-accent: light-dark(var(--p2), var(--p4));
