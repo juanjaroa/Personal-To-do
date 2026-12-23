@@ -124,6 +124,11 @@ async function remove(mode: ProjectDeletionMode) {
 </template>
 
 <style scoped>
+/* Mosaico de la cabecera algo mayor que en las tarjetas (53 px frente a 44) */
+.project-page :deep(.title-row .project-icon) {
+  font-size: 1.5rem;
+}
+
 /* Título del proyecto más contenido que el de las secciones: 24 px en móvil, 28 en escritorio */
 .project-page :deep(h1) {
   font-size: 1.5rem;
