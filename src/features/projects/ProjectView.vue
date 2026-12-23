@@ -130,7 +130,7 @@ async function remove(mode: ProjectDeletionMode) {
 }
 
 /* Título del proyecto más contenido que el de las secciones: 24 px en móvil, 28 en escritorio */
-.project-page :deep(h1) {
+.project-page :deep(#page-title) {
   /*
    * En claro, el color del icono del mosaico (oscurecido, --project-tile-ink-l);
    * en oscuro, el color que se ve en el mosaico (luminosidad 0,76 o más, como
