@@ -340,10 +340,23 @@ Pendientes:
 
 1. **Correo**: Resend con el dominio `jroa.win`. Implica añadir registros DNS en
    la zona compartida, y ese paso lo harías tú en el panel.
-2. **Por verificar en Supabase** al empezar la fase 0:
-   - que `pg_cron` está disponible en el plan gratuito;
-   - que existe el hook para validar la invitación antes de crear la cuenta;
-   - que la tarea programada cuenta como actividad frente a la pausa.
+2. **Pausa por inactividad**: falta saber si la tarea programada (`pg_cron`)
+   cuenta como actividad. La documentación solo nombra como actividad las
+   peticiones de la app y abrir el panel.
+
+Revisión del proyecto «vinnie» con el MCP (22 de diciembre de 2026, solo lectura):
+
+- **Proyecto vacío**: Postgres 17, zona horaria UTC, sin usuarios, sin
+  migraciones y sin tablas propias en `public`.
+- **Extensiones**: `pg_cron` y `pg_net` están disponibles, aunque sin activar.
+  Ya están activas `pgcrypto`, `uuid-ossp` y `supabase_vault`.
+- **Validar la invitación**: existe el hook *Before User Created*. Se puede
+  escribir como función de Postgres; si devuelve un error, la cuenta no se crea.
+  Se activa desde el panel (Authentication > Hooks), y ahí se comprobará que el
+  plan gratuito lo incluye.
+- **Schema propio**: hay que añadir `vinnie` a *Exposed schemas* en el panel
+  (API settings) y dar permisos de uso a los roles `anon`, `authenticated` y
+  `service_role`. La seguridad recae en las reglas por fila.
 
 Puntos de §14 de la especificación que este documento concreta:
 - retención de la papelera y restauración sincronizada (§5);
