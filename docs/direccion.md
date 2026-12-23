@@ -153,6 +153,10 @@ El texto debe mantener un contraste mínimo de 4,5:1 en ambos temas.
   desde WhatsApp, que no deja guardar el archivo en Descargas). En la práctica,
   compartir desde WhatsApp hacia Vinnie aún falla («no es una copia de Vinnie»);
   el camino recomendado es guardar la copia en Drive o Archivos e importarla.
+- **Sin «Nueva tarea» en Ajustes** (23 de diciembre de 2026): el botón flotante no
+  aparece en Ajustes porque tapaba contenido y ahí no se trabaja con tareas.
+  Excepción consciente a la especificación (§5.2), que lo pide en todas las
+  secciones.
 - **Acerca de** (23 de diciembre de 2026): muestra la versión instalada y un botón
   «Buscar actualizaciones» que pregunta al servidor sin esperar al navegador; si
   hay una versión nueva, «Actualizar» la aplica y recarga.
