@@ -67,6 +67,11 @@ variantes: Blanco, Verde claro, Canal P3 y Papel):
 - El color de un proyecto como texto o icono se oscurece en vez de aclararse
   (`--project-ink-light-l`).
 
+**Tema oscuro, en exploración** (22 de diciembre de 2026): el claro «papel»
+convence; el oscuro se revisa. La pestaña Tema compara cuatro variantes y permite
+aplicar una a la app (solo en desarrollo, `src/dev/darkVariants.css`): Grafito,
+Noche, Bosque y Relieve. La elegida pasará a `tokens.css`.
+
 **Botones y campos** (decidido el 22 de diciembre de 2026): botones, chips y
 campos comparten alto (`--control-height`, y `--tap-target-min` en pantallas
 táctiles) y radio (`--radius-field`). Los botones con texto usan
