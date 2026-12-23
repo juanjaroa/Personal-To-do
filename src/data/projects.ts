@@ -19,6 +19,13 @@ async function getExisting(id: string): Promise<Project> {
   return normalizeProject(project)
 }
 
+/*
+ * Orden alfabético en español: IndexedDB ordena por código Unicode, que deja
+ * las letras con tilde después de la «z» y las minúsculas tras las mayúsculas.
+ * También ordena los números por su valor («Proyecto 2» antes que «Proyecto 10»).
+ */
+const byName = new Intl.Collator('es', { sensitivity: 'base', numeric: true })
+
 export const projectRepository = {
   async add(input: NewProjectInput): Promise<Project> {
     const project = createProject(input)
@@ -61,9 +68,12 @@ export const projectRepository = {
     return project && project.deletedAt === null ? normalizeProject(project) : undefined
   },
 
-  /** Proyectos activos ordenados por nombre. */
+  /** Proyectos activos ordenados por nombre, como en español (ver byName). */
   async all(): Promise<Project[]> {
-    const projects = await db.projects.orderBy('name').toArray()
-    return projects.filter((p) => p.deletedAt === null).map(normalizeProject)
+    const projects = await db.projects.toArray()
+    return projects
+      .filter((p) => p.deletedAt === null)
+      .map(normalizeProject)
+      .sort((a, b) => byName.compare(a.name, b.name))
   },
 }
