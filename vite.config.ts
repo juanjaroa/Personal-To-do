@@ -31,7 +31,7 @@ export default defineConfig({
             files: [
               {
                 name: 'copia',
-                accept: ['application/json', 'application/octet-stream', 'text/plain', '.json'],
+                accept: ['application/json', 'application/octet-stream', 'text/plain', '.json', '.txt'],
               },
             ],
           },
