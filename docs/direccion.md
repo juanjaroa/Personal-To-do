@@ -139,6 +139,10 @@ El texto debe mantener un contraste mínimo de 4,5:1 en ambos temas.
 - Pantalla principal por fecha: Vencidas, Hoy, Próximas y Sin fecha. Los grupos
   vacíos no se muestran.
 - Las tareas nuevas aparecen al momento en Hoy, sin pasos intermedios.
+- **Resumen del día** (23 de diciembre de 2026, spec §3.8): en Hoy, bajo la fecha,
+  una línea «N hechas hoy · N vencidas»; cada cifra lleva a su lista (despliega
+  Hechas hoy o salta a Vencidas). Se oculta si las dos son 0. Los resúmenes de
+  las 8:00 y las 20:00 por notificación esperan al servidor.
 - Cinco secciones: Hoy, Proyectos, Hechas (que incluye las archivadas), Buscar
   y Ajustes. Ajustes (22 de diciembre de 2026) guarda preferencias del
   dispositivo: el tema (Claro, Oscuro o Sistema) y, desde el 22 de diciembre

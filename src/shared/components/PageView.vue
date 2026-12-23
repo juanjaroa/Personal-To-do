@@ -14,6 +14,7 @@ defineProps<{ title: string; subtitle?: string }>()
         </div>
         <h1 v-else id="page-title">{{ title }}</h1>
         <p v-if="subtitle" class="subtitle">{{ subtitle }}</p>
+        <slot name="after-subtitle" />
       </div>
       <slot name="actions" />
     </header>
