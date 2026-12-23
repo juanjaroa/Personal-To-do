@@ -154,7 +154,11 @@ function openAdd(project: Project) {
   text-overflow: ellipsis;
   white-space: nowrap;
   align-self: end;
-  color: var(--color-heading);
+  /* En claro, el tono del icono del mosaico (ver --project-tile-ink-l) */
+  color: light-dark(
+    oklch(from var(--project-color, var(--color-heading)) var(--project-tile-ink-l) c h),
+    var(--color-heading)
+  );
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
