@@ -42,6 +42,11 @@
 
     accent-color: var(--color-accent);
     scrollbar-color: var(--color-border-strong) transparent;
+    /*
+     * Hueco de la barra de desplazamiento siempre reservado: el contenido no se
+     * mueve al aparecer la barra y los drawers quedan igual en todas las vistas.
+     */
+    scrollbar-gutter: stable;
     -webkit-text-size-adjust: none;
     text-size-adjust: none;
   }
@@ -56,6 +61,8 @@
    */
   :root:has(dialog.drawer[open]) {
     background-color: var(--color-surface-raised);
+    /* La página de detrás no se desplaza mientras el drawer está abierto */
+    overflow: hidden;
   }
 
   body {

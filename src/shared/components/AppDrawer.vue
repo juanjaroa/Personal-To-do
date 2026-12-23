@@ -19,11 +19,19 @@ const titleId = useId()
 function sync(open: boolean) {
   const el = dialog.value
   if (!el) return
-  if (open && !el.open) el.showModal()
-  else if (!open && el.open) el.close()
+  if (open && !el.open) {
+    el.showModal()
+    /*
+     * Sin un campo con autofocus, el navegador enfocaría el botón de cerrar y
+     * mostraría su aro de foco nada más abrir. Se enfoca el propio panel: el
+     * lector de pantalla anuncia el título y Tab lleva al primer control.
+     */
+    if (!el.querySelector('[autofocus]')) el.focus()
+  } else if (!open && el.open) el.close()
 }
 
-watch(() => props.open, sync)
+// Después de renderizar: el contenido (y su campo con autofocus) ya existe al abrir.
+watch(() => props.open, sync, { flush: 'post' })
 onMounted(() => sync(props.open))
 
 function onCancel(event: Event) {
@@ -40,6 +48,7 @@ function onClose() {
   <dialog
     ref="dialog"
     class="drawer"
+    tabindex="-1"
     :aria-labelledby="titleId"
     @cancel="onCancel"
     @close="onClose"
@@ -79,6 +88,11 @@ function onClose() {
   color: var(--color-text);
   box-shadow: var(--shadow-lg);
   overscroll-behavior: contain;
+
+  /* El panel recibe el foco al abrirse; su contenido ya lo indica */
+  &:focus {
+    outline: none;
+  }
 
   transition-property: translate, opacity, display, overlay;
   transition-duration: var(--duration-normal);
