@@ -7,7 +7,7 @@ Antes de cambiar la interfaz, consulta la [dirección del producto](docs/direcci
 
 ## Estado
 
-**v0.4.0**: aplicación local-first. Los datos se guardan en el dispositivo
+**v0.4.1**: aplicación local-first. Los datos se guardan en el dispositivo
 (IndexedDB) y la aplicación funciona sin conexión. La autenticación y la
 sincronización entre dispositivos llegarán en versiones posteriores.
 Consulta el [CHANGELOG](CHANGELOG.md) para el detalle de cada versión.
