@@ -30,11 +30,14 @@ Oscuro «bosque» (decidido el 22 de diciembre de 2026, elegido entre Grafito,
 Noche, Bosque y Relieve):
 
 - **Fondo**: el canal de P1, más profundo (luminosidad 0,2) y con menos croma
-  (c × 0,55). Superficies, campos y bordes mantienen ese tono y croma y solo
-  cambian la luminosidad (L de OKLCH, con colores relativos `oklch(from …)`).
-- **Texto**: P3 llevado casi a blanco; el secundario, P3 más claro. Títulos en
-  lima suave (`--color-heading`).
-- **Acento**: P4 en botones principales, enlaces y foco, con texto P1 encima.
+  (c × 0,55). Campos y bordes mantienen ese tono y croma y solo cambian la
+  luminosidad (L de OKLCH, con colores relativos `oklch(from …)`); las
+  superficies son de cristal (más abajo).
+- **Texto** (más cerca del blanco desde el 26 de diciembre de 2026): casi blanco,
+  con un resto mínimo del tono de P3; el secundario, algo más oscuro. Los títulos
+  conservan un matiz lima (`--color-heading`).
+- **Acento**: P4 en botones principales, enlaces y foco. Los botones principales
+  son cristal teñido de P4 con texto P4; los destructivos, teñido de rojo.
   P3 queda para los bordes marcados.
 - Rojo, naranja y amarillo son tonos claros (`oklch(88% …)`): sobre fondos verdes
   oscuros, un rojo intenso como texto no llega a 4,5:1 y se lee como salmón. Para
@@ -42,13 +45,21 @@ Noche, Bosque y Relieve):
 
 **Fondo fluido** (decidido el 26 de diciembre de 2026): en oscuro, tras el
 contenido hay un fondo animado en WebGL2 (`FluidBackground`), del tono del fondo
-«bosque» hacia uno más profundo. Menú lateral, barra inferior, tarjetas y drawers
-siguen opacos. Es más oscuro que `--color-bg`, así que sobre él los campos se ven
+«bosque» hacia uno más profundo. Es más oscuro que `--color-bg`, así que sobre él los campos se ven
 algo más claros que el fondo, no más oscuros. Con movimiento reducido es una imagen
 fija; en claro no se monta, y sin WebGL2 queda el fondo liso.
 
-**Campos y controles**: los campos no tienen borde; se distinguen por un relleno
-más oscuro que el fondo. Botones y controles van en forma de píldora
+**Cristal** (decidido el 26 de diciembre de 2026, solo en oscuro): menú lateral,
+tarjetas de proyecto, botones y pestañas son una capa clara de baja opacidad con un
+contorno tenue (`--color-surface`, `--glass-edge`). Lo que tapa contenido (drawers,
+diálogos, menús desplegables, barra inferior y «Nueva tarea») es una capa oscura
+translúcida que además desenfoca lo de detrás (`--glass-blur`). El desenfoque solo
+va ahí: sobre el fondo fluido no se notaría y tiene coste. Se ve
+igual aunque el sistema tenga desactivados los efectos de transparencia.
+
+**Campos y controles**: los campos se distinguen por su relleno. En oscuro, los que
+van directamente sobre el fondo fluido llevan además un contorno de 1 px de baja
+opacidad (`--field-edge`); en drawers, menús y en claro no tienen borde. Botones y controles van en forma de píldora
 (`--radius-field`, `--radius-control`). En el composer, el campo y «Añadir» son
 dos bloques unidos con esquinas exteriores redondeadas, como las tarjetas de
 proyecto y sus acciones. Los desplegables son un menú propio (`SelectMenu`) para

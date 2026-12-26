@@ -82,14 +82,17 @@ function onCancel(event: Event) {
   border: 0;
   border-radius: var(--radius-lg);
   background-color: var(--color-surface-raised);
+  backdrop-filter: var(--glass-blur);
   color: var(--color-text);
-  box-shadow: var(--shadow-lg);
+  box-shadow:
+    inset 0 0 0 1px var(--glass-edge),
+    var(--shadow-lg);
   overscroll-behavior: contain;
 
   &::backdrop {
     overflow: hidden;
     overscroll-behavior: contain;
-    background-color: oklch(0% 0 0 / 0.4);
+    background-color: var(--color-veil);
   }
 }
 

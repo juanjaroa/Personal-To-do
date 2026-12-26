@@ -12,6 +12,12 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - **Fondo fluido** en el tema oscuro: un fondo verde animado detrás del contenido.
   Queda fijo si el dispositivo pide reducir el movimiento.
 
+### Cambiado
+
+- **Tema oscuro**: menú, tarjetas de proyecto, botones, pestañas y drawers tienen
+  aspecto de cristal; los textos se acercan al blanco y los campos sobre el fondo
+  llevan un contorno sutil. El tema claro no cambia.
+
 ## [0.7.0] - 2026-12-23
 
 Resumen del día en Hoy y densidad cómoda o compacta. No cambia el esquema de la

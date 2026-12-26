@@ -45,6 +45,7 @@ const name = useId()
   border: 0;
   border-radius: var(--radius-control);
   background-color: var(--color-surface-hover);
+  box-shadow: inset 0 0 0 1px var(--glass-edge);
 }
 
 .segment {
