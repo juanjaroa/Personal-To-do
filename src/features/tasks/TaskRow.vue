@@ -217,7 +217,7 @@ button.check {
   display: grid;
   align-items: center;
   block-size: var(--row-height);
-  /* El texto de la fecha termina en el margen de la vista (ver --row-inset) */
+  /* El texto de la fecha termina en el relleno de la tarjeta (ver --row-inset) */
   padding-inline-end: calc(var(--row-inset) - var(--space-2));
   color: var(--color-text-muted);
 

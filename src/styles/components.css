@@ -1,5 +1,13 @@
 /* Estilos reutilizables de formularios y botones */
 @layer components {
+  /* Tarjeta de cristal que agrupa contenido: listas de tareas, filtros… */
+  .card {
+    padding: var(--space-4) var(--card-padding);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--glass-edge);
+  }
+
   .field {
     display: grid;
     gap: var(--space-1);
@@ -115,6 +123,11 @@
       color: var(--color-heading);
       font-size: var(--font-size-lg);
       font-weight: var(--font-weight-medium);
+    }
+
+    & .btn {
+      justify-self: start;
+      margin-block-start: var(--space-2);
     }
   }
 

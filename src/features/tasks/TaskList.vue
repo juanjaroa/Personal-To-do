@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** Lista de tareas con encabezado y número de elementos. */
+/** Tarjeta con una lista de tareas, su encabezado y el número de elementos. */
 import { computed, useId } from 'vue'
 import type { Project, Task } from '@/domain'
 import TaskRow from './TaskRow.vue'
@@ -12,7 +12,10 @@ const props = withDefaults(
     tone?: 'default' | 'danger'
     /** Dentro de un proyecto no hace falta repetir su nombre en cada fila. */
     hideProject?: boolean
-    /** Deja el encabezado solo para lectores de pantalla. */
+    /**
+     * Dentro de una tarjeta que ya muestra el título: sin tarjeta propia y con el
+     * encabezado solo para lectores de pantalla.
+     */
     hideTitle?: boolean
   }>(),
   { tone: 'default' },
@@ -27,7 +30,7 @@ function projectOf(task: Task) {
 </script>
 
 <template>
-  <section :aria-labelledby="titleId">
+  <section :aria-labelledby="titleId" class="task-list" :class="{ card: !hideTitle }">
     <h2 :id="titleId" class="group-title" :class="{ 'visually-hidden': hideTitle }" :data-tone="tone">
       <span class="title-text">{{ title }}</span>
       <span class="count">
@@ -42,6 +45,11 @@ function projectOf(task: Task) {
 </template>
 
 <style scoped>
+/* La última fila ya trae su propio aire */
+.task-list.card {
+  padding-block-end: var(--space-1);
+}
+
 .group-title {
   display: flex;
   align-items: baseline;

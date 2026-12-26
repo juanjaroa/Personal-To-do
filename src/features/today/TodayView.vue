@@ -88,7 +88,7 @@ async function showDone() {
         <p>Añade lo que tengas en mente. Basta con escribirlo; la fecha puede esperar.</p>
       </div>
 
-      <details v-if="doneToday.length" ref="doneDetails" class="done">
+      <details v-if="doneToday.length" ref="doneDetails" class="done card">
         <summary>
           <AppIcon name="chevron" class="chevron" />
           Hechas hoy
@@ -135,6 +135,11 @@ async function showDone() {
   @media (pointer: coarse) {
     min-block-size: var(--tap-target-min);
   }
+}
+
+/* El título ya mide lo que un área táctil: plegada, la tarjeta queda baja */
+.done {
+  padding-block: var(--space-1);
 }
 
 summary {

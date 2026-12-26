@@ -130,48 +130,50 @@ onMounted(async () => {
 
 <template>
   <PageView title="Buscar">
-    <form class="search" role="search" @submit.prevent="onSubmit">
-      <label for="search-query" class="visually-hidden">Buscar tareas</label>
-      <AppIcon name="search" class="search-icon" />
-      <LineField
-        id="search-query"
-        ref="field"
-        v-model="query"
-        class="input search-input"
-        placeholder="Buscar tareas"
-        enterkeyhint="search"
-      />
-      <button
-        v-if="query"
-        type="button"
-        class="clear"
-        aria-label="Borrar búsqueda"
-        @click="clearQuery"
-      >
-        <AppIcon name="close" />
-      </button>
-    </form>
-
-    <div class="filters">
-      <div class="field">
-        <label for="search-status">Estado</label>
-        <SelectMenu id="search-status" v-model="status" :options="statusOptions" label="Estado" />
-      </div>
-      <div class="field">
-        <label for="search-project">Proyecto</label>
-        <ProjectMenu
-          id="search-project"
-          variant="field"
-          :model-value="project"
-          :projects="projects"
-          :none-value="NO_PROJECT"
-          :any-option="{ value: ANY_PROJECT, label: 'Todos' }"
-          @update:model-value="project = $event ?? ANY_PROJECT"
+    <div class="criteria card">
+      <form class="search" role="search" @submit.prevent="onSubmit">
+        <label for="search-query" class="visually-hidden">Buscar tareas</label>
+        <AppIcon name="search" class="search-icon" />
+        <LineField
+          id="search-query"
+          ref="field"
+          v-model="query"
+          class="input search-input"
+          placeholder="Buscar tareas"
+          enterkeyhint="search"
         />
-      </div>
-      <div class="field">
-        <label for="search-order">Ordenar por</label>
-        <SelectMenu id="search-order" v-model="order" :options="orderOptions" label="Ordenar por" />
+        <button
+          v-if="query"
+          type="button"
+          class="clear"
+          aria-label="Borrar búsqueda"
+          @click="clearQuery"
+        >
+          <AppIcon name="close" />
+        </button>
+      </form>
+
+      <div class="filters">
+        <div class="field">
+          <label for="search-status">Estado</label>
+          <SelectMenu id="search-status" v-model="status" :options="statusOptions" label="Estado" />
+        </div>
+        <div class="field">
+          <label for="search-project">Proyecto</label>
+          <ProjectMenu
+            id="search-project"
+            variant="field"
+            :model-value="project"
+            :projects="projects"
+            :none-value="NO_PROJECT"
+            :any-option="{ value: ANY_PROJECT, label: 'Todos' }"
+            @update:model-value="project = $event ?? ANY_PROJECT"
+          />
+        </div>
+        <div class="field">
+          <label for="search-order">Ordenar por</label>
+          <SelectMenu id="search-order" v-model="order" :options="orderOptions" label="Ordenar por" />
+        </div>
       </div>
     </div>
 
@@ -183,7 +185,7 @@ onMounted(async () => {
         <p>Escribe parte del título o de las notas, o elige un estado o un proyecto.</p>
       </div>
       <TaskList v-else-if="results.length" title="Resultados" :tasks="results" :projects="projects" />
-      <div v-else class="empty-state">
+      <div v-else class="empty-state card">
         <p class="empty-title">No hay tareas que coincidan</p>
         <p>Prueba con otras palabras o quita algún filtro.</p>
         <button type="button" class="btn" @click="clearAll">Quitar filtros</button>
@@ -193,6 +195,11 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+.criteria {
+  display: grid;
+  gap: var(--space-4);
+}
+
 .search {
   position: relative;
 }
