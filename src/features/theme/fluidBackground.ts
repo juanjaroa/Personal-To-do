@@ -10,16 +10,24 @@ const SCHEMES = {
   dark: {
     base: [0.200258445, -0.0442080004, 0.0354258273],
     secondary: [0.100258445, -0.0442080004, 0.0354258273],
+    seed: [79.3138796, 68.2873859],
+    scale: 0.3,
     stretch: -0.5,
+    balance: 0.25,
+    grain: 0.03,
     time: 923.173,
     drift: { start: 51.5958, speed: 0.15 },
   },
   light: {
     base: [0.837657575, -0.0655323803, 0.0563039852],
     secondary: [1, 0, 0],
+    seed: [181.713856, 197.011577],
+    scale: 1,
     stretch: 0,
-    time: 2024.47,
-    drift: { start: 123.382, speed: 0.1 },
+    balance: 0.5,
+    grain: 0.05,
+    time: 292.158,
+    drift: { start: 13.0353, speed: 0.1 },
   },
 } as const
 
@@ -35,8 +43,8 @@ precision highp int;
 
 uniform vec2 uResolution;
 uniform float uTime;
-const vec2 SEED = vec2(79.3138796, 68.2873859);
-const float SCALE = 0.3;
+uniform vec2 uSeed;
+uniform float uScale;
 const float WARP = 1.0;
 const float DETAIL = 0.0;
 uniform float uStretch;
@@ -100,7 +108,7 @@ void main() {
   p -= uDrift;
   p *= vec2(exp2(-1.2 * uStretch), exp2(1.2 * uStretch));
 
-  outValue = fluid(p * SCALE * 2.0 + SEED);
+  outValue = fluid(p * uScale * 2.0 + uSeed);
 }`
 
 const COLOR_SHADER = `#version 300 es
@@ -112,8 +120,8 @@ uniform vec2 uResolution;
 uniform vec3 uBase;
 uniform vec3 uSecondary;
 const float SOFTNESS = 1.0;
-const float BALANCE = 0.25;
-const float GRAIN = 0.03;
+uniform float uBalance;
+uniform float uGrain;
 uniform float uGrainSize;
 uniform int uGrainFrame;
 
@@ -169,14 +177,14 @@ vec3 oklabToSrgb(vec3 c) {
 }
 
 void main() {
-  float value = field(gl_FragCoord.xy / uResolution) + BALANCE * 0.3;
+  float value = field(gl_FragCoord.xy / uResolution) + uBalance * 0.3;
 
   float slope = length(vec2(dFdx(value), dFdy(value)));
   float edge = max(SOFTNESS * 0.5, max(slope, 1e-5));
   float amount = smoothstep(-edge, edge, value);
 
   vec3 lab = mix(uBase, uSecondary, amount);
-  if (GRAIN > 0.0) lab.x += GRAIN * 0.15 * grain(ivec2(gl_FragCoord.xy / uGrainSize));
+  lab.x += uGrain * 0.15 * grain(ivec2(gl_FragCoord.xy / uGrainSize));
 
   vec3 color = oklabToSrgb(vec3(clamp(lab.x, 0.0, 1.0), lab.yz));
   color += (random(gl_FragCoord.xy) - 0.5) / 255.0;
@@ -193,7 +201,7 @@ export function startFluidBackground(
   canvas: HTMLCanvasElement,
   scheme: FluidScheme,
 ): () => void {
-  const { base, secondary, stretch, time: startTime, drift } = SCHEMES[scheme]
+  const theme = SCHEMES[scheme]
   const context = canvas.getContext('webgl2', { antialias: false })
   if (
     !context?.getExtension('EXT_color_buffer_float') &&
@@ -211,7 +219,7 @@ export function startFluidBackground(
   let color: { program: WebGLProgram; uniforms: Uniforms }
   let lastFrame = 0
   let frameId = 0
-  let time: number = startTime
+  let time: number = theme.time
   let seconds = 0
   let grainSize = 1
   const rhythm = { from: 0.5, to: 0.5, elapsed: 0, change: 0, hold: 0 }
@@ -275,16 +283,20 @@ export function startFluidBackground(
     gl.useProgram(field.program)
     gl.uniform2f(field.uniforms.uResolution!, fieldWidth, fieldHeight)
     gl.uniform1f(field.uniforms.uTime!, time)
-    gl.uniform2f(field.uniforms.uDrift!, 0, drift.start + seconds * drift.speed)
-    gl.uniform1f(field.uniforms.uStretch!, stretch)
+    gl.uniform2f(field.uniforms.uDrift!, 0, theme.drift.start + seconds * theme.drift.speed)
+    gl.uniform2fv(field.uniforms.uSeed!, theme.seed)
+    gl.uniform1f(field.uniforms.uScale!, theme.scale)
+    gl.uniform1f(field.uniforms.uStretch!, theme.stretch)
     gl.drawArrays(gl.TRIANGLES, 0, 3)
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, null)
     gl.viewport(0, 0, canvas.width, canvas.height)
     gl.useProgram(color.program)
     gl.uniform2f(color.uniforms.uResolution!, canvas.width, canvas.height)
-    gl.uniform3fv(color.uniforms.uBase!, base)
-    gl.uniform3fv(color.uniforms.uSecondary!, secondary)
+    gl.uniform3fv(color.uniforms.uBase!, theme.base)
+    gl.uniform3fv(color.uniforms.uSecondary!, theme.secondary)
+    gl.uniform1f(color.uniforms.uBalance!, theme.balance)
+    gl.uniform1f(color.uniforms.uGrain!, theme.grain)
     gl.uniform1f(color.uniforms.uGrainSize!, grainSize)
     gl.uniform1i(color.uniforms.uGrainFrame!, Math.floor(seconds * 12))
     gl.drawArrays(gl.TRIANGLES, 0, 3)
