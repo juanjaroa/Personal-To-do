@@ -40,6 +40,13 @@ Noche, Bosque y Relieve):
   oscuros, un rojo intenso como texto no llega a 4,5:1 y se lee como salmón. Para
   un rojo de verdad hay que usar una etiqueta (fondo rojo y texto claro).
 
+**Fondo fluido** (decidido el 26 de diciembre de 2026): en oscuro, tras el
+contenido hay un fondo animado en WebGL2 (`FluidBackground`), del tono del fondo
+«bosque» hacia uno más profundo. Menú lateral, barra inferior, tarjetas y drawers
+siguen opacos. Es más oscuro que `--color-bg`, así que sobre él los campos se ven
+algo más claros que el fondo, no más oscuros. Con movimiento reducido es una imagen
+fija; en claro no se monta, y sin WebGL2 queda el fondo liso.
+
 **Campos y controles**: los campos no tienen borde; se distinguen por un relleno
 más oscuro que el fondo. Botones y controles van en forma de píldora
 (`--radius-field`, `--radius-control`). En el composer, el campo y «Añadir» son

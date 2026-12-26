@@ -7,6 +7,11 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+### Añadido
+
+- **Fondo fluido** en el tema oscuro: un fondo verde animado detrás del contenido.
+  Queda fijo si el dispositivo pide reducir el movimiento.
+
 ## [0.7.0] - 2026-12-23
 
 Resumen del día en Hoy y densidad cómoda o compacta. No cambia el esquema de la

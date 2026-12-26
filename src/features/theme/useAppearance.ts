@@ -1,4 +1,4 @@
-import { readonly, ref } from 'vue'
+import { computed, readonly, ref } from 'vue'
 
 /** Modo de color: el del sistema o uno forzado. Lo lee también index.html. */
 export type ColorMode = 'light dark' | 'light' | 'dark'
@@ -20,6 +20,17 @@ function readMode(): ColorMode {
 }
 
 const mode = ref<ColorMode>(readMode())
+
+const systemDarkQuery = matchMedia('(prefers-color-scheme: dark)')
+const systemDark = ref(systemDarkQuery.matches)
+systemDarkQuery.addEventListener('change', (event) => {
+  systemDark.value = event.matches
+})
+
+/** Si se ve el tema oscuro, elegido a mano o por el sistema. */
+const isDark = computed(
+  () => mode.value === 'dark' || (mode.value === 'light dark' && systemDark.value),
+)
 
 function readDensity(): Density {
   try {
@@ -56,5 +67,5 @@ export function useAppearance() {
     }
   }
 
-  return { mode: readonly(mode), setMode, density: readonly(density), setDensity }
+  return { mode: readonly(mode), isDark, setMode, density: readonly(density), setDensity }
 }
