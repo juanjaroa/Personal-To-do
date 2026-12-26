@@ -257,11 +257,13 @@
      */
     --page-gutter: 1.5rem;
     /*
-     * Las filas de tareas sobresalen este tanto del margen para que su fondo al
-     * pasar el ratón respire, mientras el círculo y la fecha quedan alineados
-     * con el resto del contenido.
+     * Las filas de tareas sobresalen este tanto del relleno de su tarjeta para que
+     * su fondo al pasar el ratón respire, mientras el círculo y la fecha quedan
+     * alineados con el título del grupo.
      */
     --row-inset: 0.75rem;
+    /* Relleno lateral de las tarjetas: deja un hueco entre la fila y el borde */
+    --card-padding: calc(var(--row-inset) + var(--space-1));
     --bottom-nav-height: 4rem;
     --drawer-width: 26rem;
 
