@@ -164,6 +164,7 @@ function onDateChange() {
     min-block-size: var(--control-height);
     padding-inline: var(--space-4);
     background-color: var(--color-field);
+    box-shadow: inset 0 0 0 1px var(--field-edge);
 
     &:hover {
       background-color: var(--color-surface-hover);
@@ -172,11 +173,13 @@ function onDateChange() {
 }
 
 .date-menu {
+  --field-edge: transparent;
   inline-size: 15rem;
   padding: var(--space-2);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background-color: var(--color-surface-raised);
+  background-color: var(--color-menu);
+  backdrop-filter: var(--glass-blur);
   color: var(--color-text);
   box-shadow: var(--shadow-lg);
   font-size: var(--font-size-sm);

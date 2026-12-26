@@ -49,10 +49,14 @@ watch(
   min-block-size: 3.5rem;
   min-inline-size: 3.5rem;
   padding: 0;
-  border: 0;
+  border: 1px solid var(--button-primary-border);
   border-radius: var(--radius-full);
-  background-color: var(--color-accent);
-  color: var(--color-on-accent);
+  /* En oscuro, cristal teñido sobre una capa oscura: se lee encima de las tareas */
+  background:
+    linear-gradient(var(--button-primary-bg), var(--button-primary-bg)),
+    var(--color-menu);
+  backdrop-filter: var(--glass-blur);
+  color: var(--button-primary-fg);
   font-weight: var(--font-weight-medium);
   box-shadow: var(--shadow-md);
 

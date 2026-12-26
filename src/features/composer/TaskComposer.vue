@@ -152,6 +152,11 @@ async function addTask() {
 .title-input,
 .add-button {
   background-color: var(--color-field);
+  box-shadow: inset 0 0 0 1px var(--field-edge);
+}
+
+.add-button {
+  background-color: light-dark(var(--color-field), var(--color-surface));
 }
 
 /* Mismo alto y radio exterior que los demás campos (.input) */

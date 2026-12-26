@@ -68,6 +68,7 @@ function onClose() {
 
 <style scoped>
 .drawer {
+  --field-edge: transparent;
   /* Móvil: panel inferior */
   position: fixed;
   inset: auto 0 0;
@@ -83,8 +84,11 @@ function onClose() {
   margin: 0;
   padding: 0 0 env(safe-area-inset-bottom);
   border: 0;
+  /* Contorno del cristal, solo en el lado que da a la página */
+  border-block-start: 1px solid var(--glass-edge);
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   background-color: var(--color-surface-raised);
+  backdrop-filter: var(--glass-blur);
   color: var(--color-text);
   box-shadow: var(--shadow-lg);
   overscroll-behavior: contain;
@@ -131,7 +135,7 @@ function onClose() {
   }
 
   &[open]::backdrop {
-    background-color: oklch(0% 0 0 / 0.4);
+    background-color: var(--color-veil);
 
     @starting-style {
       background-color: transparent;
@@ -146,6 +150,8 @@ function onClose() {
     inline-size: min(var(--drawer-width), 100%);
     block-size: 100dvb;
     max-block-size: none;
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--glass-edge);
     border-radius: 0;
 
     @media (prefers-reduced-motion: no-preference) {
@@ -171,7 +177,24 @@ function onClose() {
   inset-block-start: 0;
   z-index: 1;
   padding: var(--space-4) var(--page-gutter) var(--space-2);
-  background-color: var(--color-surface-raised);
+  background-color: var(--color-surface-solid);
+
+  /*
+   * Sobre el cristal, la cabecera solo se vuelve sólida al desplazar, para tapar
+   * lo que pasa por debajo. Sin animaciones ligadas al scroll, siempre es sólida.
+   */
+  @supports (animation-timeline: scroll()) {
+    background-color: transparent;
+    animation: header-solid linear both;
+    animation-timeline: scroll();
+    animation-range: 0 1rem;
+  }
+}
+
+@keyframes header-solid {
+  to {
+    background-color: var(--color-surface-solid);
+  }
 }
 
 .drawer-title {

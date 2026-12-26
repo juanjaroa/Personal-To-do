@@ -45,6 +45,7 @@ watch(offlineReady, (ready) => {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background-color: var(--color-surface-raised);
+  backdrop-filter: var(--glass-blur);
   box-shadow: var(--shadow-lg);
   font-size: var(--font-size-sm);
 }

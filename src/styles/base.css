@@ -68,7 +68,7 @@
    * sigue pintando su propio fondo.
    */
   :root:has(dialog.drawer[open]) {
-    background-color: var(--color-surface-raised);
+    background-color: var(--color-surface-solid);
     /* La página de detrás no se desplaza mientras el drawer está abierto */
     overflow: hidden;
   }

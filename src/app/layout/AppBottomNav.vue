@@ -30,8 +30,9 @@ const route = useRoute()
   inset-block-end: 0;
   z-index: var(--z-nav);
   padding-block-end: env(safe-area-inset-bottom);
-  background-color: var(--color-surface);
-  border-block-start: 1px solid var(--color-border);
+  background-color: var(--color-menu);
+  backdrop-filter: var(--glass-blur);
+  border-block-start: 1px solid light-dark(var(--color-border), var(--glass-edge));
 }
 
 .bar {

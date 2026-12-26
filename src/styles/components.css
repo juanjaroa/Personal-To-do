@@ -18,6 +18,7 @@
     border: 0;
     border-radius: var(--radius-field);
     background-color: var(--color-field);
+    box-shadow: inset 0 0 0 1px var(--field-edge);
 
     &::placeholder {
       color: var(--color-text-muted);
@@ -52,7 +53,7 @@
     gap: var(--space-2);
     min-block-size: var(--control-height);
     padding-inline: var(--button-padding-inline);
-    border: 1px solid var(--color-border-strong);
+    border: 1px solid light-dark(var(--color-border-strong), var(--glass-edge));
     border-radius: var(--radius-control);
     background-color: var(--color-surface);
     font-weight: var(--font-weight-medium);
@@ -69,24 +70,24 @@
   }
 
   .btn-primary {
-    border-color: var(--color-accent);
-    background-color: var(--color-accent);
-    color: var(--color-on-accent);
+    border-color: var(--button-primary-border);
+    background-color: var(--button-primary-bg);
+    color: var(--button-primary-fg);
 
     &:hover:not(:disabled) {
-      background-color: color-mix(in oklch, var(--color-accent) 85%, black);
+      background-color: var(--button-primary-bg-hover);
     }
   }
 
-  /* Destructivas (Eliminar, Descartar): rojo intenso de relleno, también en .btn-quiet */
+  /* Destructivas (Eliminar, Descartar): rojo intenso, también en .btn-quiet */
   .btn-danger,
   .btn-quiet.btn-danger {
-    border-color: var(--color-danger-solid);
-    background-color: var(--color-danger-solid);
+    border-color: var(--button-danger-border);
+    background-color: var(--button-danger-bg);
     color: var(--color-on-danger);
 
     &:hover:not(:disabled) {
-      background-color: color-mix(in oklch, var(--color-danger-solid) 85%, black);
+      background-color: var(--button-danger-bg-hover);
     }
   }
 
