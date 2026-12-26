@@ -184,7 +184,6 @@ function onKeydown(event: KeyboardEvent) {
 }
 
 .select-menu {
-  --field-edge: transparent;
   inline-size: 14rem;
   /* Al menos tan ancho como el botón, donde se puede medir */
   inline-size: max(anchor-size(inline), 14rem);

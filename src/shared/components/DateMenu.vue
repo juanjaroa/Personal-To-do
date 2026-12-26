@@ -159,7 +159,7 @@ function onDateChange() {
     color: var(--color-text-muted);
   }
 
-  /* Igual que los chips de SelectMenu: sin borde, fondo de campo, mismo alto */
+  /* Igual que los chips de SelectMenu: contorno sutil, fondo de campo, mismo alto */
   &.chip {
     min-block-size: var(--control-height);
     padding-inline: var(--space-4);
@@ -173,7 +173,6 @@ function onDateChange() {
 }
 
 .date-menu {
-  --field-edge: transparent;
   inline-size: 15rem;
   padding: var(--space-2);
   border: 1px solid var(--color-border);

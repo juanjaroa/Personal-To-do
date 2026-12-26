@@ -1,8 +1,27 @@
 /**
- * Fondo fluido del modo oscuro: dos pasadas de WebGL2. La primera calcula la forma
- * a baja resolución; la segunda le da color, entre el fondo oscuro y un verde más
- * profundo, con un grano fino.
+ * Fondo fluido: dos pasadas de WebGL2. La primera calcula la forma a baja
+ * resolución; la segunda le da color, entre los dos tonos del tema, con un grano fino.
  */
+
+export type FluidScheme = 'light' | 'dark'
+
+/** Lo que cambia entre temas. Colores en OKLab. */
+const SCHEMES = {
+  dark: {
+    base: [0.200258445, -0.0442080004, 0.0354258273],
+    secondary: [0.100258445, -0.0442080004, 0.0354258273],
+    stretch: -0.5,
+    time: 923.173,
+    drift: { start: 51.5958, speed: 0.15 },
+  },
+  light: {
+    base: [0.837657575, -0.0655323803, 0.0563039852],
+    secondary: [1, 0, 0],
+    stretch: 0,
+    time: 2024.47,
+    drift: { start: 123.382, speed: 0.1 },
+  },
+} as const
 
 const VERTEX_SHADER = `#version 300 es
 void main() {
@@ -20,7 +39,7 @@ const vec2 SEED = vec2(79.3138796, 68.2873859);
 const float SCALE = 0.3;
 const float WARP = 1.0;
 const float DETAIL = 0.0;
-const float STRETCH = -0.5;
+uniform float uStretch;
 uniform vec2 uDrift;
 
 out float outValue;
@@ -79,7 +98,7 @@ void main() {
   vec2 p = (gl_FragCoord.xy - 0.5 * uResolution) / unit;
 
   p -= uDrift;
-  p *= vec2(exp2(-1.2 * STRETCH), exp2(1.2 * STRETCH));
+  p *= vec2(exp2(-1.2 * uStretch), exp2(1.2 * uStretch));
 
   outValue = fluid(p * SCALE * 2.0 + SEED);
 }`
@@ -90,8 +109,8 @@ precision highp int;
 
 uniform highp sampler2D uField;
 uniform vec2 uResolution;
-const vec3 BASE = vec3(0.200258445, -0.0442080004, 0.0354258273);
-const vec3 SECONDARY = vec3(0.100258445, -0.0442080004, 0.0354258273);
+uniform vec3 uBase;
+uniform vec3 uSecondary;
 const float SOFTNESS = 1.0;
 const float BALANCE = 0.25;
 const float GRAIN = 0.03;
@@ -156,7 +175,7 @@ void main() {
   float edge = max(SOFTNESS * 0.5, max(slope, 1e-5));
   float amount = smoothstep(-edge, edge, value);
 
-  vec3 lab = mix(BASE, SECONDARY, amount);
+  vec3 lab = mix(uBase, uSecondary, amount);
   if (GRAIN > 0.0) lab.x += GRAIN * 0.15 * grain(ivec2(gl_FragCoord.xy / uGrainSize));
 
   vec3 color = oklabToSrgb(vec3(clamp(lab.x, 0.0, 1.0), lab.yz));
@@ -170,7 +189,11 @@ type Uniforms = Record<string, WebGLUniformLocation | null>
  * Dibuja el fondo en el canvas y devuelve la función que lo detiene y libera la
  * GPU. Sin WebGL2 no dibuja nada y queda a la vista el fondo liso de la página.
  */
-export function startFluidBackground(canvas: HTMLCanvasElement): () => void {
+export function startFluidBackground(
+  canvas: HTMLCanvasElement,
+  scheme: FluidScheme,
+): () => void {
+  const { base, secondary, stretch, time: startTime, drift } = SCHEMES[scheme]
   const context = canvas.getContext('webgl2', { antialias: false })
   if (
     !context?.getExtension('EXT_color_buffer_float') &&
@@ -188,7 +211,7 @@ export function startFluidBackground(canvas: HTMLCanvasElement): () => void {
   let color: { program: WebGLProgram; uniforms: Uniforms }
   let lastFrame = 0
   let frameId = 0
-  let time = 923.173
+  let time: number = startTime
   let seconds = 0
   let grainSize = 1
   const rhythm = { from: 0.5, to: 0.5, elapsed: 0, change: 0, hold: 0 }
@@ -252,13 +275,16 @@ export function startFluidBackground(canvas: HTMLCanvasElement): () => void {
     gl.useProgram(field.program)
     gl.uniform2f(field.uniforms.uResolution!, fieldWidth, fieldHeight)
     gl.uniform1f(field.uniforms.uTime!, time)
-    gl.uniform2f(field.uniforms.uDrift!, 0, 51.5958 + seconds * 0.15)
+    gl.uniform2f(field.uniforms.uDrift!, 0, drift.start + seconds * drift.speed)
+    gl.uniform1f(field.uniforms.uStretch!, stretch)
     gl.drawArrays(gl.TRIANGLES, 0, 3)
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, null)
     gl.viewport(0, 0, canvas.width, canvas.height)
     gl.useProgram(color.program)
     gl.uniform2f(color.uniforms.uResolution!, canvas.width, canvas.height)
+    gl.uniform3fv(color.uniforms.uBase!, base)
+    gl.uniform3fv(color.uniforms.uSecondary!, secondary)
     gl.uniform1f(color.uniforms.uGrainSize!, grainSize)
     gl.uniform1i(color.uniforms.uGrainFrame!, Math.floor(seconds * 12))
     gl.drawArrays(gl.TRIANGLES, 0, 3)

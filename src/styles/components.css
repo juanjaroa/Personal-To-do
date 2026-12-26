@@ -25,7 +25,7 @@
       opacity: 1;
     }
 
-    /* Sin borde: el foco es la misma línea sutil, pegada al campo */
+    /* El foco es otra línea sutil, pegada al contorno del campo */
     &:focus-visible {
       outline-offset: 0;
     }
@@ -53,7 +53,7 @@
     gap: var(--space-2);
     min-block-size: var(--control-height);
     padding-inline: var(--button-padding-inline);
-    border: 1px solid light-dark(var(--color-border-strong), var(--glass-edge));
+    border: 1px solid var(--glass-edge);
     border-radius: var(--radius-control);
     background-color: var(--color-surface);
     font-weight: var(--font-weight-medium);
@@ -84,7 +84,7 @@
   .btn-quiet.btn-danger {
     border-color: var(--button-danger-border);
     background-color: var(--button-danger-bg);
-    color: var(--color-on-danger);
+    color: var(--button-danger-fg);
 
     &:hover:not(:disabled) {
       background-color: var(--button-danger-bg-hover);

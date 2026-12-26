@@ -51,7 +51,7 @@ watch(
   padding: 0;
   border: 1px solid var(--button-primary-border);
   border-radius: var(--radius-full);
-  /* En oscuro, cristal teñido sobre una capa oscura: se lee encima de las tareas */
+  /* Cristal teñido sobre la capa de los menús: se lee encima de las tareas */
   background:
     linear-gradient(var(--button-primary-bg), var(--button-primary-bg)),
     var(--color-menu);

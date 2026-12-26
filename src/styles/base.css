@@ -56,7 +56,10 @@
    * el fondo del documento: se iguala a su tono medio para que no se note.
    */
   :root:has(.fluid-background) {
-    background-color: oklch(from var(--p1) 0.13 calc(c * 0.55) h);
+    background-color: light-dark(
+      var(--color-bg),
+      oklch(from var(--p1) 0.13 calc(c * 0.55) h)
+    );
   }
 
   /*

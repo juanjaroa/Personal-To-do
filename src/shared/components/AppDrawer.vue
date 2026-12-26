@@ -68,7 +68,6 @@ function onClose() {
 
 <style scoped>
 .drawer {
-  --field-edge: transparent;
   /* Móvil: panel inferior */
   position: fixed;
   inset: auto 0 0;
