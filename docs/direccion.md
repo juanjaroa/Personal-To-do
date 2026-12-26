@@ -57,6 +57,8 @@ translúcida, blanca en claro y oscura en oscuro, que además desenfoca lo de de
 va ahí: sobre el fondo fluido no se notaría y tiene coste. Se ve
 igual aunque el sistema tenga desactivados los efectos de transparencia.
 
+Los drawers no llevan esquinas redondeadas, tampoco el panel inferior del móvil.
+
 **Campos y controles**: los campos se distinguen por su relleno y por un
 contorno de 1 px apenas visible (`--field-edge`), en todas partes: sobre el fondo, en
 drawers y en menús. Botones y controles van en forma de píldora

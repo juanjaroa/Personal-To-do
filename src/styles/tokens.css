@@ -32,7 +32,7 @@
      * parte más verde del fondo (#add8a2).
      */
     /* Fondo liso, a la vista solo si no hay fondo fluido */
-    --color-bg: light-dark(oklch(92% 0.043 139), oklch(from var(--p1) 0.2 calc(c * 0.55) h));
+    --color-bg: light-dark(oklch(95.4% 0.024 139), oklch(from var(--p1) 0.2 calc(c * 0.55) h));
     /*
      * Cristal: las superficies son una capa clara de baja opacidad sobre el fondo
      * fluido. Las que tapan contenido (raised: drawers y diálogos; menu: menús y
