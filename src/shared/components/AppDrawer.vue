@@ -85,7 +85,6 @@ function onClose() {
   border: 0;
   /* Contorno del cristal, solo en el lado que da a la página */
   border-block-start: 1px solid var(--glass-edge);
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   background-color: var(--color-surface-raised);
   backdrop-filter: var(--glass-blur);
   color: var(--color-text);
@@ -151,7 +150,6 @@ function onClose() {
     max-block-size: none;
     border-block-start: 0;
     border-inline-start: 1px solid var(--glass-edge);
-    border-radius: 0;
 
     @media (prefers-reduced-motion: no-preference) {
       translate: 100% 0;
