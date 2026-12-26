@@ -156,7 +156,7 @@ async function addTask() {
 }
 
 .add-button {
-  background-color: light-dark(var(--color-field), var(--color-surface));
+  background-color: var(--color-surface);
 }
 
 /* Mismo alto y radio exterior que los demás campos (.input) */
@@ -200,8 +200,8 @@ async function addTask() {
   }
 
   &[aria-disabled='true'] {
-    color: var(--color-text-muted);
-    opacity: 0.6;
+    /* Se atenúa el texto y no el botón, para que el contorno no desaparezca */
+    color: color-mix(in oklch, var(--color-text-muted) 60%, transparent);
     cursor: not-allowed;
   }
 }

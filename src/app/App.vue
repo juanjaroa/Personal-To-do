@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, onMounted, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, onMounted, useTemplateRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { trashRepository } from '@/data'
 import QuickAdd from '@/features/composer/QuickAdd.vue'
@@ -14,6 +14,7 @@ import UpdatePrompt from './UpdatePrompt.vue'
 
 const route = useRoute()
 const { isDark } = useAppearance()
+const scheme = computed(() => (isDark.value ? 'dark' : 'light'))
 const main = useTemplateRef<HTMLElement>('main')
 
 // Al cambiar de sección, mueve el foco al contenido para lectores de pantalla y teclado.
@@ -33,7 +34,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <FluidBackground v-if="isDark" />
+  <FluidBackground :key="scheme" :scheme="scheme" />
   <a class="skip-link" href="#main">Saltar al contenido</a>
   <div class="app-layout">
     <AppSidebar />

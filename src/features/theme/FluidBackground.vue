@@ -1,13 +1,18 @@
 <script setup lang="ts">
-/** Fondo animado del modo oscuro. Decorativo: no recibe foco ni clics. */
+/**
+ * Fondo animado de la app. Decorativo: no recibe foco ni clics. El tema se lee al
+ * montar; para cambiarlo, volver a montar con otra `key`.
+ */
 import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
-import { startFluidBackground } from './fluidBackground'
+import { type FluidScheme, startFluidBackground } from './fluidBackground'
+
+const props = defineProps<{ scheme: FluidScheme }>()
 
 const canvas = useTemplateRef<HTMLCanvasElement>('canvas')
 let stop = () => {}
 
 onMounted(() => {
-  stop = startFluidBackground(canvas.value!)
+  stop = startFluidBackground(canvas.value!, props.scheme)
 })
 onBeforeUnmount(() => stop())
 </script>

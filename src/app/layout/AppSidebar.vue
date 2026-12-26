@@ -39,7 +39,7 @@ const route = useRoute()
   block-size: 100dvb;
   padding: var(--space-5) var(--space-3);
   background-color: var(--color-surface);
-  border-inline-end: 1px solid light-dark(var(--color-border), var(--glass-edge));
+  border-inline-end: 1px solid var(--glass-edge);
 }
 
 .brand {
