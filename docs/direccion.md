@@ -24,7 +24,8 @@ generan a partir de él.
 
 Paleta de marca, decidida el 22 de diciembre de 2026, de oscuro a claro:
 `#063B00` (P1), `#266210` (P2), `#90B800` (P3) y `#E1E100` (P4). Tema de
-**oscuro por canal con acento amarillo** y **claro «papel»**.
+**oscuro por canal con acento amarillo** y **claro verde y blanco**, ambos sobre un
+fondo fluido y con superficies de cristal.
 
 Oscuro «bosque» (decidido el 22 de diciembre de 2026, elegido entre Grafito,
 Noche, Bosque y Relieve):
@@ -43,23 +44,22 @@ Noche, Bosque y Relieve):
   oscuros, un rojo intenso como texto no llega a 4,5:1 y se lee como salmón. Para
   un rojo de verdad hay que usar una etiqueta (fondo rojo y texto claro).
 
-**Fondo fluido** (decidido el 26 de diciembre de 2026): en oscuro, tras el
-contenido hay un fondo animado en WebGL2 (`FluidBackground`), del tono del fondo
-«bosque» hacia uno más profundo. Es más oscuro que `--color-bg`, así que sobre él los campos se ven
-algo más claros que el fondo, no más oscuros. Con movimiento reducido es una imagen
-fija; en claro no se monta, y sin WebGL2 queda el fondo liso.
+**Fondo fluido** (decidido el 26 de diciembre de 2026): tras el contenido hay un
+fondo animado en WebGL2 (`FluidBackground`). En oscuro va del tono «bosque» a uno
+más profundo; en claro, de verde claro (`#add8a2`) a blanco. Con movimiento reducido
+es una imagen fija, y sin WebGL2 queda el fondo liso (`--color-bg`).
 
-**Cristal** (decidido el 26 de diciembre de 2026, solo en oscuro): menú lateral,
+**Cristal** (decidido el 26 de diciembre de 2026, en los dos temas): menú lateral,
 tarjetas de proyecto, botones y pestañas son una capa clara de baja opacidad con un
 contorno tenue (`--color-surface`, `--glass-edge`). Lo que tapa contenido (drawers,
-diálogos, menús desplegables, barra inferior y «Nueva tarea») es una capa oscura
-translúcida que además desenfoca lo de detrás (`--glass-blur`). El desenfoque solo
+diálogos, menús desplegables, barra inferior y «Nueva tarea») es una capa
+translúcida, blanca en claro y oscura en oscuro, que además desenfoca lo de detrás (`--glass-blur`). El desenfoque solo
 va ahí: sobre el fondo fluido no se notaría y tiene coste. Se ve
 igual aunque el sistema tenga desactivados los efectos de transparencia.
 
-**Campos y controles**: los campos se distinguen por su relleno. En oscuro, los que
-van directamente sobre el fondo fluido llevan además un contorno de 1 px de baja
-opacidad (`--field-edge`); en drawers, menús y en claro no tienen borde. Botones y controles van en forma de píldora
+**Campos y controles**: los campos se distinguen por su relleno y por un
+contorno de 1 px apenas visible (`--field-edge`), en todas partes: sobre el fondo, en
+drawers y en menús. Botones y controles van en forma de píldora
 (`--radius-field`, `--radius-control`). En el composer, el campo y «Añadir» son
 dos bloques unidos con esquinas exteriores redondeadas, como las tarjetas de
 proyecto y sus acciones. Los desplegables son un menú propio (`SelectMenu`) para
@@ -71,11 +71,12 @@ y separadores empiezan y terminan en ese borde. Las filas de tareas sobresalen
 `--row-inset` para que su fondo respire, con el círculo y la fecha en el borde.
 Los botones discretos alinean su texto, no su caja.
 
-Claro «papel» (decidido el 22 de diciembre de 2026, elegido entre cuatro
-variantes: Blanco, Verde claro, Canal P3 y Papel):
+Claro (desde el 26 de diciembre de 2026; sustituye a «papel», de fondo neutro cálido
+y tarjetas blancas):
 
-- **Fondo** neutro cálido, **tarjetas blancas**, campos un poco más oscuros que
-  el fondo y texto casi negro con un matiz verde.
+- **Fondo fluido** verde claro y blanco, **cristal blanco** y texto casi negro con un
+  matiz verde. Los tonos de texto se eligen para llegar a 4,5:1 sobre `#add8a2`, la
+  parte más verde del fondo.
 - **Títulos en verde oscuro P1** (`--color-heading`): nombre de la app, títulos
   de vista y de grupo (Hoy, Próximas, Sin fecha…), títulos de drawers y de
   estados vacíos. En oscuro van como el texto.
@@ -83,7 +84,7 @@ variantes: Blanco, Verde claro, Canal P3 y Papel):
   2026): en claro, el color del proyecto oscurecido por luminosidad, como el
   icono del mosaico; en oscuro, el color del proyecto tal como se ve en el fondo
   del mosaico (luminosidad 0,76 o más), entre 5,6 y 7,9:1.
-- **Acciones en verde P2** con texto claro. El amarillo, que sobre blanco apenas
+- **Acciones en cristal teñido de verde** con texto P1; las destructivas, de rojo. El amarillo, que sobre blanco apenas
   se distingue, queda para el oscuro.
 - El color de un proyecto como texto o icono se oscurece en vez de aclararse
   (`--project-ink-light-l`).

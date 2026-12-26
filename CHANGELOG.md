@@ -9,14 +9,15 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ### Añadido
 
-- **Fondo fluido** en el tema oscuro: un fondo verde animado detrás del contenido.
+- **Fondo fluido**: un fondo verde animado detrás del contenido, en claro y en oscuro.
   Queda fijo si el dispositivo pide reducir el movimiento.
 
 ### Cambiado
 
-- **Tema oscuro**: menú, tarjetas de proyecto, botones, pestañas y drawers tienen
-  aspecto de cristal; los textos se acercan al blanco y los campos sobre el fondo
-  llevan un contorno sutil. El tema claro no cambia.
+- Menú, tarjetas de proyecto, botones, pestañas y drawers tienen aspecto de cristal.
+- Todos los campos y selectores llevan un contorno sutil.
+- **Tema oscuro**: los textos se acercan al blanco.
+- **Tema claro**: verde claro y blanco, en lugar del fondo «papel».
 
 ## [0.7.0] - 2026-12-23
 
