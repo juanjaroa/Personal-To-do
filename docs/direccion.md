@@ -59,6 +59,12 @@ igual aunque el sistema tenga desactivados los efectos de transparencia.
 
 Los drawers no llevan esquinas redondeadas, tampoco el panel inferior del móvil.
 
+**Listas en tarjetas** (decidido el 26 de diciembre de 2026): cada grupo de tareas va
+en su tarjeta de cristal (`.card`), con el título dentro: Vencidas, Hoy, Próximas,
+Sin fecha y Hechas hoy, también en el detalle de un proyecto; cada día en Hechas y
+Archivadas. En Buscar, una tarjeta para el campo y los filtros y otra para los
+resultados.
+
 **Campos y controles**: los campos se distinguen por su relleno y por un
 contorno de 1 px apenas visible (`--field-edge`), en todas partes: sobre el fondo, en
 drawers y en menús. Botones y controles van en forma de píldora
@@ -69,8 +75,10 @@ que todos se vean igual.
 
 **Alineación** (decidido el 22 de diciembre de 2026): un único margen lateral,
 `--page-gutter`, en vistas y drawers. Títulos, botones, iconos, campos, tarjetas
-y separadores empiezan y terminan en ese borde. Las filas de tareas sobresalen
-`--row-inset` para que su fondo respire, con el círculo y la fecha en el borde.
+y separadores empiezan y terminan en ese borde. Dentro de una
+tarjeta, el contenido empieza en `--card-padding` y las filas de tareas sobresalen
+`--row-inset` para que su fondo respire, con el círculo y la fecha alineados con el
+título del grupo.
 Los botones discretos alinean su texto, no su caja.
 
 Claro (desde el 26 de diciembre de 2026; sustituye a «papel», de fondo neutro cálido
