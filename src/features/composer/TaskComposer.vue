@@ -10,7 +10,7 @@ import { useToday } from '@/shared/composables/useToday'
 import { formatRelativeDay } from '@/shared/format'
 import ProjectMenu from '@/features/projects/ProjectMenu.vue'
 import PriorityMenu from '@/features/tasks/PriorityMenu.vue'
-import { useTaskDraft } from './useTaskDraft'
+import { lastAddedTask, useTaskDraft } from './useTaskDraft'
 
 const props = defineProps<{
   /** Proyecto preseleccionado (dentro de la vista de un proyecto). */
@@ -70,6 +70,7 @@ async function addTask() {
       projectId: projectId.value || null,
     })
     clearDraft()
+    lastAddedTask.value = task
     const when = task.dueDate ? `para ${formatRelativeDay(task.dueDate, today.value)}` : 'sin fecha'
     statusMessage.value = `«${task.title}» añadida ${when}`
   } catch (error) {
