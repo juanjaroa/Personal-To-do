@@ -18,6 +18,9 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - Todos los campos y selectores llevan un contorno sutil.
 - Hoy y el detalle de un proyecto reparten las tareas en **pestañas**: Hoy (con las
   vencidas), Próximas y Sin fecha. Al añadir una tarea se abre la pestaña donde queda.
+- El detalle de una tarea y el formulario de proyecto aprovechan todo el alto y casi
+  nunca necesitan desplazarse.
+- Al añadir una tarea a un proyecto, el título del panel lo nombra en su color.
 - Las listas van en tarjetas, y Buscar separa los filtros y los resultados.
 - **Tema oscuro**: los textos se acercan al blanco.
 - **Tema claro**: verde claro y blanco, en lugar del fondo «papel».

@@ -59,6 +59,13 @@ igual aunque el sistema tenga desactivados los efectos de transparencia.
 
 Los drawers no llevan esquinas redondeadas, tampoco el panel inferior del móvil.
 
+**Drawers sin desplazar** (decidido el 26 de diciembre de 2026): el detalle de una
+tarea y el formulario de proyecto ocupan todo el alto, también en móvil (`tall`), y
+reparten el espacio para evitar el scroll. En el detalle, fecha, prioridad y proyecto
+van en una línea, sin etiquetas, como al crear una tarea (en pantallas estrechas el
+proyecto baja a otra), y las notas ocupan el alto que queda. «Nueva tarea» sigue siendo
+un panel bajo en móvil; si la tarea va a un proyecto, el título lo nombra en su color.
+
 **Listas en tarjetas** (decidido el 26 de diciembre de 2026): las tareas van en
 tarjetas de cristal (`.card`). En Hoy y en el detalle de un proyecto, una tarjeta con
 pestañas (`TaskTabs`) y, en Hoy, otra para Hechas hoy; en Hechas y Archivadas, una por

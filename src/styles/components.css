@@ -112,6 +112,17 @@
     box-shadow: inset 0 0 0 1px var(--color-accent);
   }
 
+  /*
+   * Título con el color de su proyecto (`--project-color`), con contraste
+   * suficiente en cada tema, como en las tarjetas de Proyectos.
+   */
+  .project-title {
+    color: light-dark(
+      oklch(from var(--project-color, var(--color-heading)) var(--project-tile-ink-l) c h),
+      oklch(from var(--project-color, var(--color-heading)) max(l, 0.76) c h)
+    );
+  }
+
   /* Pantalla sin contenido: qué significa y qué hacer */
   .empty-state {
     display: grid;
