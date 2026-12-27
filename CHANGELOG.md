@@ -7,6 +7,11 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-26
+
+Nuevo aspecto de cristal sobre un fondo fluido, pestañas por fecha y drawers que
+aprovechan todo el alto. No cambia el esquema de la base de datos.
+
 ### Añadido
 
 - **Fondo fluido**: un fondo verde animado detrás del contenido, en claro y en oscuro.
@@ -366,6 +371,7 @@ en el dispositivo (IndexedDB) y la aplicación funciona sin conexión.
 - Autenticación con Supabase y sincronización entre dispositivos (v0.3–v0.4).
 - Notificaciones y recordatorios (v0.5).
 
+[0.8.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.8.0
 [0.7.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.7.0
 [0.6.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.6.0
 [0.5.3]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.5.3
