@@ -230,6 +230,8 @@ El texto debe mantener un contraste mínimo de 4,5:1 en ambos temas.
   orden por fecha, prioridad o modificación.
 - Los proyectos se ordenan alfabéticamente en español: las letras con tilde van
   con su letra y los números por su valor.
+- Entre tareas, un divisor de 1 px apenas visible que no llega a los lados, a la misma
+  distancia de las dos (26 de diciembre de 2026).
 - Listas de una columna: círculo para completar, texto para abrir el detalle y
   fecha para cambiarla.
 - El detalle se guarda solo y el borrador de una tarea nueva se conserva.

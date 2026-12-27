@@ -115,6 +115,7 @@ async function onDueDate(dueDate: DateKey | null) {
 
 <style scoped>
 .row {
+  position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: start;
@@ -123,6 +124,22 @@ async function onDueDate(dueDate: DateKey | null) {
 
   &:hover {
     background-color: var(--color-surface-hover);
+  }
+
+  /* Divisor entre tareas: no llega a los lados, empieza donde el texto */
+  & + &::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 3rem;
+    border-block-start: 1px solid var(--glass-edge);
+    pointer-events: none;
+  }
+
+  /* El fondo de la fila señalada ya la separa de sus vecinas */
+  &:hover::before,
+  &:hover + &::before {
+    opacity: 0;
   }
 }
 
@@ -176,8 +193,12 @@ button.check {
   gap: 0.125rem;
   align-content: start;
   align-self: stretch;
-  /* La primera línea queda centrada con el círculo y la fecha */
-  padding: calc((var(--row-height) - 1lh) / 2) var(--space-2) var(--space-2) 0;
+  /*
+   * La primera línea queda centrada con el círculo y la fecha. El mismo aire
+   * arriba y abajo, para que el divisor quede a igual distancia de las dos tareas.
+   */
+  padding-block: calc((var(--row-height) - 1lh) / 2);
+  padding-inline: 0 var(--space-2);
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
