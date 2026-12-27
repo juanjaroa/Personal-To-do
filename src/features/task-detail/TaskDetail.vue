@@ -161,7 +161,7 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', onHidden)
         </template>
       </div>
 
-      <div class="properties">
+      <div class="property-row">
         <DateMenu
           :model-value="task.dueDate"
           :context="task.title"
@@ -246,19 +246,10 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', onHidden)
   color: var(--color-text-muted);
 }
 
-/*
- * Fecha, prioridad y proyecto en una línea, como en el composer. El proyecto usa
- * el hueco que queda y recorta su nombre; si no caben, baja a otra línea.
- */
-.properties {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-
-  & :deep(#task-project) {
-    flex: 1 1 8rem;
-    max-inline-size: none;
-  }
+/* El proyecto usa todo el hueco que queda en la fila */
+.property-row :deep(#task-project) {
+  flex-grow: 1;
+  max-inline-size: none;
 }
 
 /* Las notas ocupan el alto libre; si son largas, se desplazan ellas y no el drawer */
@@ -275,7 +266,7 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', onHidden)
   display: grid;
   gap: var(--space-3);
   padding-block-start: var(--space-4);
-  border-block-start: 1px solid var(--color-border);
+  background: var(--divider);
 }
 
 .footer-actions {

@@ -162,12 +162,19 @@ function onDateChange() {
   /* Igual que los chips de SelectMenu: contorno sutil, fondo de campo, mismo alto */
   &.chip {
     min-block-size: var(--control-height);
-    padding-inline: var(--space-4);
+    padding-inline: var(--chip-padding, var(--space-4));
     background-color: var(--color-field);
     box-shadow: inset 0 0 0 1px var(--field-edge);
 
     &:hover {
       background-color: var(--color-surface-hover);
+    }
+
+    /* En móvil el texto basta, y deja sitio al nombre del proyecto */
+    @media (width < 48rem) {
+      & .icon {
+        display: none;
+      }
     }
   }
 }

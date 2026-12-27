@@ -19,6 +19,30 @@
     }
   }
 
+  /*
+   * Fecha, prioridad y proyecto de una tarea, siempre en una fila: el proyecto,
+   * el último, recorta su nombre si falta sitio.
+   */
+  .property-row {
+    display: flex;
+    gap: var(--space-2);
+
+    & > button {
+      flex: none;
+    }
+
+    & > button:last-of-type {
+      flex-shrink: 1;
+      min-inline-size: 0;
+    }
+
+    @media (width < 48rem) {
+      --chip-padding: 0.625rem;
+      --chip-gap: var(--space-1);
+      gap: 0.375rem;
+    }
+  }
+
   .input {
     inline-size: 100%;
     min-block-size: var(--control-height);

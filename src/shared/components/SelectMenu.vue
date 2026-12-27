@@ -149,7 +149,8 @@ function onKeydown(event: KeyboardEvent) {
   &.chip {
     min-block-size: var(--control-height);
     max-inline-size: 12rem;
-    padding-inline: var(--space-4);
+    gap: var(--chip-gap, var(--space-2));
+    padding-inline: var(--chip-padding, var(--space-4));
     border-radius: var(--radius-control);
     font-size: var(--font-size-sm);
   }

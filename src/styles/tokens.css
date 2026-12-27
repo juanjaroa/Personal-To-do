@@ -61,6 +61,13 @@
     );
     /* Contorno de las superficies de cristal */
     --glass-edge: light-dark(oklch(from var(--p1) l c h / 0.12), oklch(from var(--p3) 0.95 calc(c * 0.3) h / 0.1));
+    /*
+     * Divisor de 1 px que no llega a los lados. Se usa como fondo:
+     * `background: var(--divider)` y `background-position` para el borde.
+     */
+    --color-divider: light-dark(oklch(from var(--p1) l c h / 0.08), oklch(from var(--p3) 0.95 calc(c * 0.3) h / 0.065));
+    --divider-inset: 3rem;
+    --divider: linear-gradient(var(--color-divider) 0 0) 50% 0 / calc(100% - 2 * var(--divider-inset)) 1px no-repeat;
     /* Cristal más oscuro dentro de una tarjeta: la barra de pestañas */
     --glass-shade: light-dark(oklch(from var(--p1) l c h / 0.09), oklch(0% 0 0 / 0.3));
     --glass-blur: blur(20px);
