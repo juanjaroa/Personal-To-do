@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
 import { isActive, type Project } from '@/domain'
 import { projectRepository, taskRepository, useLiveQuery } from '@/data'
 import AppDrawer from '@/shared/components/AppDrawer.vue'
@@ -50,6 +50,16 @@ function openAdd(project: Project) {
   addingTo.value = project
   addOpen.value = true
 }
+
+/** Sin título no hay tarea a medias: el proyecto no debe aparecer en la siguiente. */
+function closeAdd() {
+  if (!addOpen.value) return
+  addOpen.value = false
+  if (!draft.title.trim()) draft.projectId = undefined
+}
+
+// Con «atrás» se sale de la pantalla sin pasar por el cierre del panel
+onBeforeUnmount(closeAdd)
 </script>
 
 <template>
@@ -95,8 +105,8 @@ function openAdd(project: Project) {
     <AppDrawer
       :open="addOpen"
       title="Nueva tarea"
-      @request-close="addOpen = false"
-      @closed="addOpen = false"
+      @request-close="closeAdd"
+      @closed="closeAdd"
     >
       <template #title><ComposerTitle :default-project-id="addingTo?.id" /></template>
       <TaskComposer v-if="addingTo" :key="addingTo.id" expanded :default-project-id="addingTo.id" />

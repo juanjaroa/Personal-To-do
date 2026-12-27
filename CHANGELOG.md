@@ -29,6 +29,11 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - **Tema oscuro**: los textos se acercan al blanco.
 - **Tema claro**: verde claro y blanco, en lugar del fondo «papel».
 
+### Corregido
+
+- Al cerrar «Añadir tarea» de un proyecto sin escribir nada, ese proyecto ya no queda
+  elegido para la siguiente tarea.
+
 ## [0.7.0] - 2026-12-23
 
 Resumen del día en Hoy y densidad cómoda o compacta. No cambia el esquema de la
