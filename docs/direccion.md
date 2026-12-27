@@ -24,24 +24,67 @@ generan a partir de él.
 
 Paleta de marca, decidida el 22 de diciembre de 2026, de oscuro a claro:
 `#063B00` (P1), `#266210` (P2), `#90B800` (P3) y `#E1E100` (P4). Tema de
-**oscuro por canal con acento amarillo** y **claro «papel»**.
+**oscuro por canal con acento amarillo** y **claro verde y blanco**, ambos sobre un
+fondo fluido y con superficies de cristal.
 
 Oscuro «bosque» (decidido el 22 de diciembre de 2026, elegido entre Grafito,
 Noche, Bosque y Relieve):
 
 - **Fondo**: el canal de P1, más profundo (luminosidad 0,2) y con menos croma
-  (c × 0,55). Superficies, campos y bordes mantienen ese tono y croma y solo
-  cambian la luminosidad (L de OKLCH, con colores relativos `oklch(from …)`).
-- **Texto**: P3 llevado casi a blanco; el secundario, P3 más claro. Títulos en
-  lima suave (`--color-heading`).
-- **Acento**: P4 en botones principales, enlaces y foco, con texto P1 encima.
+  (c × 0,55). Campos y bordes mantienen ese tono y croma y solo cambian la
+  luminosidad (L de OKLCH, con colores relativos `oklch(from …)`); las
+  superficies son de cristal (más abajo).
+- **Texto** (más cerca del blanco desde el 26 de diciembre de 2026): casi blanco,
+  con un resto mínimo del tono de P3; el secundario, algo más oscuro. Los títulos
+  también son casi blancos (`--color-heading`).
+- **Acento**: P4 en botones principales, enlaces y foco. Los botones principales
+  son cristal teñido de P4 con texto P4; los destructivos, teñido de rojo.
   P3 queda para los bordes marcados.
 - Rojo, naranja y amarillo son tonos claros (`oklch(88% …)`): sobre fondos verdes
   oscuros, un rojo intenso como texto no llega a 4,5:1 y se lee como salmón. Para
   un rojo de verdad hay que usar una etiqueta (fondo rojo y texto claro).
 
-**Campos y controles**: los campos no tienen borde; se distinguen por un relleno
-más oscuro que el fondo. Botones y controles van en forma de píldora
+**Fondo fluido** (decidido el 26 de diciembre de 2026): tras el contenido hay un
+fondo animado en WebGL2 (`FluidBackground`). En oscuro va del tono «bosque» a uno
+más profundo; en claro, de verde claro (`#add8a2`) a blanco. Con movimiento reducido
+es una imagen fija, y sin WebGL2 queda el fondo liso (`--color-bg`).
+
+**Cristal** (decidido el 26 de diciembre de 2026, en los dos temas): menú lateral,
+tarjetas de proyecto, botones y pestañas son una capa clara de baja opacidad con un
+contorno tenue (`--color-surface`, `--glass-edge`). Lo que tapa contenido (drawers,
+diálogos, menús desplegables, barra inferior y «Nueva tarea») es una capa
+translúcida, blanca en claro y oscura en oscuro, que además desenfoca lo de detrás (`--glass-blur`). El desenfoque solo
+va ahí: sobre el fondo fluido no se notaría y tiene coste. Se ve
+igual aunque el sistema tenga desactivados los efectos de transparencia.
+
+Los drawers no llevan esquinas redondeadas, tampoco el panel inferior del móvil.
+
+**Drawers sin desplazar** (decidido el 26 de diciembre de 2026): el detalle de una
+tarea y el formulario de proyecto ocupan todo el alto, también en móvil (`tall`), y
+reparten el espacio para evitar el scroll. En el detalle, fecha, prioridad y proyecto
+van en una línea, sin etiquetas, como al crear una tarea (en pantallas estrechas el
+proyecto recorta su nombre, sin saltar de línea), y las notas ocupan el alto que queda. «Nueva tarea» sigue siendo
+un panel bajo en móvil; si la tarea va a un proyecto, el título lo nombra en su color.
+
+**Listas en tarjetas** (decidido el 26 de diciembre de 2026): las tareas van en
+tarjetas de cristal (`.card`). En Hoy y en el detalle de un proyecto, una tarjeta con
+pestañas (`TaskTabs`) y, en Hoy, otra para Hechas hoy; en Hechas y Archivadas, una por
+día; en Buscar, una para los resultados. El campo y los filtros de Buscar van sobre el
+fondo, como «Nueva tarea»: chips sin etiqueta, y el orden junto al título de los
+resultados, porque no filtra.
+
+**Pestañas por fecha** (decidido el 26 de diciembre de 2026): **Hoy**, **Próximas** y
+**Sin fecha**, como las de un navegador: la activa y el panel son una sola pieza, y la
+barra que las encierra es un cristal algo más oscuro (`--glass-shade`). Se
+reparten todo el ancho de la tarjeta, sin hueco antes de la primera ni después de la
+última. Las
+vencidas van dentro de Hoy, delante, para que lo urgente se vea siempre junto. Las tres
+pestañas se ven aunque estén a 0, para que no cambien de sitio. Al añadir una tarea se
+muestra la pestaña en la que ha caído. Un proyecto se abre en la primera con tareas.
+
+**Campos y controles**: los campos se distinguen por su relleno y por un
+contorno de 1 px apenas visible (`--field-edge`), en todas partes: sobre el fondo, en
+drawers y en menús. Botones y controles van en forma de píldora
 (`--radius-field`, `--radius-control`). En el composer, el campo y «Añadir» son
 dos bloques unidos con esquinas exteriores redondeadas, como las tarjetas de
 proyecto y sus acciones. Los desplegables son un menú propio (`SelectMenu`) para
@@ -49,15 +92,18 @@ que todos se vean igual.
 
 **Alineación** (decidido el 22 de diciembre de 2026): un único margen lateral,
 `--page-gutter`, en vistas y drawers. Títulos, botones, iconos, campos, tarjetas
-y separadores empiezan y terminan en ese borde. Las filas de tareas sobresalen
-`--row-inset` para que su fondo respire, con el círculo y la fecha en el borde.
+y separadores empiezan y terminan en ese borde. Dentro de una
+tarjeta, el contenido empieza en `--card-padding` y las filas de tareas sobresalen
+`--row-inset` para que su fondo respire, con el círculo y la fecha alineados con el
+título del grupo.
 Los botones discretos alinean su texto, no su caja.
 
-Claro «papel» (decidido el 22 de diciembre de 2026, elegido entre cuatro
-variantes: Blanco, Verde claro, Canal P3 y Papel):
+Claro (desde el 26 de diciembre de 2026; sustituye a «papel», de fondo neutro cálido
+y tarjetas blancas):
 
-- **Fondo** neutro cálido, **tarjetas blancas**, campos un poco más oscuros que
-  el fondo y texto casi negro con un matiz verde.
+- **Fondo fluido** verde claro y blanco, **cristal blanco** y texto casi negro con un
+  matiz verde. Los tonos de texto se eligen para llegar a 4,5:1 sobre `#add8a2`, la
+  parte más verde del fondo.
 - **Títulos en verde oscuro P1** (`--color-heading`): nombre de la app, títulos
   de vista y de grupo (Hoy, Próximas, Sin fecha…), títulos de drawers y de
   estados vacíos. En oscuro van como el texto.
@@ -65,7 +111,7 @@ variantes: Blanco, Verde claro, Canal P3 y Papel):
   2026): en claro, el color del proyecto oscurecido por luminosidad, como el
   icono del mosaico; en oscuro, el color del proyecto tal como se ve en el fondo
   del mosaico (luminosidad 0,76 o más), entre 5,6 y 7,9:1.
-- **Acciones en verde P2** con texto claro. El amarillo, que sobre blanco apenas
+- **Acciones en cristal teñido de verde** con texto P1; las destructivas, de rojo. El amarillo, que sobre blanco apenas
   se distingue, queda para el oscuro.
 - El color de un proyecto como texto o icono se oscurece en vez de aclararse
   (`--project-ink-light-l`).
@@ -136,8 +182,9 @@ El texto debe mantener un contraste mínimo de 4,5:1 en ambos temas.
 
 ## Decisiones vigentes
 
-- Pantalla principal por fecha: Vencidas, Hoy, Próximas y Sin fecha. Los grupos
-  vacíos no se muestran.
+- Pantalla principal por fecha, en pestañas: Hoy (con las vencidas), Próximas y Sin
+  fecha. Las pestañas se ven siempre, aunque estén vacías (excepción al principio 3,
+  26 de diciembre de 2026).
 - Las tareas nuevas aparecen al momento en Hoy, sin pasos intermedios.
 - **Resumen del día** (23 de diciembre de 2026, spec §3.8): en Hoy, bajo la fecha,
   una línea «N hechas hoy · N vencidas»; cada cifra lleva a su lista (despliega
@@ -186,9 +233,12 @@ El texto debe mantener un contraste mínimo de 4,5:1 en ambos temas.
   orden por fecha, prioridad o modificación.
 - Los proyectos se ordenan alfabéticamente en español: las letras con tilde van
   con su letra y los números por su valor.
+- Un solo divisor en toda la app (`--divider`): 1 px apenas visible que no llega a los
+  lados, a distancia equilibrada de lo que separa (26 de diciembre de 2026).
 - Listas de una columna: círculo para completar, texto para abrir el detalle y
   fecha para cambiarla.
-- El detalle se guarda solo y el borrador de una tarea nueva se conserva.
+- El detalle se guarda solo y el borrador de una tarea nueva se conserva. Si se cierra
+  «Añadir tarea» de un proyecto sin escribir un título, se olvida ese proyecto.
 - Completar, reactivar, archivar y eliminar una tarea se pueden deshacer.
   Eliminar un proyecto sí pide confirmación, porque afecta a varias tareas.
 - Toda la interfaz en español.

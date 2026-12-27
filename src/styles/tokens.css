@@ -22,38 +22,79 @@
     /* ---------- Nivel 2: colores semánticos ---------- */
     /*
      * Oscuro, «bosque»: todo sale del canal de P1 cambiando solo la luminosidad
-     * (L de OKLCH), más profundo y con menos croma que P1 (c × 0,55). Títulos en
-     * lima suave y acento amarillo P4.
+     * (L de OKLCH), más profundo y con menos croma que P1 (c × 0,55). Textos
+     * casi blancos, superficies de cristal y acento amarillo P4.
      *
-     * Claro, «papel»: fondo neutro cálido, tarjetas blancas y texto casi negro
-     * con un matiz verde. El verde de marca va en las acciones (P2) y en los
-     * títulos (P1, --color-heading). El amarillo, que sobre blanco apenas se
-     * distingue, queda para el oscuro.
+     * Claro: fondo fluido entre blanco y verde claro, cristal blanco y texto casi
+     * negro con un matiz verde. El verde de marca va en las acciones (P2) y en los
+     * títulos (P1, --color-heading). El amarillo, que sobre claro apenas se
+     * distingue, queda para el oscuro. Los tonos de texto llegan a 4,5:1 sobre la
+     * parte más verde del fondo (#add8a2).
      */
-    --color-bg: light-dark(oklch(97% 0.006 95), oklch(from var(--p1) 0.2 calc(c * 0.55) h));
-    --color-surface: light-dark(oklch(100% 0 0), oklch(from var(--p1) 0.245 calc(c * 0.55) h));
-    --color-surface-raised: var(--color-surface);
+    /* Fondo liso, a la vista solo si no hay fondo fluido */
+    --color-bg: light-dark(oklch(95.4% 0.024 139), oklch(from var(--p1) 0.2 calc(c * 0.55) h));
+    /*
+     * Cristal: las superficies son una capa clara de baja opacidad sobre el fondo
+     * fluido. Las que tapan contenido (raised: drawers y diálogos; menu: menús y
+     * barra inferior) son blancas en claro y oscuras en oscuro, y además
+     * desenfocan con --glass-blur.
+     */
+    --glass-alpha: 0.35;
+    --glass-alpha-menu: 0.65;
+    --glass-alpha-light: 0.5;
+    --glass-alpha-menu-light: 0.7;
+    --color-surface: light-dark(oklch(100% 0 0 / 0.42), oklch(from var(--p3) 0.92 calc(c * 0.4) h / 0.07));
+    --color-surface-raised: light-dark(
+      oklch(100% 0 0 / var(--glass-alpha-light)),
+      oklch(from var(--p1) 0.2 calc(c * 0.45) h / var(--glass-alpha))
+    );
+    /* Drawer sin transparencia: su tono medio, para lo que no puede ser translúcido */
+    --color-surface-solid: light-dark(oklch(93% 0.02 139), oklch(from var(--p1) 0.16 calc(c * 0.5) h));
+    /* Menús y barra inferior: más opacos, no hay velo que oscurezca lo que tapan */
+    --color-menu: light-dark(
+      oklch(100% 0 0 / var(--glass-alpha-menu-light)),
+      oklch(from var(--p1) 0.2 calc(c * 0.45) h / var(--glass-alpha-menu))
+    );
     --color-surface-hover: light-dark(
-      oklch(94.5% 0.01 110),
-      oklch(from var(--p1) 0.295 calc(c * 0.55) h)
+      oklch(from var(--p1) l c h / 0.08),
+      oklch(from var(--p3) 0.92 calc(c * 0.4) h / 0.12)
     );
-    /* Campos de texto y selectores: sin borde, más oscuros que el fondo en oscuro */
-    --color-field: light-dark(oklch(94% 0.008 95), oklch(from var(--p1) 0.165 calc(c * 0.55) h));
-    --color-text: light-dark(oklch(22% 0.035 140), oklch(from var(--p3) 0.96 calc(c * 0.25) h));
+    /* Contorno de las superficies de cristal */
+    --glass-edge: light-dark(oklch(from var(--p1) l c h / 0.12), oklch(from var(--p3) 0.95 calc(c * 0.3) h / 0.1));
+    /*
+     * Divisor de 1 px que no llega a los lados. Se usa como fondo:
+     * `background: var(--divider)` y `background-position` para el borde.
+     */
+    --color-divider: light-dark(oklch(from var(--p1) l c h / 0.08), oklch(from var(--p3) 0.95 calc(c * 0.3) h / 0.065));
+    --divider-inset: 3rem;
+    --divider: linear-gradient(var(--color-divider) 0 0) 50% 0 / calc(100% - 2 * var(--divider-inset)) 1px no-repeat;
+    /* Cristal más oscuro dentro de una tarjeta: la barra de pestañas */
+    --glass-shade: light-dark(oklch(from var(--p1) l c h / 0.09), oklch(0% 0 0 / 0.3));
+    --glass-blur: blur(20px);
+    /* Velo detrás de drawers y diálogos: ligero, para que se vea el cristal */
+    --color-veil: light-dark(oklch(from var(--p1) l c h / 0.18), oklch(0% 0 0 / 0.25));
+    /* Contorno de todos los campos y selectores, apenas visible */
+    --field-edge: light-dark(
+      oklch(from var(--p1) l c h / 0.1),
+      oklch(from var(--p3) 0.95 calc(c * 0.3) h / 0.09)
+    );
+    /* Campos de texto y selectores */
+    --color-field: light-dark(oklch(from var(--p1) l c h / 0.05), oklch(from var(--p1) 0.165 calc(c * 0.55) h));
+    --color-text: light-dark(oklch(22% 0.035 140), oklch(from var(--p3) 0.985 calc(c * 0.02) h));
     --color-text-muted: light-dark(
-      oklch(46% 0.03 130),
-      oklch(from var(--p3) 0.8 calc(c * 0.45) h)
+      oklch(39% 0.04 135),
+      oklch(from var(--p3) 0.89 calc(c * 0.05) h)
     );
-    /* Títulos: verde oscuro de marca en claro; lima suave en oscuro */
-    --color-heading: light-dark(var(--p1), oklch(from var(--p3) 0.88 calc(c * 0.8) h));
-    --color-border: light-dark(oklch(90% 0.01 100), oklch(from var(--p1) 0.33 calc(c * 0.55) h));
+    /* Títulos: verde oscuro de marca en claro; casi blanco en oscuro */
+    --color-heading: light-dark(var(--p1), oklch(from var(--p3) 0.98 calc(c * 0.1) h));
+    --color-border: light-dark(oklch(from var(--p1) l c h / 0.14), oklch(from var(--p1) 0.33 calc(c * 0.55) h));
     --color-border-strong: light-dark(
-      oklch(76% 0.02 120),
+      oklch(from var(--p1) l c h / 0.45),
       oklch(from var(--p3) 0.5 calc(c * 0.6) h)
     );
 
     --color-accent: light-dark(var(--p2), var(--p4));
-    --color-accent-text: light-dark(oklch(from var(--p2) 0.45 c h), var(--p4));
+    --color-accent-text: light-dark(oklch(from var(--p2) 0.4 c h), var(--p4));
     --color-on-accent: light-dark(oklch(99% 0.01 115), var(--p1));
     /*
      * Foco: una línea de 1 px casi transparente que apenas contrasta. Decisión de
@@ -62,13 +103,13 @@
     --color-focus: color-mix(in oklch, var(--color-text) 22%, transparent);
     --focus-ring: 1px solid var(--color-focus);
 
-    --color-danger: light-dark(oklch(50% 0.19 27), var(--red-400));
-    --color-success: light-dark(oklch(from var(--p2) 0.5 c h), var(--color-accent-text));
-    --color-warning: light-dark(oklch(52% 0.12 85), var(--yellow-400));
+    --color-danger: light-dark(oklch(43% 0.17 27), var(--red-400));
+    --color-success: light-dark(oklch(from var(--p2) 0.4 c h), var(--color-accent-text));
+    --color-warning: light-dark(oklch(42% 0.09 85), var(--yellow-400));
 
     /* Prioridades: siempre acompañadas de texto/icono, nunca solo color */
     --color-priority-critical: var(--color-danger);
-    --color-priority-high: light-dark(oklch(52% 0.14 55), var(--orange-400));
+    --color-priority-high: light-dark(oklch(43% 0.11 55), var(--orange-400));
     --color-priority-medium: var(--color-warning);
     --color-priority-low: var(--color-text-muted);
     --color-priority-none: var(--color-text-muted);
@@ -76,6 +117,31 @@
     /* Rojo intenso de relleno, para botones destructivos y etiquetas (5,7:1) */
     --color-danger-solid: oklch(52% 0.2 27);
     --color-on-danger: oklch(98% 0.01 25);
+
+    /* Botones principales y destructivos: cristal teñido (verde o amarillo, y rojo) */
+    --button-primary-bg: light-dark(oklch(from var(--p2) 0.62 calc(c * 1.5) h / 0.35), oklch(from var(--p4) l c h / 0.16));
+    --button-primary-bg-hover: light-dark(
+      oklch(from var(--p2) 0.62 calc(c * 1.5) h / 0.48),
+      oklch(from var(--p4) l c h / 0.26)
+    );
+    --button-primary-border: light-dark(
+      oklch(from var(--p2) l c h / 0.25),
+      oklch(from var(--p4) l c h / 0.2)
+    );
+    --button-primary-fg: light-dark(var(--p1), var(--p4));
+    --button-danger-bg: light-dark(
+      oklch(from var(--color-danger-solid) l c h / 0.16),
+      oklch(from var(--color-danger-solid) l c h / 0.38)
+    );
+    --button-danger-bg-hover: light-dark(
+      oklch(from var(--color-danger-solid) l c h / 0.26),
+      oklch(from var(--color-danger-solid) l c h / 0.55)
+    );
+    --button-danger-border: light-dark(
+      oklch(from var(--color-danger-solid) l c h / 0.25),
+      oklch(from var(--color-danger-solid) 0.7 c h / 0.25)
+    );
+    --button-danger-fg: light-dark(oklch(35% 0.14 27), var(--color-on-danger));
 
     /* ---------- Vencidas: etiqueta vinotinto con texto claro ---------- */
     --overdue-fg: oklch(95% 0.03 15);
@@ -118,7 +184,7 @@
      * y croma de OKLCH, con l y c del color original): sobre el fondo claro se
      * oscurece lo necesario para leerse. En oscuro se aclara (ProjectIcon.vue).
      */
-    --project-ink-light-l: min(l, 0.5);
+    --project-ink-light-l: min(l, 0.42);
     --project-ink-light-c: c;
     /*
      * Icono sobre el mosaico: el mismo color del proyecto, oscurecido a esta
@@ -162,7 +228,7 @@
     --control-height: 2.5rem;
     /* Relleno lateral de todos los botones con texto */
     --button-padding-inline: 1.25rem;
-    --row-height: 3.25rem;
+    --row-height: 4rem;
 
     /* Área táctil mínima independiente de la densidad */
     --tap-target-min: 2.75rem;
@@ -200,11 +266,13 @@
      */
     --page-gutter: 1.5rem;
     /*
-     * Las filas de tareas sobresalen este tanto del margen para que su fondo al
-     * pasar el ratón respire, mientras el círculo y la fecha quedan alineados
-     * con el resto del contenido.
+     * Las filas de tareas sobresalen este tanto del relleno de su tarjeta para que
+     * su fondo al pasar el ratón respire, mientras el círculo y la fecha quedan
+     * alineados con el título del grupo.
      */
     --row-inset: 0.75rem;
+    /* Relleno lateral de las tarjetas: deja un hueco entre la fila y el borde */
+    --card-padding: calc(var(--row-inset) + var(--space-1));
     --bottom-nav-height: 4rem;
     --drawer-width: 26rem;
 
@@ -225,11 +293,11 @@
     --space-5: 1rem;
     --space-6: 1.5rem;
     --control-height: 2rem;
-    --row-height: 2.5rem;
+    --row-height: 3.25rem;
 
     @media (pointer: coarse) {
       --control-height: var(--tap-target-min);
-      --row-height: var(--tap-target-min);
+      --row-height: calc(var(--tap-target-min) + 0.75rem);
     }
   }
 }

@@ -67,8 +67,9 @@ const densities = [
   gap: var(--space-3);
 
   & h2 {
-    padding-block-end: var(--space-2);
-    border-block-end: 1px solid var(--color-border);
+    padding-block-end: var(--space-3);
+    background: var(--divider);
+    background-position: 50% 100%;
     font-size: var(--font-size-md);
   }
 }

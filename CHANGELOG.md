@@ -7,6 +7,38 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-26
+
+Nuevo aspecto de cristal sobre un fondo fluido, pestañas por fecha y drawers que
+aprovechan todo el alto. No cambia el esquema de la base de datos.
+
+### Añadido
+
+- **Fondo fluido**: un fondo verde animado detrás del contenido, en claro y en oscuro.
+  Queda fijo si el dispositivo pide reducir el movimiento.
+
+### Cambiado
+
+- Menú, tarjetas de proyecto, botones, pestañas y drawers tienen aspecto de cristal.
+- Todos los campos y selectores llevan un contorno sutil.
+- Hoy y el detalle de un proyecto reparten las tareas en **pestañas**: Hoy (con las
+  vencidas), Próximas y Sin fecha. Al añadir una tarea se abre la pestaña donde queda.
+- El detalle de una tarea y el formulario de proyecto aprovechan todo el alto y casi
+  nunca necesitan desplazarse.
+- Al añadir una tarea a un proyecto, el título del panel lo nombra en su color.
+- Un divisor sutil separa las tareas de una lista, igual que el resto de divisores.
+- Fecha, prioridad y proyecto van siempre en la misma fila.
+- Buscar es más ligero: el campo y los filtros van sobre el fondo, como al crear una
+  tarea, y el orden se cambia junto a los resultados.
+- Las listas van en tarjetas.
+- **Tema oscuro**: los textos se acercan al blanco.
+- **Tema claro**: verde claro y blanco, en lugar del fondo «papel».
+
+### Corregido
+
+- Al cerrar «Añadir tarea» de un proyecto sin escribir nada, ese proyecto ya no queda
+  elegido para la siguiente tarea.
+
 ## [0.7.0] - 2026-12-23
 
 Resumen del día en Hoy y densidad cómoda o compacta. No cambia el esquema de la
@@ -339,6 +371,7 @@ en el dispositivo (IndexedDB) y la aplicación funciona sin conexión.
 - Autenticación con Supabase y sincronización entre dispositivos (v0.3–v0.4).
 - Notificaciones y recordatorios (v0.5).
 
+[0.8.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.8.0
 [0.7.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.7.0
 [0.6.0]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.6.0
 [0.5.3]: https://github.com/juanjaroa/Personal-To-do/releases/tag/v0.5.3

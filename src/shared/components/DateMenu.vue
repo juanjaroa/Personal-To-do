@@ -159,14 +159,22 @@ function onDateChange() {
     color: var(--color-text-muted);
   }
 
-  /* Igual que los chips de SelectMenu: sin borde, fondo de campo, mismo alto */
+  /* Igual que los chips de SelectMenu: contorno sutil, fondo de campo, mismo alto */
   &.chip {
     min-block-size: var(--control-height);
-    padding-inline: var(--space-4);
+    padding-inline: var(--chip-padding, var(--space-4));
     background-color: var(--color-field);
+    box-shadow: inset 0 0 0 1px var(--field-edge);
 
     &:hover {
       background-color: var(--color-surface-hover);
+    }
+
+    /* En móvil el texto basta, y deja sitio al nombre del proyecto */
+    @media (width < 48rem) {
+      & .icon {
+        display: none;
+      }
     }
   }
 }
@@ -176,7 +184,8 @@ function onDateChange() {
   padding: var(--space-2);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background-color: var(--color-surface-raised);
+  background-color: var(--color-menu);
+  backdrop-filter: var(--glass-blur);
   color: var(--color-text);
   box-shadow: var(--shadow-lg);
   font-size: var(--font-size-sm);

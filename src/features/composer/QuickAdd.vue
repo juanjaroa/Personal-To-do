@@ -4,6 +4,7 @@ import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import AppDrawer from '@/shared/components/AppDrawer.vue'
 import AppIcon from '@/shared/components/AppIcon.vue'
+import ComposerTitle from './ComposerTitle.vue'
 import TaskComposer from './TaskComposer.vue'
 
 const route = useRoute()
@@ -32,6 +33,7 @@ watch(
   </button>
 
   <AppDrawer :open="open" title="Nueva tarea" @request-close="open = false" @closed="open = false">
+    <template #title><ComposerTitle :default-project-id="defaultProjectId" /></template>
     <TaskComposer expanded :default-project-id="defaultProjectId" />
   </AppDrawer>
 </template>
@@ -49,10 +51,14 @@ watch(
   min-block-size: 3.5rem;
   min-inline-size: 3.5rem;
   padding: 0;
-  border: 0;
+  border: 1px solid var(--button-primary-border);
   border-radius: var(--radius-full);
-  background-color: var(--color-accent);
-  color: var(--color-on-accent);
+  /* Cristal teñido sobre la capa de los menús: se lee encima de las tareas */
+  background:
+    linear-gradient(var(--button-primary-bg), var(--button-primary-bg)),
+    var(--color-menu);
+  backdrop-filter: var(--glass-blur);
+  color: var(--button-primary-fg);
   font-weight: var(--font-weight-medium);
   box-shadow: var(--shadow-md);
 

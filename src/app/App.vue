@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { nextTick, onMounted, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, onMounted, useTemplateRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { trashRepository } from '@/data'
 import QuickAdd from '@/features/composer/QuickAdd.vue'
+import FluidBackground from '@/features/theme/FluidBackground.vue'
+import { useAppearance } from '@/features/theme/useAppearance'
 import TaskDetail from '@/features/task-detail/TaskDetail.vue'
 import ToastHost from '@/shared/components/ToastHost.vue'
 import AppBottomNav from './layout/AppBottomNav.vue'
@@ -11,6 +13,8 @@ import StorageAlert from './StorageAlert.vue'
 import UpdatePrompt from './UpdatePrompt.vue'
 
 const route = useRoute()
+const { isDark } = useAppearance()
+const scheme = computed(() => (isDark.value ? 'dark' : 'light'))
 const main = useTemplateRef<HTMLElement>('main')
 
 // Al cambiar de sección, mueve el foco al contenido para lectores de pantalla y teclado.
@@ -30,6 +34,7 @@ onMounted(() => {
 </script>
 
 <template>
+  <FluidBackground :key="scheme" :scheme="scheme" />
   <a class="skip-link" href="#main">Saltar al contenido</a>
   <div class="app-layout">
     <AppSidebar />

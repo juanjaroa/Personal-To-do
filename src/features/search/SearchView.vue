@@ -130,48 +130,45 @@ onMounted(async () => {
 
 <template>
   <PageView title="Buscar">
-    <form class="search" role="search" @submit.prevent="onSubmit">
-      <label for="search-query" class="visually-hidden">Buscar tareas</label>
-      <AppIcon name="search" class="search-icon" />
-      <LineField
-        id="search-query"
-        ref="field"
-        v-model="query"
-        class="input search-input"
-        placeholder="Buscar tareas"
-        enterkeyhint="search"
-      />
-      <button
-        v-if="query"
-        type="button"
-        class="clear"
-        aria-label="Borrar búsqueda"
-        @click="clearQuery"
-      >
-        <AppIcon name="close" />
-      </button>
-    </form>
+    <div class="criteria">
+      <form class="search" role="search" @submit.prevent="onSubmit">
+        <label for="search-query" class="visually-hidden">Buscar tareas</label>
+        <AppIcon name="search" class="search-icon" />
+        <LineField
+          id="search-query"
+          ref="field"
+          v-model="query"
+          class="input search-input"
+          placeholder="Buscar tareas"
+          enterkeyhint="search"
+        />
+        <button
+          v-if="query"
+          type="button"
+          class="clear"
+          aria-label="Borrar búsqueda"
+          @click="clearQuery"
+        >
+          <AppIcon name="close" />
+        </button>
+      </form>
 
-    <div class="filters">
-      <div class="field">
-        <label for="search-status">Estado</label>
-        <SelectMenu id="search-status" v-model="status" :options="statusOptions" label="Estado" />
-      </div>
-      <div class="field">
-        <label for="search-project">Proyecto</label>
+      <div class="property-row">
+        <SelectMenu
+          v-model="status"
+          :options="statusOptions"
+          label="Estado"
+          variant="chip"
+          placeholder="Estado"
+          placeholder-value="all"
+        />
         <ProjectMenu
-          id="search-project"
-          variant="field"
           :model-value="project"
           :projects="projects"
           :none-value="NO_PROJECT"
           :any-option="{ value: ANY_PROJECT, label: 'Todos' }"
           @update:model-value="project = $event ?? ANY_PROJECT"
         />
-      </div>
-      <div class="field">
-        <label for="search-order">Ordenar por</label>
-        <SelectMenu id="search-order" v-model="order" :options="orderOptions" label="Ordenar por" />
       </div>
     </div>
 
@@ -182,8 +179,18 @@ onMounted(async () => {
         <p class="empty-title">Encuentra cualquier tarea</p>
         <p>Escribe parte del título o de las notas, o elige un estado o un proyecto.</p>
       </div>
-      <TaskList v-else-if="results.length" title="Resultados" :tasks="results" :projects="projects" />
-      <div v-else class="empty-state">
+      <TaskList v-else-if="results.length" title="Resultados" :tasks="results" :projects="projects">
+        <template #actions>
+          <SelectMenu
+            id="search-order"
+            v-model="order"
+            :options="orderOptions"
+            label="Orden"
+            variant="chip"
+          />
+        </template>
+      </TaskList>
+      <div v-else class="empty-state card">
         <p class="empty-title">No hay tareas que coincidan</p>
         <p>Prueba con otras palabras o quita algún filtro.</p>
         <button type="button" class="btn" @click="clearAll">Quitar filtros</button>
@@ -193,6 +200,13 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+/* Campo y filtros directos sobre el fondo, como «Nueva tarea» */
+.criteria {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
 .search {
   position: relative;
 }
@@ -228,9 +242,8 @@ onMounted(async () => {
   }
 }
 
-.filters {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
-  gap: var(--space-3);
+/* El orden está en el borde derecho de la tarjeta: su menú se abre hacia dentro */
+:deep(#search-order + .select-menu) {
+  position-area: block-end span-inline-start;
 }
 </style>

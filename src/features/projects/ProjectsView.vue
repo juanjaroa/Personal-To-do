@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
 import { isActive, type Project } from '@/domain'
 import { projectRepository, taskRepository, useLiveQuery } from '@/data'
 import AppDrawer from '@/shared/components/AppDrawer.vue'
 import AppIcon from '@/shared/components/AppIcon.vue'
 import PageView from '@/shared/components/PageView.vue'
+import ComposerTitle from '@/features/composer/ComposerTitle.vue'
 import TaskComposer from '@/features/composer/TaskComposer.vue'
 import { useTaskDraft } from '@/features/composer/useTaskDraft'
 import ProjectFormDrawer from './ProjectFormDrawer.vue'
@@ -49,6 +50,16 @@ function openAdd(project: Project) {
   addingTo.value = project
   addOpen.value = true
 }
+
+/** Sin título no hay tarea a medias: el proyecto no debe aparecer en la siguiente. */
+function closeAdd() {
+  if (!addOpen.value) return
+  addOpen.value = false
+  if (!draft.title.trim()) draft.projectId = undefined
+}
+
+// Con «atrás» se sale de la pantalla sin pasar por el cierre del panel
+onBeforeUnmount(closeAdd)
 </script>
 
 <template>
@@ -93,10 +104,11 @@ function openAdd(project: Project) {
     <ProjectFormDrawer :open="formOpen" :project="editing" @close="formOpen = false" />
     <AppDrawer
       :open="addOpen"
-      :title="addingTo ? `Nueva tarea en ${addingTo.name}` : 'Nueva tarea'"
-      @request-close="addOpen = false"
-      @closed="addOpen = false"
+      title="Nueva tarea"
+      @request-close="closeAdd"
+      @closed="closeAdd"
     >
+      <template #title><ComposerTitle :default-project-id="addingTo?.id" /></template>
       <TaskComposer v-if="addingTo" :key="addingTo.id" expanded :default-project-id="addingTo.id" />
     </AppDrawer>
   </PageView>
@@ -119,6 +131,7 @@ function openAdd(project: Project) {
 .project-card,
 .action {
   background-color: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--glass-edge);
   transition: background-color var(--duration-fast) var(--ease-out);
 
   &:hover {

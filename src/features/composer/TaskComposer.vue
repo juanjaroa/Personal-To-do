@@ -10,7 +10,7 @@ import { useToday } from '@/shared/composables/useToday'
 import { formatRelativeDay } from '@/shared/format'
 import ProjectMenu from '@/features/projects/ProjectMenu.vue'
 import PriorityMenu from '@/features/tasks/PriorityMenu.vue'
-import { useTaskDraft } from './useTaskDraft'
+import { lastAddedTask, useTaskDraft } from './useTaskDraft'
 
 const props = defineProps<{
   /** Proyecto preseleccionado (dentro de la vista de un proyecto). */
@@ -70,6 +70,7 @@ async function addTask() {
       projectId: projectId.value || null,
     })
     clearDraft()
+    lastAddedTask.value = task
     const when = task.dueDate ? `para ${formatRelativeDay(task.dueDate, today.value)}` : 'sin fecha'
     statusMessage.value = `«${task.title}» añadida ${when}`
   } catch (error) {
@@ -117,7 +118,7 @@ async function addTask() {
       la aplicación. Cierra otras pestañas de Vinnie si las tienes abiertas.
     </p>
 
-    <div v-show="showOptions" class="options">
+    <div v-show="showOptions" class="property-row">
       <DateMenu v-model="draft.dueDate" context="la tarea nueva" placeholder="Fecha" variant="chip" />
       <PriorityMenu v-model="draft.priority" variant="chip" />
       <ProjectMenu
@@ -134,6 +135,7 @@ async function addTask() {
 <style scoped>
 .composer {
   display: grid;
+  align-content: start;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
 }
@@ -152,6 +154,11 @@ async function addTask() {
 .title-input,
 .add-button {
   background-color: var(--color-field);
+  box-shadow: inset 0 0 0 1px var(--field-edge);
+}
+
+.add-button {
+  background-color: var(--color-surface);
 }
 
 /* Mismo alto y radio exterior que los demás campos (.input) */
@@ -195,16 +202,10 @@ async function addTask() {
   }
 
   &[aria-disabled='true'] {
-    color: var(--color-text-muted);
-    opacity: 0.6;
+    /* Se atenúa el texto y no el botón, para que el contorno no desaparezca */
+    color: color-mix(in oklch, var(--color-text-muted) 60%, transparent);
     cursor: not-allowed;
   }
-}
-
-.options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
 }
 
 .status {

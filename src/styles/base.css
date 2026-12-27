@@ -52,6 +52,17 @@
   }
 
   /*
+   * El fondo fluido no llega al hueco de la barra de desplazamiento, que muestra
+   * el fondo del documento: se iguala a su tono medio para que no se note.
+   */
+  :root:has(.fluid-background) {
+    background-color: light-dark(
+      var(--color-bg),
+      oklch(from var(--p1) 0.13 calc(c * 0.55) h)
+    );
+  }
+
+  /*
    * Con un drawer abierto y el teclado visible, Chrome en Android (con la barra
    * de herramientas inferior) deja un hueco entre el final de la página y el
    * teclado del alto de esa barra. Ese hueco muestra el fondo del documento,
@@ -60,12 +71,14 @@
    * sigue pintando su propio fondo.
    */
   :root:has(dialog.drawer[open]) {
-    background-color: var(--color-surface-raised);
+    background-color: var(--color-surface-solid);
     /* La página de detrás no se desplaza mientras el drawer está abierto */
     overflow: hidden;
   }
 
   body {
+    /* El fondo fluido (z-index: -1) queda siempre por encima del fondo de <body> */
+    isolation: isolate;
     min-block-size: 100dvb;
     font-family: var(--font-sans);
     font-size: var(--font-size-md);

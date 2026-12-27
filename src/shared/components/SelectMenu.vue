@@ -129,6 +129,7 @@ function onKeydown(event: KeyboardEvent) {
   max-inline-size: 100%;
   border: 0;
   background-color: var(--color-field);
+  box-shadow: inset 0 0 0 1px var(--field-edge);
   color: var(--color-text);
   text-align: start;
 
@@ -148,7 +149,8 @@ function onKeydown(event: KeyboardEvent) {
   &.chip {
     min-block-size: var(--control-height);
     max-inline-size: 12rem;
-    padding-inline: var(--space-4);
+    gap: var(--chip-gap, var(--space-2));
+    padding-inline: var(--chip-padding, var(--space-4));
     border-radius: var(--radius-control);
     font-size: var(--font-size-sm);
   }
@@ -193,7 +195,8 @@ function onKeydown(event: KeyboardEvent) {
   padding: var(--space-2);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background-color: var(--color-surface-raised);
+  background-color: var(--color-menu);
+  backdrop-filter: var(--glass-blur);
   color: var(--color-text);
   box-shadow: var(--shadow-lg);
   font-size: var(--font-size-sm);

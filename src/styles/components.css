@@ -1,5 +1,13 @@
 /* Estilos reutilizables de formularios y botones */
 @layer components {
+  /* Tarjeta de cristal que agrupa contenido: listas de tareas, filtros… */
+  .card {
+    padding: var(--space-4) var(--card-padding);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface);
+    box-shadow: inset 0 0 0 1px var(--glass-edge);
+  }
+
   .field {
     display: grid;
     gap: var(--space-1);
@@ -11,6 +19,30 @@
     }
   }
 
+  /*
+   * Fecha, prioridad y proyecto de una tarea, y filtros de Buscar, siempre en una
+   * fila: el proyecto, el último, recorta su nombre si falta sitio.
+   */
+  .property-row {
+    display: flex;
+    gap: var(--space-2);
+
+    & > button {
+      flex: none;
+    }
+
+    & > button:last-of-type {
+      flex-shrink: 1;
+      min-inline-size: 0;
+    }
+
+    @media (width < 48rem) {
+      --chip-padding: 0.625rem;
+      --chip-gap: var(--space-1);
+      gap: 0.375rem;
+    }
+  }
+
   .input {
     inline-size: 100%;
     min-block-size: var(--control-height);
@@ -18,13 +50,14 @@
     border: 0;
     border-radius: var(--radius-field);
     background-color: var(--color-field);
+    box-shadow: inset 0 0 0 1px var(--field-edge);
 
     &::placeholder {
       color: var(--color-text-muted);
       opacity: 1;
     }
 
-    /* Sin borde: el foco es la misma línea sutil, pegada al campo */
+    /* El foco es otra línea sutil, pegada al contorno del campo */
     &:focus-visible {
       outline-offset: 0;
     }
@@ -52,7 +85,7 @@
     gap: var(--space-2);
     min-block-size: var(--control-height);
     padding-inline: var(--button-padding-inline);
-    border: 1px solid var(--color-border-strong);
+    border: 1px solid var(--glass-edge);
     border-radius: var(--radius-control);
     background-color: var(--color-surface);
     font-weight: var(--font-weight-medium);
@@ -69,24 +102,24 @@
   }
 
   .btn-primary {
-    border-color: var(--color-accent);
-    background-color: var(--color-accent);
-    color: var(--color-on-accent);
+    border-color: var(--button-primary-border);
+    background-color: var(--button-primary-bg);
+    color: var(--button-primary-fg);
 
     &:hover:not(:disabled) {
-      background-color: color-mix(in oklch, var(--color-accent) 85%, black);
+      background-color: var(--button-primary-bg-hover);
     }
   }
 
-  /* Destructivas (Eliminar, Descartar): rojo intenso de relleno, también en .btn-quiet */
+  /* Destructivas (Eliminar, Descartar): rojo intenso, también en .btn-quiet */
   .btn-danger,
   .btn-quiet.btn-danger {
-    border-color: var(--color-danger-solid);
-    background-color: var(--color-danger-solid);
-    color: var(--color-on-danger);
+    border-color: var(--button-danger-border);
+    background-color: var(--button-danger-bg);
+    color: var(--button-danger-fg);
 
     &:hover:not(:disabled) {
-      background-color: color-mix(in oklch, var(--color-danger-solid) 85%, black);
+      background-color: var(--button-danger-bg-hover);
     }
   }
 
@@ -103,6 +136,17 @@
     box-shadow: inset 0 0 0 1px var(--color-accent);
   }
 
+  /*
+   * Título con el color de su proyecto (`--project-color`), con contraste
+   * suficiente en cada tema, como en las tarjetas de Proyectos.
+   */
+  .project-title {
+    color: light-dark(
+      oklch(from var(--project-color, var(--color-heading)) var(--project-tile-ink-l) c h),
+      oklch(from var(--project-color, var(--color-heading)) max(l, 0.76) c h)
+    );
+  }
+
   /* Pantalla sin contenido: qué significa y qué hacer */
   .empty-state {
     display: grid;
@@ -114,6 +158,11 @@
       color: var(--color-heading);
       font-size: var(--font-size-lg);
       font-weight: var(--font-weight-medium);
+    }
+
+    & .btn {
+      justify-self: start;
+      margin-block-start: var(--space-2);
     }
   }
 
