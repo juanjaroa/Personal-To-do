@@ -118,7 +118,7 @@ async function addTask() {
       la aplicación. Cierra otras pestañas de Vinnie si las tienes abiertas.
     </p>
 
-    <div v-show="showOptions" class="options">
+    <div v-show="showOptions" class="property-row">
       <DateMenu v-model="draft.dueDate" context="la tarea nueva" placeholder="Fecha" variant="chip" />
       <PriorityMenu v-model="draft.priority" variant="chip" />
       <ProjectMenu
@@ -206,12 +206,6 @@ async function addTask() {
     color: color-mix(in oklch, var(--color-text-muted) 60%, transparent);
     cursor: not-allowed;
   }
-}
-
-.options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
 }
 
 .status {
