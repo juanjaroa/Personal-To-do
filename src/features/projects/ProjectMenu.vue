@@ -44,7 +44,7 @@ const projectOf = (value: string | null | undefined) =>
     label="Proyecto"
     :variant="variant"
     :placeholder="variant === 'chip' ? 'Proyecto' : undefined"
-    :placeholder-value="noneValue"
+    :placeholder-value="anyOption ? anyOption.value : noneValue"
     @update:model-value="emit('update:modelValue', $event)"
   >
     <template #selected="{ option }">

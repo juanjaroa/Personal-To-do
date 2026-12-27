@@ -20,8 +20,8 @@
   }
 
   /*
-   * Fecha, prioridad y proyecto de una tarea, siempre en una fila: el proyecto,
-   * el último, recorta su nombre si falta sitio.
+   * Fecha, prioridad y proyecto de una tarea, y filtros de Buscar, siempre en una
+   * fila: el proyecto, el último, recorta su nombre si falta sitio.
    */
   .property-row {
     display: flex;

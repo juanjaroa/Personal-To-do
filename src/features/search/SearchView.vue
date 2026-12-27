@@ -130,7 +130,7 @@ onMounted(async () => {
 
 <template>
   <PageView title="Buscar">
-    <div class="criteria card">
+    <div class="criteria">
       <form class="search" role="search" @submit.prevent="onSubmit">
         <label for="search-query" class="visually-hidden">Buscar tareas</label>
         <AppIcon name="search" class="search-icon" />
@@ -153,27 +153,22 @@ onMounted(async () => {
         </button>
       </form>
 
-      <div class="filters">
-        <div class="field">
-          <label for="search-status">Estado</label>
-          <SelectMenu id="search-status" v-model="status" :options="statusOptions" label="Estado" />
-        </div>
-        <div class="field">
-          <label for="search-project">Proyecto</label>
-          <ProjectMenu
-            id="search-project"
-            variant="field"
-            :model-value="project"
-            :projects="projects"
-            :none-value="NO_PROJECT"
-            :any-option="{ value: ANY_PROJECT, label: 'Todos' }"
-            @update:model-value="project = $event ?? ANY_PROJECT"
-          />
-        </div>
-        <div class="field">
-          <label for="search-order">Orden</label>
-          <SelectMenu id="search-order" v-model="order" :options="orderOptions" label="Orden" />
-        </div>
+      <div class="property-row">
+        <SelectMenu
+          v-model="status"
+          :options="statusOptions"
+          label="Estado"
+          variant="chip"
+          placeholder="Estado"
+          placeholder-value="all"
+        />
+        <ProjectMenu
+          :model-value="project"
+          :projects="projects"
+          :none-value="NO_PROJECT"
+          :any-option="{ value: ANY_PROJECT, label: 'Todos' }"
+          @update:model-value="project = $event ?? ANY_PROJECT"
+        />
       </div>
     </div>
 
@@ -184,7 +179,17 @@ onMounted(async () => {
         <p class="empty-title">Encuentra cualquier tarea</p>
         <p>Escribe parte del título o de las notas, o elige un estado o un proyecto.</p>
       </div>
-      <TaskList v-else-if="results.length" title="Resultados" :tasks="results" :projects="projects" />
+      <TaskList v-else-if="results.length" title="Resultados" :tasks="results" :projects="projects">
+        <template #actions>
+          <SelectMenu
+            id="search-order"
+            v-model="order"
+            :options="orderOptions"
+            label="Orden"
+            variant="chip"
+          />
+        </template>
+      </TaskList>
       <div v-else class="empty-state card">
         <p class="empty-title">No hay tareas que coincidan</p>
         <p>Prueba con otras palabras o quita algún filtro.</p>
@@ -195,11 +200,11 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+/* Campo y filtros directos sobre el fondo, como «Nueva tarea» */
 .criteria {
   display: grid;
-  gap: var(--space-4);
-  /* Más aire que una lista: los campos llevan su propio contorno */
-  padding: 1.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
 }
 
 .search {
@@ -237,33 +242,8 @@ onMounted(async () => {
   }
 }
 
-/* Siempre en una línea */
-.filters {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3);
-
-  & .field {
-    grid-template-columns: minmax(0, 1fr);
-    min-inline-size: 0;
-  }
-}
-
-/* En móvil, estado y orden miden lo que su texto y el proyecto recorta su nombre */
-@media (width < 48rem) {
-  .criteria {
-    padding: 1.25rem;
-  }
-
-  .filters {
-    grid-template-columns: minmax(0, auto) minmax(5rem, 1fr) minmax(0, auto);
-    gap: var(--space-2);
-
-    & .field :deep(.select-button) {
-      gap: var(--space-1);
-      padding-inline: var(--space-3) var(--space-2);
-      font-size: var(--font-size-sm);
-    }
-  }
+/* El orden está en el borde derecho de la tarjeta: su menú se abre hacia dentro */
+:deep(#search-order + .select-menu) {
+  position-area: block-end span-inline-start;
 }
 </style>
