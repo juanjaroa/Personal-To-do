@@ -111,12 +111,12 @@ async function onKeydown(event: KeyboardEvent) {
 }
 
 /*
- * Contorno de la pestaña activa: un solo trazo que recorre la base de la barra y
- * sube alrededor de la pestaña. Lo que queda fuera se oscurece; la pestaña y el
+ * Contorno de la pestaña activa: recorre la base de la barra y sube por los lados
+ * de la pestaña hasta el borde de la tarjeta, que hace de línea superior. Lo que queda fuera se oscurece; la pestaña y el
  * panel comparten el cristal de la tarjeta, sin juntas.
  */
 const strip = useTemplateRef<HTMLElement>('strip')
-const outline = ref('')
+const outline = ref({ line: '', shade: '' })
 const RADIUS = 10
 const FOOT = 8
 
@@ -127,16 +127,20 @@ function drawOutline() {
   // Medio píxel: el trazo de 1 px cae sobre píxeles enteros
   const left = Math.round(tab.offsetLeft) + 0.5
   const right = Math.round(tab.offsetLeft + tab.offsetWidth) - 0.5
-  const top = tab.offsetTop + 0.5
+  const top = 0.5
   const base = bar.offsetHeight - 0.5
   const foot = `${FOOT} ${FOOT} 0 0 0`
   const corner = `${RADIUS} ${RADIUS} 0 0 1`
-  outline.value = [
-    `M0 ${base}H${left - FOOT}A${foot} ${left} ${base - FOOT}`,
-    `V${top + RADIUS}A${corner} ${left + RADIUS} ${top}`,
-    `H${right - RADIUS}A${corner} ${right} ${top + RADIUS}`,
-    `V${base - FOOT}A${foot} ${right + FOOT} ${base}H${bar.offsetWidth}`,
-  ].join('')
+  const leftSide =
+    `M0 ${base}H${left - FOOT}A${foot} ${left} ${base - FOOT}` +
+    `V${top + RADIUS}A${corner} ${left + RADIUS} ${top}`
+  const rightSide =
+    `${right - RADIUS} ${top}A${corner} ${right} ${top + RADIUS}` +
+    `V${base - FOOT}A${foot} ${right + FOOT} ${base}H${bar.offsetWidth}`
+  outline.value = {
+    line: `${leftSide}M${rightSide}`,
+    shade: `${leftSide}L${rightSide}V0H0Z`,
+  }
 }
 
 const stripSize = new ResizeObserver(drawOutline)
@@ -160,8 +164,8 @@ defineExpose({ select: (name: TabName) => (selected.value = name) })
       @keydown="onKeydown"
     >
       <svg class="outline" aria-hidden="true">
-        <path class="shade" :d="outline && `${outline}V0H0Z`" />
-        <path class="line" :d="outline" />
+        <path class="shade" :d="outline.shade" />
+        <path class="line" :d="outline.line" />
       </svg>
       <button
         v-for="tab in tabs"
@@ -223,7 +227,7 @@ defineExpose({ select: (name: TabName) => (selected.value = name) })
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, 9.5rem);
-  padding: 0.375rem 0.5rem 0;
+  padding-inline: 0.5rem;
 
   /* En móvil se reparten todo el ancho */
   @media (width < 48rem) {
