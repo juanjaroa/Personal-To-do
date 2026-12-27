@@ -112,8 +112,9 @@ async function onKeydown(event: KeyboardEvent) {
 
 /*
  * Contorno de la pestaña activa: recorre la base de la barra y sube por los lados
- * de la pestaña hasta el borde de la tarjeta, que hace de línea superior. Lo que queda fuera se oscurece; la pestaña y el
- * panel comparten el cristal de la tarjeta, sin juntas.
+ * de la pestaña hasta el borde de la tarjeta, que hace de línea superior. Lo que
+ * queda fuera se oscurece; la pestaña y el panel comparten el cristal de la
+ * tarjeta, sin juntas. En los extremos, el borde de la tarjeta hace también de lado.
  */
 const strip = useTemplateRef<HTMLElement>('strip')
 const outline = ref({ line: '', shade: '' })
@@ -131,15 +132,17 @@ function drawOutline() {
   const base = bar.offsetHeight - 0.5
   const foot = `${FOOT} ${FOOT} 0 0 0`
   const corner = `${RADIUS} ${RADIUS} 0 0 1`
-  const leftSide =
-    `M0 ${base}H${left - FOOT}A${foot} ${left} ${base - FOOT}` +
-    `V${top + RADIUS}A${corner} ${left + RADIUS} ${top}`
-  const rightSide =
-    `${right - RADIUS} ${top}A${corner} ${right} ${top + RADIUS}` +
-    `V${base - FOOT}A${foot} ${right + FOOT} ${base}H${bar.offsetWidth}`
+  const leftSide = tab.previousElementSibling?.matches('[role="tab"]')
+    ? `M0 ${base}H${left - FOOT}A${foot} ${left} ${base - FOOT}` +
+      `V${top + RADIUS}A${corner} ${left + RADIUS} ${top}`
+    : ''
+  const rightSide = tab.nextElementSibling
+    ? `M${right - RADIUS} ${top}A${corner} ${right} ${top + RADIUS}` +
+      `V${base - FOOT}A${foot} ${right + FOOT} ${base}H${bar.offsetWidth}`
+    : ''
   outline.value = {
-    line: `${leftSide}M${rightSide}`,
-    shade: `${leftSide}L${rightSide}V0H0Z`,
+    line: leftSide + rightSide,
+    shade: (leftSide && `${leftSide}V0H0Z`) + (rightSide && `${rightSide}V0H${right - RADIUS}Z`),
   }
 }
 
@@ -222,17 +225,11 @@ defineExpose({ select: (name: TabName) => (selected.value = name) })
   padding: 0;
 }
 
-/* Barra de pestañas: el hueco a los lados deja sitio a las curvas del contorno */
+/* Las pestañas se reparten toda la barra, sin hueco a los lados */
 .strip {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(3, 9.5rem);
-  padding-inline: 0.5rem;
-
-  /* En móvil se reparten todo el ancho */
-  @media (width < 48rem) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .outline {
