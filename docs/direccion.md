@@ -63,7 +63,7 @@ Los drawers no llevan esquinas redondeadas, tampoco el panel inferior del móvil
 tarea y el formulario de proyecto ocupan todo el alto, también en móvil (`tall`), y
 reparten el espacio para evitar el scroll. En el detalle, fecha, prioridad y proyecto
 van en una línea, sin etiquetas, como al crear una tarea (en pantallas estrechas el
-proyecto baja a otra), y las notas ocupan el alto que queda. «Nueva tarea» sigue siendo
+proyecto recorta su nombre, sin saltar de línea), y las notas ocupan el alto que queda. «Nueva tarea» sigue siendo
 un panel bajo en móvil; si la tarea va a un proyecto, el título lo nombra en su color.
 
 **Listas en tarjetas** (decidido el 26 de diciembre de 2026): las tareas van en
@@ -231,8 +231,8 @@ El texto debe mantener un contraste mínimo de 4,5:1 en ambos temas.
   orden por fecha, prioridad o modificación.
 - Los proyectos se ordenan alfabéticamente en español: las letras con tilde van
   con su letra y los números por su valor.
-- Entre tareas, un divisor de 1 px apenas visible que no llega a los lados, a la misma
-  distancia de las dos (26 de diciembre de 2026).
+- Un solo divisor en toda la app (`--divider`): 1 px apenas visible que no llega a los
+  lados, a distancia equilibrada de lo que separa (26 de diciembre de 2026).
 - Listas de una columna: círculo para completar, texto para abrir el detalle y
   fecha para cambiarla.
 - El detalle se guarda solo y el borrador de una tarea nueva se conserva.
