@@ -46,7 +46,6 @@ uniform float uTime;
 uniform vec2 uSeed;
 uniform float uScale;
 const float WARP = 1.0;
-const float DETAIL = 0.0;
 uniform float uStretch;
 uniform vec2 uDrift;
 
@@ -80,25 +79,18 @@ float noise(vec2 p) {
   );
 }
 
-float fbm(vec2 p) {
-  const mat2 turn = mat2(1.6, 1.2, -1.2, 1.6);
-  float sum = 0.0;
-  float amplitude = 0.6;
-  for (int i = 0; i < 3; i++) {
-    sum += amplitude * noise(p);
-    p = turn * p + 17.3;
-    amplitude *= DETAIL;
-  }
-  return sum;
+// Una sola octava: el fondo no lleva detalle fino.
+float wave(vec2 p) {
+  return 0.6 * noise(p);
 }
 
 float fluid(vec2 p) {
-  vec2 q = vec2(fbm(p), fbm(p + vec2(5.2, 1.3)));
+  vec2 q = vec2(wave(p), wave(p + vec2(5.2, 1.3)));
   vec2 r = vec2(
-    fbm(p + WARP * q + vec2(1.7, 9.2)),
-    fbm(p + WARP * q + vec2(8.3, 2.8))
+    wave(p + WARP * q + vec2(1.7, 9.2)),
+    wave(p + WARP * q + vec2(8.3, 2.8))
   );
-  return fbm(p + WARP * r);
+  return wave(p + WARP * r);
 }
 
 void main() {
@@ -191,6 +183,11 @@ void main() {
   outColor = vec4(color, 1.0);
 }`
 
+/** Píxeles de la forma: es tan difusa que con pocos se ve igual al ampliarla. */
+const FIELD_PIXELS = 40000
+/** El movimiento es lento: 30 imágenes por segundo bastan y dejan libre la GPU. */
+const FRAME_MS = 1000 / 30
+
 type Uniforms = Record<string, WebGLUniformLocation | null>
 
 /**
@@ -265,7 +262,7 @@ export function startFluidBackground(
   function resize() {
     const { clientWidth: width, clientHeight: height } = canvas
     const ratio = Math.min(devicePixelRatio, 2)
-    const fieldRatio = Math.min(ratio, 1.5, Math.sqrt(600000 / Math.max(1, width * height)))
+    const fieldRatio = Math.min(ratio, Math.sqrt(FIELD_PIXELS / Math.max(1, width * height)))
     const scaled = (side: number, by: number) => Math.max(1, Math.round(side * by))
     canvas.width = scaled(width, ratio)
     canvas.height = scaled(height, ratio)
@@ -319,12 +316,14 @@ export function startFluidBackground(
 
   // Con la pestaña oculta el navegador detiene requestAnimationFrame.
   function frame(now: number) {
+    frameId = requestAnimationFrame(frame)
+    // Margen de 2 ms: sin él, a 60 Hz se saltaría una imagen de más
+    if (now - lastFrame < FRAME_MS - 2) return
     const delta = Math.min(Math.max(now - lastFrame, 0) / 1000, 0.1)
     lastFrame = now
     time += delta * (1.5 + 1.5 * nextRhythm(delta))
     seconds += delta
     draw()
-    frameId = requestAnimationFrame(frame)
   }
 
   // Con prefers-reduced-motion, una imagen fija.
