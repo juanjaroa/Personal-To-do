@@ -133,6 +133,7 @@ async function onDueDate(dueDate: DateKey | null) {
     inset-block-start: 0;
     inset-inline: 3rem;
     border-block-start: 1px solid var(--glass-edge);
+    opacity: 0.65;
     pointer-events: none;
   }
 

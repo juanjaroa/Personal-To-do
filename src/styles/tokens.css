@@ -221,7 +221,7 @@
     --control-height: 2.5rem;
     /* Relleno lateral de todos los botones con texto */
     --button-padding-inline: 1.25rem;
-    --row-height: 3.25rem;
+    --row-height: 4rem;
 
     /* Área táctil mínima independiente de la densidad */
     --tap-target-min: 2.75rem;
@@ -286,11 +286,11 @@
     --space-5: 1rem;
     --space-6: 1.5rem;
     --control-height: 2rem;
-    --row-height: 2.5rem;
+    --row-height: 3.25rem;
 
     @media (pointer: coarse) {
       --control-height: var(--tap-target-min);
-      --row-height: var(--tap-target-min);
+      --row-height: calc(var(--tap-target-min) + 0.75rem);
     }
   }
 }
