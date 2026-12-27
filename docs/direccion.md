@@ -73,8 +73,9 @@ día; en Buscar, una para el campo y los filtros y otra para los resultados.
 
 **Pestañas por fecha** (decidido el 26 de diciembre de 2026): **Hoy**, **Próximas** y
 **Sin fecha**, como las de un navegador: la activa y el panel son una sola pieza, y la
-barra que las encierra es un cristal algo más oscuro (`--glass-shade`). En móvil ocupan
-todo el ancho. Las
+barra que las encierra es un cristal algo más oscuro (`--glass-shade`). Se
+reparten todo el ancho de la tarjeta, sin hueco antes de la primera ni después de la
+última. Las
 vencidas van dentro de Hoy, delante, para que lo urgente se vea siempre junto. Las tres
 pestañas se ven aunque estén a 0, para que no cambien de sitio. Al añadir una tarea se
 muestra la pestaña en la que ha caído. Un proyecto se abre en la primera con tareas.
