@@ -21,6 +21,7 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - El detalle de una tarea y el formulario de proyecto aprovechan todo el alto y casi
   nunca necesitan desplazarse.
 - Al añadir una tarea a un proyecto, el título del panel lo nombra en su color.
+- Un divisor sutil separa las tareas de una lista.
 - Las listas van en tarjetas, y Buscar separa los filtros y los resultados.
 - **Tema oscuro**: los textos se acercan al blanco.
 - **Tema claro**: verde claro y blanco, en lugar del fondo «papel».
