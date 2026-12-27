@@ -252,6 +252,11 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', onHidden)
   max-inline-size: none;
 }
 
+/* Su menú se alinea con el borde derecho del botón, que es el de la fila */
+.property-row :deep(#task-project + .select-menu) {
+  position-area: block-end span-inline-start;
+}
+
 /* Las notas ocupan el alto libre; si son largas, se desplazan ellas y no el drawer */
 .notes {
   flex: 1;

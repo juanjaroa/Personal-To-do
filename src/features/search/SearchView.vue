@@ -199,7 +199,7 @@ onMounted(async () => {
   display: grid;
   gap: var(--space-4);
   /* Más aire que una lista: los campos llevan su propio contorno */
-  padding: calc(var(--space-4) + var(--space-2));
+  padding: 1.75rem;
 }
 
 .search {
@@ -252,7 +252,7 @@ onMounted(async () => {
 /* En móvil, estado y orden miden lo que su texto y el proyecto recorta su nombre */
 @media (width < 48rem) {
   .criteria {
-    padding: var(--space-4);
+    padding: 1.25rem;
   }
 
   .filters {
