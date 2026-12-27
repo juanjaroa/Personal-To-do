@@ -23,8 +23,9 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 - Al añadir una tarea a un proyecto, el título del panel lo nombra en su color.
 - Un divisor sutil separa las tareas de una lista, igual que el resto de divisores.
 - Fecha, prioridad y proyecto van siempre en la misma fila.
-- Los filtros de Buscar van en una sola línea, también en móvil.
-- Las listas van en tarjetas, y Buscar separa los filtros y los resultados.
+- Buscar es más ligero: el campo y los filtros van sobre el fondo, como al crear una
+  tarea, y el orden se cambia junto a los resultados.
+- Las listas van en tarjetas.
 - **Tema oscuro**: los textos se acercan al blanco.
 - **Tema claro**: verde claro y blanco, en lugar del fondo «papel».
 

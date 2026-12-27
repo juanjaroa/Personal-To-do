@@ -69,7 +69,9 @@ un panel bajo en móvil; si la tarea va a un proyecto, el título lo nombra en s
 **Listas en tarjetas** (decidido el 26 de diciembre de 2026): las tareas van en
 tarjetas de cristal (`.card`). En Hoy y en el detalle de un proyecto, una tarjeta con
 pestañas (`TaskTabs`) y, en Hoy, otra para Hechas hoy; en Hechas y Archivadas, una por
-día; en Buscar, una para el campo y los filtros y otra para los resultados.
+día; en Buscar, una para los resultados. El campo y los filtros de Buscar van sobre el
+fondo, como «Nueva tarea»: chips sin etiqueta, y el orden junto al título de los
+resultados, porque no filtra.
 
 **Pestañas por fecha** (decidido el 26 de diciembre de 2026): **Hoy**, **Próximas** y
 **Sin fecha**, como las de un navegador: la activa y el panel son una sola pieza, y la
