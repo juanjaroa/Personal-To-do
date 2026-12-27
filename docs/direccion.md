@@ -237,7 +237,8 @@ El texto debe mantener un contraste mínimo de 4,5:1 en ambos temas.
   lados, a distancia equilibrada de lo que separa (26 de diciembre de 2026).
 - Listas de una columna: círculo para completar, texto para abrir el detalle y
   fecha para cambiarla.
-- El detalle se guarda solo y el borrador de una tarea nueva se conserva.
+- El detalle se guarda solo y el borrador de una tarea nueva se conserva. Si se cierra
+  «Añadir tarea» de un proyecto sin escribir un título, se olvida ese proyecto.
 - Completar, reactivar, archivar y eliminar una tarea se pueden deshacer.
   Eliminar un proyecto sí pide confirmación, porque afecta a varias tareas.
 - Toda la interfaz en español.
