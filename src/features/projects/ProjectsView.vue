@@ -5,6 +5,7 @@ import { projectRepository, taskRepository, useLiveQuery } from '@/data'
 import AppDrawer from '@/shared/components/AppDrawer.vue'
 import AppIcon from '@/shared/components/AppIcon.vue'
 import PageView from '@/shared/components/PageView.vue'
+import ComposerTitle from '@/features/composer/ComposerTitle.vue'
 import TaskComposer from '@/features/composer/TaskComposer.vue'
 import { useTaskDraft } from '@/features/composer/useTaskDraft'
 import ProjectFormDrawer from './ProjectFormDrawer.vue'
@@ -93,10 +94,11 @@ function openAdd(project: Project) {
     <ProjectFormDrawer :open="formOpen" :project="editing" @close="formOpen = false" />
     <AppDrawer
       :open="addOpen"
-      :title="addingTo ? `Nueva tarea en ${addingTo.name}` : 'Nueva tarea'"
+      title="Nueva tarea"
       @request-close="addOpen = false"
       @closed="addOpen = false"
     >
+      <template #title><ComposerTitle :default-project-id="addingTo?.id" /></template>
       <TaskComposer v-if="addingTo" :key="addingTo.id" expanded :default-project-id="addingTo.id" />
     </AppDrawer>
   </PageView>

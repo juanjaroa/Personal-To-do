@@ -10,7 +10,12 @@
 import { onMounted, useId, useTemplateRef, watch } from 'vue'
 import AppIcon from './AppIcon.vue'
 
-const props = defineProps<{ open: boolean; title: string }>()
+const props = defineProps<{
+  open: boolean
+  title: string
+  /** En móvil ocupa todo el alto, para formularios que no caben en un panel bajo. */
+  tall?: boolean
+}>()
 const emit = defineEmits<{ 'request-close': []; closed: [] }>()
 
 const dialog = useTemplateRef<HTMLDialogElement>('dialog')
@@ -48,13 +53,14 @@ function onClose() {
   <dialog
     ref="dialog"
     class="drawer"
+    :class="{ tall }"
     tabindex="-1"
     :aria-labelledby="titleId"
     @cancel="onCancel"
     @close="onClose"
   >
     <header class="drawer-header">
-      <h1 :id="titleId" class="drawer-title">{{ title }}</h1>
+      <h1 :id="titleId" class="drawer-title"><slot name="title">{{ title }}</slot></h1>
       <button type="button" class="close-button" @click="emit('request-close')">
         <AppIcon name="close" />
         <span class="visually-hidden">Cerrar</span>
@@ -90,6 +96,13 @@ function onClose() {
   color: var(--color-text);
   box-shadow: var(--shadow-lg);
   overscroll-behavior: contain;
+
+  &.tall {
+    block-size: 100dvb;
+    max-block-size: none;
+    border-block-start: 0;
+    padding-block-start: env(safe-area-inset-top);
+  }
 
   /* El panel recibe el foco al abrirse; su contenido ya lo indica */
   &:focus {
@@ -195,6 +208,8 @@ function onClose() {
 }
 
 .drawer-title {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   font-size: var(--font-size-lg);
 }
 
@@ -217,7 +232,11 @@ function onClose() {
   }
 }
 
+/* Ocupa el alto libre: el contenido puede repartirlo o pegarse al final */
 .drawer-body {
+  display: grid;
+  flex: 1 0 auto;
+  grid-template-columns: minmax(0, 1fr);
   padding: var(--space-2) var(--page-gutter) var(--space-5);
 }
 </style>

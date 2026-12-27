@@ -135,6 +135,7 @@ async function addTask() {
 <style scoped>
 .composer {
   display: grid;
+  align-content: start;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
 }

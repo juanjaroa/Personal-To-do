@@ -88,17 +88,16 @@ async function saveProject() {
   <AppDrawer
     :open="open"
     :title="isEdit ? 'Editar proyecto' : 'Nuevo proyecto'"
+    tall
     @request-close="requestClose"
     @closed="emit('close')"
   >
     <form class="project-form" novalidate @submit.prevent="save">
-      <!-- Vista previa: así se verá el proyecto con el color y el icono elegidos -->
-      <div class="preview" v-bind="projectColorAttrs(form.color || null)" aria-hidden="true">
-        <ProjectIcon :icon="form.icon" tile size="lg" />
-        <span class="preview-name">{{ form.name.trim() || 'Nuevo proyecto' }}</span>
-      </div>
-
-      <div class="field">
+      <div class="field name-field">
+        <!-- Vista previa del color y el icono elegidos -->
+        <span class="preview" v-bind="projectColorAttrs(form.color || null)">
+          <ProjectIcon :icon="form.icon" tile size="lg" />
+        </span>
         <label for="project-name">Nombre</label>
         <LineField
           id="project-name"
@@ -111,13 +110,13 @@ async function saveProject() {
         <p v-if="errorMessage" id="project-error" class="field-error">{{ errorMessage }}</p>
       </div>
 
-      <div class="field">
+      <div class="field description">
         <label for="project-description">Descripción</label>
         <textarea
           id="project-description"
           v-model="form.description"
           class="input"
-          rows="3"
+          rows="2"
         ></textarea>
       </div>
 
@@ -170,7 +169,7 @@ async function saveProject() {
         Tienes cambios sin guardar. ¿Quieres descartarlos?
       </InlineConfirm>
 
-      <div v-else class="button-row">
+      <div v-else class="button-row form-actions">
         <button type="button" class="btn" @click="requestClose">Cancelar</button>
         <button type="submit" class="btn btn-primary" :aria-disabled="progress !== 'idle'">
           {{ progress !== 'idle' ? 'Guardando…' : isEdit ? 'Guardar' : 'Crear proyecto' }}
@@ -182,28 +181,40 @@ async function saveProject() {
 
 <style scoped>
 .project-form {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--space-4);
 }
 
-.preview {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-inline-size: 0;
+/* La descripción crece con el alto libre, hasta un tope; las acciones van al final */
+.description {
+  flex: 1 1 auto;
+  max-block-size: 9rem;
+  grid-template-rows: auto minmax(4rem, 1fr);
+
+  & textarea {
+    resize: none;
+  }
 }
 
-.preview-name {
-  /* Como el título del proyecto en las tarjetas y en su página */
-  color: light-dark(
-    oklch(from var(--project-color, var(--color-heading)) var(--project-tile-ink-l) c h),
-    oklch(from var(--project-color, var(--color-heading)) max(l, 0.76) c h)
-  );
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-bold);
+.form-actions {
+  margin-block-start: auto;
+}
+
+/* El mosaico del proyecto, junto al nombre */
+.name-field {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-3);
+
+  & > .field-error {
+    grid-column: 2;
+  }
+}
+
+.preview {
+  display: grid;
+  grid-row: 1 / 3;
+  align-items: end;
 }
 
 /*
@@ -211,11 +222,12 @@ async function saveProject() {
  * del contenido y la última termina en el derecho, como los campos y botones.
  */
 .choices {
-  --choice-size: 2.75rem;
+  /* Con ratón, más juntos: el formulario cabe sin desplazar */
+  --choice-size: 2.25rem;
   display: grid;
   grid-template-columns: repeat(auto-fill, var(--choice-size));
   justify-content: space-between;
-  gap: var(--space-2) var(--space-1);
+  gap: var(--space-1);
   margin: 0;
   padding: 0;
   border: 0;
@@ -242,7 +254,14 @@ async function saveProject() {
 /* Círculos de color: el elegido lleva un anillo del color de acento */
 /* «Sin color» y los 7 colores caben en una fila en un móvil */
 .colors {
-  --choice-size: 2.5rem;
+  --choice-size: 2.375rem;
+  column-gap: 0;
+}
+
+@media (pointer: coarse) {
+  .icons {
+    --choice-size: var(--tap-target-min);
+  }
 }
 
 .swatch {

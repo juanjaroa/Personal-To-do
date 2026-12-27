@@ -3,14 +3,13 @@
  * Detalle de una tarea. Todo se guarda solo: los textos al salir del campo o al
  * cerrar, y el resto de campos en cuanto cambian.
  */
-import { computed, onBeforeUnmount, onMounted, reactive, ref, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
 import { isActive, type Task, type TaskChanges } from '@/domain'
 import { projectRepository, taskRepository, useLiveQuery } from '@/data'
 import AppDrawer from '@/shared/components/AppDrawer.vue'
 import AppIcon from '@/shared/components/AppIcon.vue'
 import DateMenu from '@/shared/components/DateMenu.vue'
 import LineField from '@/shared/components/LineField.vue'
-import { useAutoGrow } from '@/shared/composables/useAutoGrow'
 import { formatDateTime } from '@/shared/format'
 import ProjectMenu from '@/features/projects/ProjectMenu.vue'
 import PriorityMenu from '@/features/tasks/PriorityMenu.vue'
@@ -36,9 +35,6 @@ const form = reactive({ title: '', notes: '' })
 const saved = { title: '', notes: '' }
 const errorMessage = ref('')
 
-const notesInput = useTemplateRef<HTMLTextAreaElement>('notesInput')
-const notesAutoGrow = useAutoGrow(notesInput, () => form.notes, { minRows: 3, maxRows: 12 })
-
 watch([liveTask, loading], () => {
   const id = openTaskId.value
   const current = liveTask.value
@@ -51,7 +47,6 @@ watch([liveTask, loading], () => {
     if (isOther || form.notes === saved.notes) form.notes = current.notes
     saved.title = current.title
     saved.notes = current.notes
-    if (isOther) notesAutoGrow.reset()
   } else if (!loading.value && !current) {
     closeTask() // Ya no existe
   }
@@ -127,10 +122,10 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', onHidden)
 </script>
 
 <template>
-  <AppDrawer :open="open" title="Detalle de la tarea" @request-close="close" @closed="close">
+  <AppDrawer :open="open" title="Detalle de la tarea" tall @request-close="close" @closed="close">
     <form v-if="task" class="task-form" novalidate @submit.prevent="close">
       <div class="field">
-        <label for="task-title">Tarea</label>
+        <label for="task-title" class="visually-hidden">Tarea</label>
         <LineField
           id="task-title"
           v-model="form.title"
@@ -167,7 +162,6 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', onHidden)
       </div>
 
       <div class="properties">
-        <span aria-hidden="true">Fecha</span>
         <DateMenu
           :model-value="task.dueDate"
           :context="task.title"
@@ -176,28 +170,23 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', onHidden)
           @update:model-value="update({ dueDate: $event })"
         />
 
-        <label for="task-priority">Prioridad</label>
         <PriorityMenu
-          id="task-priority"
+          variant="chip"
           :model-value="task.priority"
           @update:model-value="update({ priority: $event })"
         />
-
-        <label for="task-project">Proyecto</label>
         <ProjectMenu
           id="task-project"
-          variant="field"
           :model-value="task.projectId"
           :projects="projects"
           @update:model-value="update({ projectId: $event })"
         />
       </div>
 
-      <div class="field">
+      <div class="field notes">
         <label for="task-notes">Notas</label>
         <textarea
           id="task-notes"
-          ref="notesInput"
           v-model="form.notes"
           class="input"
           rows="3"
@@ -229,8 +218,9 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', onHidden)
 
 <style scoped>
 .task-form {
-  display: grid;
-  gap: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
 .title-input {
@@ -244,6 +234,11 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', onHidden)
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
+
+  /* Los dos botones caben en una línea en un móvil */
+  & .btn {
+    padding-inline: var(--space-4);
+  }
 }
 
 .state {
@@ -251,23 +246,28 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', onHidden)
   color: var(--color-text-muted);
 }
 
-/* Etiqueta y valor en la misma línea: se leen como una ficha, no como un formulario */
+/*
+ * Fecha, prioridad y proyecto en una línea, como en el composer. El proyecto usa
+ * el hueco que queda y recorta su nombre; si no caben, baja a otra línea.
+ */
 .properties {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-2) var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
 
-  & > :is(label, span) {
-    color: var(--color-text-muted);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-medium);
+  & :deep(#task-project) {
+    flex: 1 1 8rem;
+    max-inline-size: none;
   }
+}
 
-  & :deep(.date-button) {
-    justify-self: start;
-    min-block-size: var(--control-height);
-    font-size: var(--font-size-md);
+/* Las notas ocupan el alto libre; si son largas, se desplazan ellas y no el drawer */
+.notes {
+  flex: 1;
+  grid-template-rows: auto minmax(6rem, 1fr);
+
+  & textarea {
+    resize: none;
   }
 }
 
