@@ -59,11 +59,16 @@ igual aunque el sistema tenga desactivados los efectos de transparencia.
 
 Los drawers no llevan esquinas redondeadas, tampoco el panel inferior del móvil.
 
-**Listas en tarjetas** (decidido el 26 de diciembre de 2026): cada grupo de tareas va
-en su tarjeta de cristal (`.card`), con el título dentro: Vencidas, Hoy, Próximas,
-Sin fecha y Hechas hoy, también en el detalle de un proyecto; cada día en Hechas y
-Archivadas. En Buscar, una tarjeta para el campo y los filtros y otra para los
-resultados.
+**Listas en tarjetas** (decidido el 26 de diciembre de 2026): las tareas van en
+tarjetas de cristal (`.card`). En Hoy y en el detalle de un proyecto, una tarjeta con
+pestañas (`TaskTabs`) y, en Hoy, otra para Hechas hoy; en Hechas y Archivadas, una por
+día; en Buscar, una para el campo y los filtros y otra para los resultados.
+
+**Pestañas por fecha** (decidido el 26 de diciembre de 2026): **Hoy**, **Próximas** y
+**Sin fecha**, como las de un navegador: la activa y el panel son una sola pieza. Las
+vencidas van dentro de Hoy, delante, para que lo urgente se vea siempre junto. Las tres
+pestañas se ven aunque estén a 0, para que no cambien de sitio. Al añadir una tarea se
+muestra la pestaña en la que ha caído. Un proyecto se abre en la primera con tareas.
 
 **Campos y controles**: los campos se distinguen por su relleno y por un
 contorno de 1 px apenas visible (`--field-edge`), en todas partes: sobre el fondo, en
@@ -165,8 +170,9 @@ El texto debe mantener un contraste mínimo de 4,5:1 en ambos temas.
 
 ## Decisiones vigentes
 
-- Pantalla principal por fecha: Vencidas, Hoy, Próximas y Sin fecha. Los grupos
-  vacíos no se muestran.
+- Pantalla principal por fecha, en pestañas: Hoy (con las vencidas), Próximas y Sin
+  fecha. Las pestañas se ven siempre, aunque estén vacías (excepción al principio 3,
+  26 de diciembre de 2026).
 - Las tareas nuevas aparecen al momento en Hoy, sin pasos intermedios.
 - **Resumen del día** (23 de diciembre de 2026, spec §3.8): en Hoy, bajo la fecha,
   una línea «N hechas hoy · N vencidas»; cada cifra lleva a su lista (despliega

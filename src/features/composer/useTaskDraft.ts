@@ -1,6 +1,6 @@
-import { computed, reactive, watch } from 'vue'
+import { computed, reactive, shallowRef, watch } from 'vue'
 import { usePendingSave } from '@/shared/composables/usePendingSave'
-import type { DateKey, TaskPriority } from '@/domain'
+import type { DateKey, Task, TaskPriority } from '@/domain'
 
 const emptyDraft = () => ({
   title: '',
@@ -44,6 +44,9 @@ const hasDraft = computed(
 
 /** Compartido como el borrador: cambiar de pantalla no permite enviarlo dos veces. */
 const pendingSave = usePendingSave()
+
+/** Última tarea añadida, para que la lista a la vista pueda mostrarla (TaskTabs). */
+export const lastAddedTask = shallowRef<Task | null>(null)
 
 export function useTaskDraft() {
   return { draft, hasDraft, pendingSave, clearDraft: () => Object.assign(draft, emptyDraft()) }

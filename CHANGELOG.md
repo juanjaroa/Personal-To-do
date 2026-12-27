@@ -16,7 +16,9 @@ y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
 - Menú, tarjetas de proyecto, botones, pestañas y drawers tienen aspecto de cristal.
 - Todos los campos y selectores llevan un contorno sutil.
-- Cada grupo de tareas va en su tarjeta, y Buscar separa los filtros y los resultados.
+- Hoy y el detalle de un proyecto reparten las tareas en **pestañas**: Hoy (con las
+  vencidas), Próximas y Sin fecha. Al añadir una tarea se abre la pestaña donde queda.
+- Las listas van en tarjetas, y Buscar separa los filtros y los resultados.
 - **Tema oscuro**: los textos se acercan al blanco.
 - **Tema claro**: verde claro y blanco, en lugar del fondo «papel».
 

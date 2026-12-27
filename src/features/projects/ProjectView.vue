@@ -1,14 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { DUE_GROUPS, groupByDue, type ProjectDeletionMode } from '@/domain'
+import type { ProjectDeletionMode } from '@/domain'
 import { projectRepository, taskRepository, useLiveQuery } from '@/data'
 import PageView from '@/shared/components/PageView.vue'
 import { useToast } from '@/shared/composables/useToast'
-import { useToday } from '@/shared/composables/useToday'
-import { DUE_GROUP_LABELS } from '@/shared/labels'
 import TaskComposer from '@/features/composer/TaskComposer.vue'
-import TaskList from '@/features/tasks/TaskList.vue'
+import TaskTabs from '@/features/tasks/TaskTabs.vue'
 import ProjectDeleteDialog from './ProjectDeleteDialog.vue'
 import ProjectFormDrawer from './ProjectFormDrawer.vue'
 import ProjectIcon from './ProjectIcon.vue'
@@ -18,7 +16,6 @@ const props = defineProps<{ id: string }>()
 
 const router = useRouter()
 const toast = useToast()
-const today = useToday()
 
 const { data: project, loading } = useLiveQuery(
   () => projectRepository.get(props.id),
@@ -35,10 +32,6 @@ const { data: projects } = useLiveQuery(() => projectRepository.all(), [])
 const formOpen = ref(false)
 const deleteOpen = ref(false)
 
-const groups = computed(() => {
-  const byDue = groupByDue(tasks.value, today.value)
-  return DUE_GROUPS.map((name) => ({ name, tasks: byDue[name] })).filter((g) => g.tasks.length)
-})
 const completedCount = computed(() => tasks.value.filter((t) => t.status === 'completed').length)
 
 async function remove(mode: ProjectDeletionMode) {
@@ -84,19 +77,12 @@ async function remove(mode: ProjectDeletionMode) {
     <TaskComposer class="desktop-only" :default-project-id="project.id" />
 
     <template v-if="!loadingTasks">
-      <TaskList
-        v-for="group in groups"
-        :key="group.name"
-        :title="DUE_GROUP_LABELS[group.name]"
-        :tasks="group.tasks"
-        :projects="projects"
-        :tone="group.name === 'overdue' ? 'danger' : 'default'"
-        hide-project
-      />
-      <div v-if="!groups.length" class="empty-state">
-        <p class="empty-title">No queda nada pendiente en este proyecto</p>
-        <p>Las tareas que añadas desde aquí se asignan a él automáticamente.</p>
-      </div>
+      <TaskTabs :tasks="tasks" :projects="projects" hide-project start-with-tasks>
+        <template #empty>
+          <p class="empty-title">No queda nada pendiente en este proyecto</p>
+          <p>Las tareas que añadas desde aquí se asignan a él automáticamente.</p>
+        </template>
+      </TaskTabs>
       <p v-if="completedCount" class="completed-count">
         {{ completedCount === 1 ? '1 tarea hecha' : `${completedCount} tareas hechas` }} en este
         proyecto.
