@@ -53,8 +53,9 @@ function projectOf(task: Task) {
   display: flex;
   align-items: baseline;
   gap: var(--space-2);
-  padding-block-end: var(--space-2);
-  border-block-end: 1px solid var(--color-border);
+  padding-block-end: var(--space-3);
+  background: var(--divider);
+  background-position: 50% 100%;
   font-size: var(--font-size-md);
 
   /* Vencidas: mismo estilo que la fecha vencida de cada tarea */
@@ -74,6 +75,5 @@ function projectOf(task: Task) {
 
 .rows {
   margin-inline: calc(-1 * var(--row-inset));
-  padding-block-start: var(--space-1);
 }
 </style>
