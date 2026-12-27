@@ -3,7 +3,7 @@
  * Tareas activas por fecha en una tarjeta con pestañas: Hoy (con las vencidas
  * delante), Próximas y Sin fecha. Las tres se ven siempre, aunque estén vacías.
  */
-import { computed, nextTick, ref, useId, useTemplateRef, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, useTemplateRef, watch } from 'vue'
 import { type DueGroup, groupByDue, type Project, type Task } from '@/domain'
 import { useToday } from '@/shared/composables/useToday'
 import { DUE_GROUP_LABELS } from '@/shared/labels'
@@ -110,12 +110,59 @@ async function onKeydown(event: KeyboardEvent) {
   focusTab()
 }
 
+/*
+ * Contorno de la pestaña activa: un solo trazo que recorre la base de la barra y
+ * sube alrededor de la pestaña. Lo que queda fuera se oscurece; la pestaña y el
+ * panel comparten el cristal de la tarjeta, sin juntas.
+ */
+const strip = useTemplateRef<HTMLElement>('strip')
+const outline = ref('')
+const RADIUS = 10
+const FOOT = 8
+
+function drawOutline() {
+  const bar = strip.value
+  const tab = bar?.querySelector<HTMLElement>('[aria-selected="true"]')
+  if (!bar || !tab) return
+  // Medio píxel: el trazo de 1 px cae sobre píxeles enteros
+  const left = Math.round(tab.offsetLeft) + 0.5
+  const right = Math.round(tab.offsetLeft + tab.offsetWidth) - 0.5
+  const top = tab.offsetTop + 0.5
+  const base = bar.offsetHeight - 0.5
+  const foot = `${FOOT} ${FOOT} 0 0 0`
+  const corner = `${RADIUS} ${RADIUS} 0 0 1`
+  outline.value = [
+    `M0 ${base}H${left - FOOT}A${foot} ${left} ${base - FOOT}`,
+    `V${top + RADIUS}A${corner} ${left + RADIUS} ${top}`,
+    `H${right - RADIUS}A${corner} ${right} ${top + RADIUS}`,
+    `V${base - FOOT}A${foot} ${right + FOOT} ${base}H${bar.offsetWidth}`,
+  ].join('')
+}
+
+const stripSize = new ResizeObserver(drawOutline)
+onMounted(() => {
+  drawOutline()
+  if (strip.value) stripSize.observe(strip.value)
+})
+onBeforeUnmount(() => stripSize.disconnect())
+watch(selected, drawOutline, { flush: 'post' })
+
 defineExpose({ select: (name: TabName) => (selected.value = name) })
 </script>
 
 <template>
-  <div ref="root" class="task-tabs" :style="{ '--index': selectedIndex }">
-    <div class="strip" role="tablist" aria-label="Tareas por fecha" @keydown="onKeydown">
+  <div ref="root" class="task-tabs card">
+    <div
+      ref="strip"
+      class="strip"
+      role="tablist"
+      aria-label="Tareas por fecha"
+      @keydown="onKeydown"
+    >
+      <svg class="outline" aria-hidden="true">
+        <path class="shade" :d="outline && `${outline}V0H0Z`" />
+        <path class="line" :d="outline" />
+      </svg>
       <button
         v-for="tab in tabs"
         :id="`${id}-${tab.name}`"
@@ -137,7 +184,6 @@ defineExpose({ select: (name: TabName) => (selected.value = name) })
 
     <div
       class="panel"
-      :class="{ 'first-tab': selectedIndex === 0 }"
       role="tabpanel"
       :aria-labelledby="`${id}-${selected}`"
       :tabindex="current.count ? undefined : 0"
@@ -167,21 +213,39 @@ defineExpose({ select: (name: TabName) => (selected.value = name) })
 </template>
 
 <style scoped>
-/*
- * Pestañas como las de un navegador: la activa y el panel son una sola pieza de
- * cristal. Como el material es translúcido no se pueden solapar (se vería más
- * claro), así que el contorno del panel se interrumpe justo bajo la pestaña
- * activa. Las pestañas miden lo mismo para saber dónde, sin medir con JS.
- */
 .task-tabs {
-  --foot: 0.625rem;
-  --tab-width: min(9.5rem, (100% - var(--radius-lg) - var(--foot)) / 3);
-  --tab-start: calc(var(--index) * var(--tab-width));
+  overflow: clip;
+  padding: 0;
 }
 
+/* Barra de pestañas: el hueco a los lados deja sitio a las curvas del contorno */
 .strip {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(3, var(--tab-width));
+  grid-template-columns: repeat(3, 9.5rem);
+  padding: 0.375rem 0.5rem 0;
+
+  /* En móvil se reparten todo el ancho */
+  @media (width < 48rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.outline {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+
+  & .shade {
+    fill: var(--glass-shade);
+  }
+
+  & .line {
+    fill: none;
+    stroke: var(--glass-edge);
+  }
 }
 
 .tab {
@@ -193,10 +257,9 @@ defineExpose({ select: (name: TabName) => (selected.value = name) })
   min-inline-size: 0;
   min-block-size: var(--tap-target-min);
   padding: 0 var(--space-1);
-  border: 1px solid transparent;
-  border-block-end: 0;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  background-color: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
@@ -211,42 +274,8 @@ defineExpose({ select: (name: TabName) => (selected.value = name) })
   }
 
   &[aria-selected='true'] {
-    border-color: var(--glass-edge);
-    background-color: var(--color-surface);
-    background-clip: padding-box;
     color: var(--color-heading);
     font-weight: var(--font-weight-bold);
-
-    /* Curvas hacia fuera que unen la pestaña con el panel */
-    &::before,
-    &::after {
-      content: '';
-      position: absolute;
-      inset-block-end: 0;
-      inline-size: var(--foot);
-      block-size: var(--foot);
-      background: radial-gradient(
-        circle at var(--corner) 0,
-        transparent calc(var(--foot) - 1px),
-        var(--glass-edge) calc(var(--foot) - 1px) var(--foot),
-        var(--color-surface) var(--foot)
-      );
-    }
-
-    &::before {
-      --corner: 0;
-      inset-inline-end: 100%;
-    }
-
-    &::after {
-      --corner: 100%;
-      inset-inline-start: 100%;
-    }
-
-    /* La primera va a ras del panel: por la izquierda no hay curva */
-    &:first-child::before {
-      content: none;
-    }
   }
 }
 
@@ -256,41 +285,13 @@ defineExpose({ select: (name: TabName) => (selected.value = name) })
 }
 
 .panel {
-  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
-  padding: var(--space-3) var(--card-padding) var(--space-1);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface);
-
-  &.first-tab {
-    border-start-start-radius: 0;
-  }
+  padding: var(--space-4) var(--card-padding) var(--space-1);
 
   &:focus-visible {
     outline-offset: -4px;
-  }
-
-  /* Contorno, con un hueco arriba del ancho de la pestaña activa y sus curvas */
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border: 1px solid var(--glass-edge);
-    border-radius: inherit;
-    pointer-events: none;
-    --gap-start: max(1px, var(--tab-start) - var(--foot));
-    --gap-end: calc(var(--tab-start) + var(--tab-width) + var(--foot));
-    mask:
-      linear-gradient(#000 0 0) 0 1px no-repeat,
-      linear-gradient(
-          90deg,
-          #000 var(--gap-start),
-          transparent var(--gap-start) var(--gap-end),
-          #000 var(--gap-end)
-        )
-        0 0 / 100% 1px no-repeat;
   }
 }
 

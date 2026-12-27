@@ -36,7 +36,7 @@ Noche, Bosque y Relieve):
   superficies son de cristal (más abajo).
 - **Texto** (más cerca del blanco desde el 26 de diciembre de 2026): casi blanco,
   con un resto mínimo del tono de P3; el secundario, algo más oscuro. Los títulos
-  conservan un matiz lima (`--color-heading`).
+  también son casi blancos (`--color-heading`).
 - **Acento**: P4 en botones principales, enlaces y foco. Los botones principales
   son cristal teñido de P4 con texto P4; los destructivos, teñido de rojo.
   P3 queda para los bordes marcados.
@@ -72,7 +72,9 @@ pestañas (`TaskTabs`) y, en Hoy, otra para Hechas hoy; en Hechas y Archivadas, 
 día; en Buscar, una para el campo y los filtros y otra para los resultados.
 
 **Pestañas por fecha** (decidido el 26 de diciembre de 2026): **Hoy**, **Próximas** y
-**Sin fecha**, como las de un navegador: la activa y el panel son una sola pieza. Las
+**Sin fecha**, como las de un navegador: la activa y el panel son una sola pieza, y la
+barra que las encierra es un cristal algo más oscuro (`--glass-shade`). En móvil ocupan
+todo el ancho. Las
 vencidas van dentro de Hoy, delante, para que lo urgente se vea siempre junto. Las tres
 pestañas se ven aunque estén a 0, para que no cambien de sitio. Al añadir una tarea se
 muestra la pestaña en la que ha caído. Un proyecto se abre en la primera con tareas.

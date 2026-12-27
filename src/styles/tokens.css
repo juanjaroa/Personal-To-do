@@ -61,6 +61,8 @@
     );
     /* Contorno de las superficies de cristal */
     --glass-edge: light-dark(oklch(from var(--p1) l c h / 0.12), oklch(from var(--p3) 0.95 calc(c * 0.3) h / 0.1));
+    /* Cristal más oscuro dentro de una tarjeta: la barra de pestañas */
+    --glass-shade: light-dark(oklch(from var(--p1) l c h / 0.09), oklch(0% 0 0 / 0.3));
     --glass-blur: blur(20px);
     /* Velo detrás de drawers y diálogos: ligero, para que se vea el cristal */
     --color-veil: light-dark(oklch(from var(--p1) l c h / 0.18), oklch(0% 0 0 / 0.25));
@@ -71,13 +73,13 @@
     );
     /* Campos de texto y selectores */
     --color-field: light-dark(oklch(from var(--p1) l c h / 0.05), oklch(from var(--p1) 0.165 calc(c * 0.55) h));
-    --color-text: light-dark(oklch(22% 0.035 140), oklch(from var(--p3) 0.98 calc(c * 0.06) h));
+    --color-text: light-dark(oklch(22% 0.035 140), oklch(from var(--p3) 0.985 calc(c * 0.02) h));
     --color-text-muted: light-dark(
       oklch(39% 0.04 135),
-      oklch(from var(--p3) 0.86 calc(c * 0.16) h)
+      oklch(from var(--p3) 0.89 calc(c * 0.05) h)
     );
-    /* Títulos: verde oscuro de marca en claro; casi blanco con un matiz lima en oscuro */
-    --color-heading: light-dark(var(--p1), oklch(from var(--p3) 0.95 calc(c * 0.35) h));
+    /* Títulos: verde oscuro de marca en claro; casi blanco en oscuro */
+    --color-heading: light-dark(var(--p1), oklch(from var(--p3) 0.98 calc(c * 0.1) h));
     --color-border: light-dark(oklch(from var(--p1) l c h / 0.14), oklch(from var(--p1) 0.33 calc(c * 0.55) h));
     --color-border-strong: light-dark(
       oklch(from var(--p1) l c h / 0.45),
