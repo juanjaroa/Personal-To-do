@@ -171,8 +171,8 @@ onMounted(async () => {
           />
         </div>
         <div class="field">
-          <label for="search-order">Ordenar por</label>
-          <SelectMenu id="search-order" v-model="order" :options="orderOptions" label="Ordenar por" />
+          <label for="search-order">Orden</label>
+          <SelectMenu id="search-order" v-model="order" :options="orderOptions" label="Orden" />
         </div>
       </div>
     </div>
@@ -237,9 +237,33 @@ onMounted(async () => {
   }
 }
 
+/* Siempre en una línea */
 .filters {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-3);
+
+  & .field {
+    grid-template-columns: minmax(0, 1fr);
+    min-inline-size: 0;
+  }
+}
+
+/* En móvil, estado y orden miden lo que su texto y el proyecto recorta su nombre */
+@media (width < 48rem) {
+  .criteria {
+    padding: var(--space-4);
+  }
+
+  .filters {
+    grid-template-columns: minmax(0, auto) minmax(5rem, 1fr) minmax(0, auto);
+    gap: var(--space-2);
+
+    & .field :deep(.select-button) {
+      gap: var(--space-1);
+      padding-inline: var(--space-3) var(--space-2);
+      font-size: var(--font-size-sm);
+    }
+  }
 }
 </style>
